@@ -22,7 +22,12 @@ import LiveProjectCard from '../components/cards/LiveProjectCard'
 import TemplatePreviewCard from '../components/templates/TemplatePreviewCard'
 import { pageSeo } from '../utils/siteData'
 import { liveProjects } from '../utils/liveProjectsData'
-import { templateFilters, templateSortOptions, templates } from '../utils/templatesData'
+import {
+  recommendedHighlightIds,
+  templateFilters,
+  templateSortOptions,
+  templates,
+} from '../utils/templatesData'
 
 function templateMatchesSearch(template, query) {
   const q = query.trim().toLowerCase()
@@ -86,10 +91,9 @@ function TemplatesPage() {
 
   const recommendedTemplates = useMemo(
     () =>
-      [...templates]
-        .filter((template) => template.recommended)
-        .sort((a, b) => new Date(b.createdAt || '2024-01-01') - new Date(a.createdAt || '2024-01-01'))
-        .slice(0, 3),
+      recommendedHighlightIds
+        .map((id) => templates.find((template) => template.id === id))
+        .filter(Boolean),
     [],
   )
 

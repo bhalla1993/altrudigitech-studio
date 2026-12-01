@@ -190,7 +190,7 @@ export const templates = [
     thumbnail: imgDiningRestaurant,
     demoUrl: `${BASE}templates/spa/dinig-restaurant.html`,
     type: 'spa-html',
-    popularity: 96,
+    popularity: 95,
     createdAt: '2026-04-18',
     recommended: true,
   },
@@ -210,6 +210,23 @@ export const templates = [
     popularity: 71,
     createdAt: '2026-04-16',
     recommended: false,
+  },
+  {
+    id: 'home-bakery-demo',
+    title: 'Home Bakery & Treats',
+    category: 'Business Templates',
+    filterCategory: 'Business',
+    tags: ['Business', 'Bakery', 'Food', 'Pre-order', 'Home-based'],
+    shortDescription:
+      'Showcase-first home bakery page—product grid, 3-step pre-order flow, custom order form, and pickup-focused copy for IG bakers.',
+    thumbnail: imgBakeryShop,
+    demoUrl: `${BASE}templates/business/home-bakery-demo/`,
+    clientExampleSlug: 'home-bakery-demo',
+    clientExampleUrl: `${BASE}sites/home-bakery-demo/`,
+    type: 'spa-html',
+    popularity: 96,
+    createdAt: '2026-12-01',
+    recommended: true,
   },
   {
     id: 'fitness-trainer',
@@ -343,6 +360,13 @@ export const templates = [
     createdAt: '2026-04-18',
     recommended: false,
   },
+]
+
+/** Top three “Recommended picks” on /templates — order is explicit, not sort-derived */
+export const recommendedHighlightIds = [
+  'content-creator-demo',
+  'real-estate-agent-profile',
+  'home-bakery-demo',
 ]
 
 export function getTemplateById(id) {

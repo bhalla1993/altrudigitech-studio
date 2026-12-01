@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Maple Crumb Kitchen — custom cookies and small-batch pastries from a home kitchen in the GTA. Pre-order boxes for parties, holidays, and gifts." />
+  <title>Maple Crumb Kitchen | Cookie pre-order · Home bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer onload="document.dispatchEvent(new Event('turnstile-loaded'))"></script>
+  <script src="assets/lead-form/lead-config.js"></script>
+  <style>
+    :root {
+      --cocoa: #2a160f;
+      --cocoa-2: #3d2218;
+      --butter: #ffc857;
+      --butter-2: #ffe7a8;
+      --cherry: #ff4d6a;
+      --icing: #fff8ee;
+      --mint: #7dcea0;
+      --ink: #24140e;
+      --muted: #6d5348;
+      --ribbon-h: 32px;
+      --nav-h: 70px;
+      --scroll-offset: calc(var(--ribbon-h) + var(--nav-h));
+      --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--scroll-offset); }
+    body {
+      font-family: Nunito, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255,200,87,0.08) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 60%, rgba(255,77,106,0.07) 0 2px, transparent 3px),
+        var(--cocoa);
+      background-size: 28px 28px, 36px 36px, auto;
+      color: var(--icing);
+      line-height: 1.55;
+      padding-top: var(--scroll-offset);
+    }
+    img, video { max-width: 100%; display: block; }
+    a { color: var(--butter); font-weight: 800; text-decoration: none; }
+    a:hover { color: #fff; }
+    :focus-visible { outline: 3px solid var(--butter); outline-offset: 3px; }
+    h1, h2, h3 { font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; letter-spacing: 0.01em; line-height: 1.05; }
+    h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); color: var(--butter); text-shadow: 4px 4px 0 #5a2a18; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--butter); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.2rem; }
+    section { padding: 3.5rem 0; }
+
+    .demo-ribbon {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1100; min-height: var(--ribbon-h);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      background: var(--cherry); color: #fff; font-size: 0.72rem; font-weight: 800;
+      padding: 0.35rem 0.8rem;
+    }
+    header {
+      position: fixed; top: var(--ribbon-h); left: 0; right: 0; z-index: 1000; height: var(--nav-h);
+      background: var(--butter); color: var(--ink);
+      border-bottom: 4px solid var(--ink);
+    }
+    .nav-inner {
+      max-width: 1120px; height: 100%; margin: 0 auto; padding: 0 1.2rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo { color: var(--ink); }
+    .logo:hover { color: var(--ink); }
+    .logo strong { font-family: "Lilita One", sans-serif; font-size: 1.45rem; display: block; line-height: 1; }
+    .logo small { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 0.9rem; list-style: none; font-weight: 800; }
+    .nav-links a { color: var(--ink); }
+    .nav-cta { background: var(--cherry); color: #fff !important; padding: 0.5rem 0.9rem; border-radius: 8px; box-shadow: 3px 3px 0 var(--ink); }
+    .nav-toggle {
+      display: none; width: 46px; height: 46px; border: 3px solid var(--ink); border-radius: 10px;
+      background: #fff; cursor: pointer; position: relative;
+    }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+      display: block; width: 18px; height: 3px; background: var(--ink); position: absolute; left: 11px;
+    }
+    .nav-toggle span { top: 21px; }
+    .nav-toggle span::before, .nav-toggle span::after { content: ""; left: 0; }
+    .nav-toggle span::before { top: -7px; }
+    .nav-toggle span::after { top: 7px; }
+    body.nav-open .nav-toggle span { background: transparent; }
+    body.nav-open .nav-toggle span::before { top: 0; transform: rotate(45deg); }
+    body.nav-open .nav-toggle span::after { top: 0; transform: rotate(-45deg); }
+
+    .stage { position: relative; min-height: 72vh; display: grid; place-items: end start; overflow: hidden; }
+    .stage video, .stage .still {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .stage .still { display: none; }
+    .stage::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(42,22,15,0.82) 0%, rgba(42,22,15,0.35) 55%, rgba(42,22,15,0.2) 100%);
+    }
+    .stage-copy { position: relative; z-index: 1; padding: 2.5rem 1.4rem 2.8rem; max-width: 720px; }
+    .stage-copy p { font-size: 1.08rem; max-width: 34rem; font-weight: 700; margin: 0.8rem 0 1.1rem; }
+    .stamp {
+      display: inline-block; border: 3px dashed var(--butter); color: var(--butter);
+      font-family: "Lilita One", sans-serif; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.25rem 0.6rem; transform: rotate(-2deg); margin-bottom: 0.7rem;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.15rem; border-radius: 10px; font: inherit; font-weight: 800;
+      border: 3px solid var(--ink); cursor: pointer; box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.15s var(--ease);
+    }
+    .btn:hover { transform: translate(-2px, -2px); color: var(--ink); }
+    .btn-butter { background: var(--butter); color: var(--ink); }
+    .btn-icing { background: var(--icing); color: var(--ink); }
+    .btn-cherry { background: var(--cherry); color: #fff; border-color: #4a1020; box-shadow: 4px 4px 0 #4a1020; }
+    .btn-cherry:hover { color: #fff; }
+
+    .ticker { overflow: hidden; background: var(--butter); color: var(--ink); border-block: 4px solid var(--ink); }
+    .ticker-track { display: flex; gap: 1.6rem; width: max-content; padding: 0.7rem 0; animation: ticker 26s linear infinite; font-family: "Lilita One", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+    .ticker span::before { content: "🍪 "; }
+
+    .case-head { margin-bottom: 1.2rem; }
+    .case-head p { color: #f0d8c4; font-weight: 700; max-width: 36rem; }
+    .case {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    }
+    .cookie {
+      background: var(--icing); color: var(--ink); border: 4px solid var(--butter);
+      border-radius: 6px 22px 6px 22px; overflow: hidden; position: relative;
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.35);
+      transition: transform 0.2s var(--ease);
+    }
+    .cookie:hover { transform: rotate(-1deg) translateY(-4px); }
+    .cookie img { width: 100%; height: 150px; object-fit: cover; object-position: center; }
+    .cookie .pad { padding: 0.85rem 0.95rem 1rem; }
+    .cookie h3 { font-size: 1.45rem; color: var(--cocoa); }
+    .cookie p { font-size: 0.88rem; font-weight: 700; color: var(--muted); }
+    .tag {
+      position: absolute; top: 10px; right: 10px; background: var(--cherry); color: #fff;
+      font-family: "Lilita One", sans-serif; padding: 0.3rem 0.55rem; transform: rotate(6deg);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .occasions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-top: 1rem; }
+    .occ {
+      background: var(--cocoa-2); border: 3px solid var(--butter); padding: 1rem 0.85rem; min-height: 148px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+    }
+    .occ:nth-child(even) { transform: rotate(1.2deg); }
+    .occ span { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cherry); }
+    .occ strong { font-family: "Lilita One", sans-serif; font-size: 1.35rem; color: var(--butter); display: block; margin: 0.25rem 0; }
+    .occ p { font-size: 0.86rem; font-weight: 700; color: #f0d8c4; }
+    .tickets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin-top: 1rem; }
+    .ticket {
+      background: repeating-linear-gradient(90deg, var(--icing), var(--icing) 8px, #fff3df 8px, #fff3df 16px);
+      color: var(--ink); padding: 1.1rem 1rem 1.15rem; border-radius: 4px;
+      box-shadow: 0 10px 0 var(--butter);
+    }
+    .ticket b { font-family: "Lilita One", sans-serif; font-size: 1.7rem; color: var(--cherry); display: block; }
+    .ticket h3 { color: var(--cocoa); font-size: 1.35rem; margin: 0.15rem 0 0.3rem; }
+    .ticket p { font-weight: 700; font-size: 0.9rem; }
+
+    .order-band { text-align: center; padding: 3rem 1rem; }
+    .order-band p { margin: 0.5rem auto 1rem; max-width: 32rem; font-weight: 700; color: #f3dfcf; }
+
+    .sheet {
+      display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 1.4rem; align-items: start;
+      background: var(--icing); color: var(--ink); border-radius: 18px; padding: 1.3rem;
+      border: 4px solid var(--butter);
+    }
+    .sheet h2 { color: var(--cocoa); }
+    .sheet p { font-weight: 700; color: var(--muted); }
+    .sheet label { display: block; font-size: 0.72rem; font-weight: 800; margin-bottom: 0.2rem; }
+    .sheet input, .sheet textarea, .sheet select {
+      width: 100%; padding: 0.65rem 0.75rem; border: 2px solid #e4c9a8; border-radius: 8px;
+      font: inherit; margin-bottom: 0.6rem; background: #fff;
+    }
+    .sheet textarea { min-height: 100px; resize: vertical; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .note { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+    footer { text-align: center; padding: 1.6rem 1rem 1.8rem; font-size: 0.8rem; color: #e7cbb6; font-weight: 700; }
+    footer a { color: var(--butter-2); }
+    .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; margin: 0.35rem 0 0.9rem; }
+    .socials a {
+      display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 999px;
+      background: var(--butter); color: var(--ink); border: 2px solid var(--ink); font-weight: 800;
+    }
+    .socials a:hover { color: var(--ink); background: #fff; }
+
+    .js .pop { opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: var(--d, 0s); }
+    .js .pop.in { opacity: 1; transform: none; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    @media (max-width: 900px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+        flex-direction: column; align-items: stretch; background: var(--butter);
+        border-bottom: 4px solid var(--ink); padding: 0.4rem 0 0.8rem;
+      }
+      body.nav-open .nav-links { display: flex; }
+      .nav-links a { padding: 0.7rem 1.2rem; }
+      .case, .tickets, .sheet, .fields { grid-template-columns: 1fr; }
+      .occasions { grid-template-columns: 1fr 1fr; }
+      .occ:nth-child(even) { transform: none; }
+      .stage { min-height: 78vh; }
+      .stage::after { background: linear-gradient(180deg, rgba(42,22,15,0.25), rgba(42,22,15,0.82)); }
+    }
+    @media (max-width: 700px) {
+      .stage video { display: none; }
+      .stage .still { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .pop { opacity: 1; transform: none; }
+      .stage video { display: none; }
+      .stage .still { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo-ribbon" role="status">Template demo · sample cookie bakery — not a real business · AltruDigiTech</p>
+  <header>
+    <div class="nav-inner">
+      <a class="logo" href="#top"><strong>Maple Crumb</strong><small>Cookie window · GTA pickup</small></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#case">The case</a></li>
+        <li><a href="#how">How to order</a></li>
+        <li><a href="#order">Pre-order</a></li>
+        <li><a class="nav-cta" href="#order">Grab a box</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="stage" aria-label="Cookie tray">
+      <video autoplay muted loop playsinline poster="https://images.pexels.com/photos/20558713/pexels-photo-20558713.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+        <source src="https://videos.pexels.com/video-files/8477934/8477934-sd_640_360_24fps.mp4" type="video/mp4" />
+      </video>
+      <img class="still" src="https://images.pexels.com/photos/20558713/pexels-photo-20558713.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Chocolate chip cookies on a baking tray" width="1200" height="1600" />
+      <div class="stage-copy">
+        <span class="stamp">Baked this week</span>
+        <h1>Cookies, boxed<br />to order.</h1>
+        <p>Home-kitchen chocolate chip, double chocolate, and holiday tins. No walk-in counter — you pre-order, we bake, you pick up in the GTA.</p>
+        <div class="row">
+          <a class="btn btn-butter" href="#order">Pre-order a box</a>
+          <a class="btn btn-icing" href="#case">Peek in the case</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Chocolate chip</span><span>Double chocolate</span><span>Cooling-rack minis</span><span>Holiday tin</span><span>Saturday bake</span><span>Pickup only</span>
+        <span>Chocolate chip</span><span>Double chocolate</span><span>Cooling-rack minis</span><span>Holiday tin</span><span>Saturday bake</span><span>Pickup only</span>
+      </div>
+    </div>
+
+    <section id="case">
+      <div class="wrap">
+        <div class="case-head">
+          <h2>Today’s cookie case</h2>
+          <p>Every photo is a cookie. Swap these tiles for the baker’s own trays when a real client launches.</p>
+        </div>
+        <div class="case">
+          <article class="cookie pop">
+            <img src="https://images.pexels.com/photos/890577/pexels-photo-890577.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Plate of chocolate chip cookies" width="700" height="700" loading="lazy" />
+            <span class="tag">$28</span>
+            <div class="pad"><h3>Classic dozen</h3><p>Chocolate chip, stacked warm. Office boxes and thank-yous.</p><a href="#order">Order this</a></div>
+          </article>
+          <article class="cookie pop" style="--d:.06s">
+            <img src="https://images.pexels.com/photos/33810721/pexels-photo-33810721.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Double chocolate cookies on parchment" width="700" height="700" loading="lazy" />
+            <span class="tag">$32</span>
+            <div class="pad"><h3>Double chocolate</h3><p>Dark cookies loaded with chips. Small batch, sells out first.</p><a href="#order">Order this</a></div>
+          </article>
+          <article class="cookie pop" style="--d:.12s">
+            <img src="https://images.pexels.com/photos/20558713/pexels-photo-20558713.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Cookies on a parchment-lined tray" width="700" height="700" loading="lazy" />
+            <span class="tag">$36</span>
+            <div class="pad"><h3>Tray share</h3><p>A mixed tray for parties — chip, double, and a few extras.</p><a href="#order">Order this</a></div>
+          </article>
+          <article class="cookie pop">
+            <img src="https://images.pexels.com/photos/13815328/pexels-photo-13815328.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Cookies cooling on a wire rack" width="700" height="700" loading="lazy" />
+            <span class="tag">$24</span>
+            <div class="pad"><h3>Cooling-rack minis</h3><p>Smaller cookies, bigger count. Lunchboxes and meetings.</p><a href="#order">Order this</a></div>
+          </article>
+          <article class="cookie pop" style="--d:.06s">
+            <img src="https://images.pexels.com/photos/28122562/pexels-photo-28122562.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Stack of chocolate chip cookies" width="700" height="700" loading="lazy" />
+            <span class="tag">Quote</span>
+            <div class="pad"><h3>Chip tower</h3><p>A tall stack for sharing. Add a note if you need them nut-free.</p><a href="#order">Order this</a></div>
+          </article>
+          <article class="cookie pop" style="--d:.12s">
+            <img src="https://images.pexels.com/photos/230325/pexels-photo-230325.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Stack of homemade chocolate chip cookies" width="700" height="700" loading="lazy" />
+            <span class="tag">$34</span>
+            <div class="pad"><h3>Gift stack</h3><p>Tied box of chip cookies for hosts, teachers, and neighbours.</p><a href="#order">Order this</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="for">
+      <div class="wrap">
+        <h2>Boxes leave the kitchen for</h2>
+        <div class="occasions">
+          <article class="occ"><span>Weekday</span><strong>Office trays</strong><p>A dozen on the desk. Name the day and we box it for pickup.</p></article>
+          <article class="occ"><span>Party</span><strong>Birthdays</strong><p>Minis or a mixed tray. Tell us colours if you want icing later.</p></article>
+          <article class="occ"><span>Season</span><strong>Holiday tins</strong><p>Gift stacks for hosts and teachers. Order before the oven list closes.</p></article>
+          <article class="occ"><span>Thanks</span><strong>Host gifts</strong><p>A tied chip stack with a short note. Nut-free on request.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>Three tickets to pickup</h2>
+        <div class="tickets">
+          <article class="ticket"><b>01</b><h3>Pick the box</h3><p>Tell us the flavour, how many, and the day you need them.</p></article>
+          <article class="ticket"><b>02</b><h3>We confirm</h3><p>You get a total, allergen note, and a pickup window.</p></article>
+          <article class="ticket"><b>03</b><h3>Grab them warm</h3><p>Scarborough or Durham pickup. Bigger orders can ask about drop-off.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-band" id="order">
+      <div class="wrap">
+        <h2>The oven list closes 5 days out</h2>
+        <p>Send the date with your flavours so the batch is boxed and ready.</p>
+        <a class="btn btn-cherry" href="#sheet">Write the order</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap sheet" id="sheet">
+        <div>
+          <h2>Pre-order slip</h2>
+          <p>Demo form goes to AltruDigiTech until a real baker’s email is connected.</p>
+          <p class="note" style="margin-top:0.8rem">
+            Cookie photos: Pexels
+            <a href="https://www.pexels.com/photo/close-up-of-chocolate-chip-cookies-on-a-tray-20558713/">20558713</a>,
+            <a href="https://www.pexels.com/photo/plate-of-chocolate-chip-cookies-890577/">890577</a>,
+            <a href="https://www.pexels.com/photo/delicious-chocolate-chip-cookies-on-parchment-33810721/">33810721</a>,
+            <a href="https://www.pexels.com/photo/close-up-shot-of-chocolate-chip-cookies-13815328/">13815328</a>,
+            <a href="https://www.pexels.com/photo/chocolate-chip-cookies-28122562/">28122562</a>,
+            <a href="https://www.pexels.com/photo/230325/">230325</a>.
+            Hero video: <a href="https://www.pexels.com/video/a-person-holding-a-tray-with-cookies-8477934/">tray of cookies by Los Muertos Crew</a>.
+            Phones show the tray photo instead of the video.
+          </p>
+        </div>
+        <form data-altru-lead data-turnstile-theme="light" method="post" action="#">
+          <div class="fields">
+            <div>
+              <label for="lead-name">Name</label>
+              <input id="lead-name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div>
+              <label for="lead-email">Email</label>
+              <input id="lead-email" name="email" type="email" autocomplete="email" required />
+            </div>
+          </div>
+          <div class="fields">
+            <div>
+              <label for="pickup">Pickup</label>
+              <select id="pickup" name="pickup">
+                <option value="">Choose…</option>
+                <option>Scarborough</option>
+                <option>Pickering / Ajax</option>
+                <option>Oshawa / Durham</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="event-date">Date</label>
+              <input id="event-date" name="event_date" type="date" />
+            </div>
+          </div>
+          <label for="lead-message">Box</label>
+          <textarea id="lead-message" name="message" required placeholder="Classic dozen + gift stack, nut-free guest, Dec 12…"></textarea>
+          <p class="note">Protected by Cloudflare Turnstile.</p>
+          <div data-turnstile></div>
+          <button class="btn btn-cherry" type="submit" style="width:100%;margin-top:0.7rem;">Send the slip</button>
+          <p data-altru-lead-status hidden role="status" style="margin-top:0.6rem;font-weight:800;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p style="font-family:'Lilita One',sans-serif;font-size:1.35rem;color:var(--butter);margin-bottom:0.35rem;">Follow the bake</p>
+    <p class="note" style="margin-bottom:0.55rem;">Demo links — swap these for the baker’s own accounts at launch.</p>
+    <nav class="socials" aria-label="Social media">
+      <a href="https://www.instagram.com/altrudigitechdigitalstudio" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/altrudigitechdigitalstudio" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://www.linkedin.com/company/altrudigitech-digital-builders/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+    Maple Crumb Kitchen · cookie pre-order template ·
+    <a href="https://altrudigitech.com/templates">AltruDigiTech templates</a>
+  </footer>
+  <script src="assets/lead-form/altru-lead.js"></script>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('nav-links');
+      toggle.addEventListener('click', function () {
+        var open = document.body.classList.toggle('nav-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          document.body.classList.remove('nav-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open menu');
+        }
+      });
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var els = document.querySelectorAll('.pop');
+      if ('IntersectionObserver' in window && !reduce) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+          });
+        }, { threshold: 0.15 });
+        els.forEach(function (el) { io.observe(el); });
+      } else {
+        els.forEach(function (el) { el.classList.add('in'); });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -45,6 +45,11 @@ const CLIENTS = [
     clientId: 'noreena-kanwal',
     businessName: 'Noreena Kanwal — financial consultant (preview)',
   },
+  {
+    slug: 'home-bakery-demo',
+    clientId: 'home-bakery-demo',
+    businessName: 'Home bakery pre-order (template demo)',
+  },
 ]
 
 function loadDevVars(filePath) {

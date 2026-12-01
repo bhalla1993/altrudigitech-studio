@@ -16,6 +16,7 @@ const TEMPLATE_DEMO_PATHS = {
   'content-creator-demo': 'templates/creator/content-creator-demo',
   'real-estate-agent-profile': 'templates/services/real-estate-agent-profile',
   'pizzeria-demo': 'templates/business/pizzeria-demo',
+  'home-bakery-demo': 'templates/business/home-bakery-demo',
 }
 
 const MIME = {
