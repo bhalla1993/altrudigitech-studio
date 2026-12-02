@@ -17,7 +17,7 @@ New chat or fresh machine? Point the agent at **this file** plus [STUDIO_PLAN.md
 | **[PHASE_2_3_PLAN.md](./PHASE_2_3_PLAN.md)** | Worker slices A–E (routing + API) — mostly complete |
 | **[CUTOVER_CHECKLIST.md](./CUTOVER_CHECKLIST.md)** | Retire GitHub Pages, social, live URL checks |
 | **[NEXT_STEPS.md](./NEXT_STEPS.md)** | First paid client (Phase 4), promote, optional polish |
-| **[DEPLOY.md](./DEPLOY.md)** | Pages deploy overview |
+| **[DEPLOY.md](./DEPLOY.md)** | Pages deploy, **incident playbook** (blank SPA), verify assets |
 | **[PAGES_GIT.md](./PAGES_GIT.md)** | Cloudflare Pages ↔ GitHub builds |
 | **[WORKER_ROUTES.md](./WORKER_ROUTES.md)** | Wildcard DNS, Worker routes, `/api/lead` |
 | **[INTAKE_AND_LEADS.md](./INTAKE_AND_LEADS.md)** | StudioIntakeForm, Turnstile, API, HTML emails |
@@ -75,9 +75,10 @@ Folder name can be anything (`altrudigitech-studio` is clearer than legacy `altr
 | `npm run deploy:worker` | Worker + routes + API |
 | `npm run dev:worker` | Local Worker (8787) |
 | `npm run verify:subdomains` | curl smoke test for subdomains |
+| `npm run verify:pages-assets` | every `dist/assets/*.js` **200** on origin + key SPA routes |
 | `npm run test:resend` | Resend API test |
 
-After **`config/hosts.json`** or Worker code changes → **`npm run deploy:worker`**. After studio/client static changes → **`git push origin main`**. Use **`deploy:cf`** only for emergency overrides.
+After **`config/hosts.json`** or Worker code changes → **`npm run deploy:worker`**. After studio/client static changes → **`git push origin main`** → wait for Pages **Success** → **`npm run verify:pages-assets`**. Use **`deploy:cf`** only for emergency overrides (see [DEPLOY.md](./DEPLOY.md) § Incident playbook).
 
 ---
 
