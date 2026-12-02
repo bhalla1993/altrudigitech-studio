@@ -36,7 +36,7 @@ First manual project create (if needed):
 npx wrangler pages project create altrudigitech-studio --production-branch=main
 ```
 
-`npm run deploy:cf` runs `npm run build` then `wrangler pages deploy dist`.
+`npm run deploy:cf` runs `npm run build` then `wrangler pages deploy dist` with **`--skip-caching`** so every `/assets/*` file is uploaded (avoids blank SPA from deduped Wrangler uploads).
 
 ### Blank screen / “Expected JavaScript module” after deploy
 

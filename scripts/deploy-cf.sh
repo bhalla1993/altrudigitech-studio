@@ -15,4 +15,6 @@ if [[ -n "${TURNSTILE_SITE_KEY:-}" ]]; then
 fi
 
 npm run build
-wrangler pages deploy dist --project-name=altrudigitech-studio --commit-dirty=true
+# --skip-caching: always upload every file. Default wrangler dedupe can publish a
+# deployment whose index references /assets/*.js chunks that are not attached → blank SPA.
+wrangler pages deploy dist --project-name=altrudigitech-studio --commit-dirty=true --skip-caching
