@@ -17,6 +17,7 @@ import imgLuxuryPlumbing from '../assets/images/luxury-plumbing.png'
 import imgRealEstateAgent from '../assets/images/real-estate-agent.png'
 import imgRealEstateAgentProfile from '../assets/images/real-estate-agent-profile.png'
 import imgPizzeriaDemo from '../assets/images/pizzeria-demo.png'
+import imgHomeBakeryDemo from '../assets/images/home-bakery-demo.png'
 import imgSnowRemoval from '../assets/images/snow-removal.png'
 import imgStudentResume from '../assets/images/student-resume.png'
 
@@ -219,7 +220,8 @@ export const templates = [
     tags: ['Business', 'Bakery', 'Food', 'Pre-order', 'Home-based'],
     shortDescription:
       'Showcase-first home bakery page—product grid, 3-step pre-order flow, custom order form, and pickup-focused copy for IG bakers.',
-    thumbnail: imgBakeryShop,
+    thumbnail: imgHomeBakeryDemo,
+    thumbnailObjectPosition: 'top',
     demoUrl: `${BASE}templates/business/home-bakery-demo/`,
     clientExampleSlug: 'home-bakery-demo',
     clientExampleUrl: `${BASE}sites/home-bakery-demo/`,

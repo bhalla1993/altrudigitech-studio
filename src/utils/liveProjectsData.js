@@ -1,5 +1,5 @@
 import localTopSpotThumbnail from '../assets/images/LocalTopSpot-optimized.jpg'
-import resumeThumbnail from '../assets/images/Resume-optimized.jpg'
+import shivabhallaPortfolioThumbnail from '../assets/images/shivabhalla-portfolio-optimized.jpg'
 import sparkShotsThumbnail from '../assets/images/SparkShots-optimized.jpg'
 import { brand, studioLabs } from './siteData'
 
@@ -8,13 +8,14 @@ const localTopSpotLab = studioLabs.find((lab) => lab.title === 'LocalTopSpot')
 export const liveProjects = [
   {
     id: 'shivabhalla-portfolio',
-    title: 'Shiva Bhalla — Student resume showcase',
+    title: 'Shiva Bhalla — Portfolio showcase',
     description:
-      `Professional resume on ${brand.subdomainExample.replace('your-business', 'shivabhalla')} — AltruDigiTech lead form, Turnstile, and studio subdomain hosting (student Starter family).`,
-    badge: 'Student showcase',
+      `Live engineer portfolio on ${brand.subdomainExample.replace('your-business', 'shivabhalla')} — AltruDigiTech lead form, Turnstile, and studio subdomain hosting.`,
+    badge: 'Live showcase',
     ctaLabel: 'Visit shivabhalla.altrudigitech.com',
     url: 'https://shivabhalla.altrudigitech.com/',
-    thumbnail: resumeThumbnail,
+    thumbnail: shivabhallaPortfolioThumbnail,
+    thumbnailObjectPosition: 'top center',
   },
   {
     id: 'sparkshots-photography-website',
