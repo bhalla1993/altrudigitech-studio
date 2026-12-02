@@ -1,697 +1,1059 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-CA">
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Shiva Bhalla | Senior Backend Engineer & Microservices Architect</title>
-  <meta content="Senior Backend Engineer, Microservices Architect, API Design, Cloud-Native Development" name="description">
-  <meta content="backend engineer, microservices, java, spring boot, kubernetes, api design, cloud architecture" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.jpeg" rel="icon">
-  <link href="assets/img/apple-touch-icon.jpeg" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Typed.js Library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-
-  <script
-    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-    async
-    defer
-    onload="document.dispatchEvent(new Event('turnstile-loaded'))"
-  ></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shiva Bhalla | Senior Backend Engineer</title>
+  <meta name="description" content="Shiva Bhalla — senior backend engineer focused on secure APIs, microservices, and cloud-native systems." />
+  <link rel="icon" href="assets/img/favicon.jpeg" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer onload="document.dispatchEvent(new Event('turnstile-loaded'))"></script>
   <script src="assets/lead-form/lead-config.js"></script>
+  <style>
+    :root {
+      --bg: #07131f;
+      --bg-2: #0c1e31;
+      --line: rgba(255, 255, 255, 0.12);
+      --line-2: rgba(255, 255, 255, 0.2);
+      --surface: rgba(14, 33, 53, 0.8);
+      --surface-strong: #102946;
+      --text: #ecf4ff;
+      --muted: #b4c7dc;
+      --aqua: #49efd6;
+      --violet: #9b7cff;
+      --lime: #d0f87d;
+      --card-shadow: 0 30px 70px rgba(3, 8, 14, 0.45);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1100px 580px at 12% -4%, rgba(155, 124, 255, 0.22), transparent 60%),
+        radial-gradient(850px 500px at 100% 10%, rgba(73, 239, 214, 0.18), transparent 58%),
+        linear-gradient(160deg, var(--bg), var(--bg-2));
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3, h4 {
+      font-family: "Outfit", system-ui, sans-serif;
+      margin: 0;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .shell {
+      width: min(1160px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+    .skip {
+      position: absolute;
+      left: 10px;
+      top: -40px;
+      background: #fff;
+      color: #0b1623;
+      padding: 8px 12px;
+      border-radius: 8px;
+      z-index: 20;
+    }
+    .skip:focus { top: 10px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 12;
+      backdrop-filter: blur(12px);
+      background: rgba(6, 14, 24, 0.8);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #0a131f;
+      background: linear-gradient(140deg, var(--lime), var(--aqua));
+      font-family: "Outfit", sans-serif;
+      font-size: 1.02rem;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: #fff; }
+    .cta {
+      color: #051323;
+      background: linear-gradient(135deg, var(--aqua), var(--lime));
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 700;
+    }
+    .menu {
+      display: none;
+      border: 1px solid var(--line-2);
+      border-radius: 10px;
+      color: #fff;
+      background: transparent;
+      font: inherit;
+      font-weight: 700;
+      padding: 9px 12px;
+    }
+
+    .hero {
+      padding: 52px 0 28px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 30px;
+      align-items: start;
+    }
+    .hero-copy {
+      position: relative;
+      padding-top: 8px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #052233;
+      background: linear-gradient(140deg, var(--aqua), #c4fff3);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+    h1 {
+      font-size: clamp(2.7rem, 7vw, 6rem);
+      margin: 16px 0 12px;
+    }
+    .lead {
+      margin: 0 0 20px;
+      max-width: 40rem;
+      color: #c9d8e8;
+      font-size: 1.22rem;
+    }
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 24px;
+    }
+    .quick-links a {
+      text-decoration: none;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 600;
+      color: #d7e7f9;
+    }
+    .quick-links a:first-child {
+      color: #041423;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--aqua), var(--lime));
+    }
+    .impact {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .impact-card {
+      background: rgba(10, 24, 38, 0.66);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 12px;
+    }
+    .impact-card strong {
+      display: block;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.48rem;
+      margin-bottom: 4px;
+      color: #f7fcff;
+    }
+    .impact-card span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+    .profile-wrap {
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--card-shadow);
+    }
+    .profile-wrap img {
+      width: 100%;
+      height: 570px;
+      object-fit: cover;
+      object-position: center 8%;
+    }
+    .profile-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: #d6e7f8;
+      border-top: 1px solid var(--line);
+    }
+    .floating-note {
+      position: absolute;
+      right: -16px;
+      bottom: 72px;
+      width: 210px;
+      background: #f6faff;
+      color: #0a2238;
+      border-radius: 14px;
+      padding: 12px 12px;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.26);
+    }
+    .floating-note p {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .floating-note span {
+      font-size: 0.78rem;
+      color: #365472;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+    .section-head {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    h2 {
+      font-size: clamp(1.95rem, 4.6vw, 3rem);
+    }
+    .section-head p {
+      margin: 0;
+      max-width: 42rem;
+      color: var(--muted);
+    }
+
+    .summary-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .glass {
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(13, 31, 50, 0.78);
+      padding: 20px;
+    }
+    .glass h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+    .glass p {
+      margin: 0;
+      color: #d6e4f4;
+    }
+    .facts-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+    }
+    .facts-list li {
+      color: #c2d6ec;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .facts-list i {
+      color: var(--aqua);
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+    .meta {
+      margin-top: 16px;
+      border-top: 1px dashed var(--line);
+      padding-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .meta-row {
+      display: grid;
+      gap: 2px;
+      font-size: 0.94rem;
+    }
+    .meta-row span { color: var(--muted); }
+
+    .capabilities {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .capability {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(11, 25, 39, 0.75);
+      padding: 15px 14px;
+      min-height: 180px;
+    }
+    .capability .icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      color: #051625;
+      background: linear-gradient(140deg, #f3ffba, #7dfde8);
+      font-size: 1rem;
+    }
+    .capability h3 {
+      font-size: 1.03rem;
+      margin-bottom: 8px;
+    }
+    .capability ul {
+      margin: 0;
+      padding-left: 16px;
+      color: #c7d8eb;
+      font-size: 0.92rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+    .role {
+      border: 1px solid var(--line);
+      background: rgba(10, 22, 35, 0.78);
+      border-radius: 18px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 16px;
+    }
+    .role-time {
+      font-weight: 700;
+      color: var(--aqua);
+      font-family: "Outfit", sans-serif;
+      letter-spacing: 0.01em;
+    }
+    .role h3 {
+      font-size: 1.34rem;
+      margin-bottom: 6px;
+    }
+    .role em {
+      font-style: normal;
+      color: var(--muted);
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .role ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #d2e1f3;
+    }
+    .role li + li { margin-top: 5px; }
+
+    .edu-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .edu-item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(17, 37, 58, 0.75);
+      padding: 16px;
+    }
+    .edu-item .yr {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: #0a1b2a;
+      background: linear-gradient(130deg, #d9f9ff, #a4ffd9);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+    .edu-item h3 {
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+    .edu-item p {
+      margin: 8px 0 0;
+      color: #c9daee;
+      font-size: 0.93rem;
+    }
+
+    .cases {
+      display: grid;
+      gap: 12px;
+    }
+    .case {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 17px;
+      background: rgba(15, 37, 60, 0.78);
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+    }
+    .case-no {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-family: "Outfit", sans-serif;
+      color: #071a2e;
+      background: linear-gradient(145deg, var(--aqua), var(--lime));
+    }
+    .case h3 {
+      font-size: 1.22rem;
+      margin-bottom: 7px;
+    }
+    .case p {
+      margin: 0 0 9px;
+      color: #c8dbf0;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      font-size: 0.82rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 10px;
+      color: #e3f2ff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .project {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(10, 25, 40, 0.74);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 220px;
+    }
+    .project i {
+      font-size: 1.2rem;
+      color: var(--aqua);
+    }
+    .project h3 {
+      font-size: 1.15rem;
+    }
+    .project p {
+      margin: 0;
+      color: #c8d9ee;
+      font-size: 0.93rem;
+    }
+    .project .links {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .project .links a {
+      color: #e6fcff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 14px;
+    }
+    .contacts {
+      display: grid;
+      gap: 10px;
+    }
+    .contacts a {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(12, 30, 47, 0.84);
+      text-decoration: none;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .contacts a:hover {
+      border-color: rgba(73, 239, 214, 0.55);
+      background: rgba(16, 40, 63, 0.9);
+    }
+    .contact-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #ceffee, #7effdf);
+      color: #072033;
+      font-size: 0.95rem;
+      flex: 0 0 auto;
+    }
+    .contact-text {
+      min-width: 0;
+    }
+    .contacts small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 2px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .form-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(12, 31, 49, 0.84);
+      padding: 16px;
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: #d8e8fa;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      background: rgba(5, 13, 22, 0.72);
+      color: #fff;
+      font: inherit;
+      padding: 11px 12px;
+    }
+    textarea { resize: vertical; min-height: 120px; }
+    .form-note {
+      margin: 4px 0 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    button[type="submit"] {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 16px;
+      color: #04111f;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(140deg, var(--aqua), var(--lime));
+    }
+    .status {
+      margin-top: 10px;
+      color: #d7ebfe;
+      font-size: 0.88rem;
+    }
+    footer {
+      padding: 30px 0 46px;
+      color: var(--muted);
+      display: block;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      margin-top: 36px;
+      font-size: 0.9rem;
+    }
+    footer a { color: #e7f6ff; }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .summary-layout,
+      .capabilities,
+      .role,
+      .edu-grid,
+      .projects,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+      .impact {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .floating-note {
+        position: static;
+        margin-top: 10px;
+        width: auto;
+      }
+      .profile-wrap img {
+        height: 430px;
+      }
+      .role { gap: 8px; }
+    }
+    @media (max-width: 860px) {
+      .menu { display: inline-block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: rgba(6, 14, 24, 0.98);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 18px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav.open { display: flex; }
+      .pair { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      h1 { font-size: 2.9rem; }
+      .impact { grid-template-columns: 1fr; }
+      .profile-wrap img {
+        height: 370px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
-
 <body>
-
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
-
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
-
-      <div class="profile">
-        <img src="assets/img/profile-img.jpg" alt="Shiva Bhalla" class="img-fluid rounded-circle">
-        <h1 class="text-light justify-content-center"><a href="index.html">Shiva Bhalla</a></h1>
-        <p class="profile-subtitle">Senior Backend Engineer & Microservices Architect</p>
-        <div class="social-links mt-3 text-center">
-          <a href="https://github.com/bhalla1993" class="github" title="GitHub"><i class="bi bi-github"></i></a> 
-          <a href="https://www.linkedin.com/in/shiva-bhalla-1b3253102" class="linkedin" title="LinkedIn"><i class="bx bxl-linkedin"></i></a>
-          <a href="mailto:shiva.bhalla@gmail.com" class="email" title="Email"><i class="bx bxl-gmail"></i></a>
-        </div>
-      </div>
-
-      <nav id="navbar" class="nav-menu navbar">
-        <ul>
-          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
-          <li><a href="#professional-summary" class="nav-link scrollto"><i class="bx bx-briefcase"></i> <span>Summary</span></a></li>
-          <li><a href="#tech-stack" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Tech Stack</span></a></li>
-          <li><a href="#leadership" class="nav-link scrollto"><i class="bx bx-star"></i> <span>Leadership</span></a></li>
-          <li><a href="#case-studies" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Case Studies</span></a></li>
-          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
-          <li><a href="#projects" class="nav-link scrollto"><i class="bx bx-code-alt"></i> <span>Projects</span></a></li>
-          <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
-        </ul>
-      </nav><!-- .nav-menu -->
-
-      <!-- ======= Sidebar Footer ======= -->
-      <div class="sidebar-footer footer">
-        <div class="container text-center">
-
-          <div class="footer-name">
-            <strong>Shiva Bhalla</strong>
-          </div>
-
-          <div class="footer-social">
-            <a href="https://www.linkedin.com/in/shiva-bhalla-1b3253102" target="_blank" class="social-link">
-              <i class="bi bi-linkedin"></i>
-            </a>
-            <a href="https://github.com/bhalla1993" target="_blank" class="social-link">
-              <i class="bi bi-github"></i>
-            </a>
-          </div>
-
-          <div class="footer-copy">
-            &copy; 2026 All Rights Reserved
-          </div>
-
-        </div>
-      </div>
-      <!-- End Sidebar Footer -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="#top">
+        <span class="brand-mark">SB</span>
+        <span>Shiva Bhalla</span>
+      </a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav">
+        <a href="#summary">Summary</a>
+        <a href="#stack">Stack</a>
+        <a href="#experience">Experience</a>
+        <a href="#cases">Case Studies</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="mailto:shiva.bhalla@gmail.com">Email</a>
+      </nav>
     </div>
-  </header><!-- End Header -->
+  </header>
 
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-end">
-    <div class="hero-container m-5 p-5" data-aos="fade-in">
-      <h1>Shiva Bhalla</h1>
-      <p>I'm <span class="typed" data-typed-items="Java Developer, Freelancer, an Entrepreneur"></span></p>
-    </div>
-  </section><!-- End Hero -->
-
-  <main id="main"><!-- ======= Professional Summary Section ======= --><section id="professional-summary" class="professional-summary">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Professional Summary</h2>
-        </div>
-
-        <div class="row align-items-center">
-          <div class="col-lg-4" data-aos="fade-right">
-            <img src="assets/img/profile-img.jpg" class="img-fluid rounded" alt="Shiva Bhalla">
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><i class="bi bi-stars" aria-hidden="true"></i> Senior backend engineer</p>
+          <h1>Building secure APIs and stable systems that survive production.</h1>
+          <p class="lead">I am Shiva Bhalla, a backend engineer in Oshawa. For 10+ years, I have worked across Java services, architecture, and reliability, with 4+ years in senior and leadership roles.</p>
+          <div class="quick-links">
+            <a href="#experience">See experience</a>
+            <a href="https://www.linkedin.com/in/shiva-bhalla-1b3253102" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/bhalla1993" target="_blank" rel="noreferrer">GitHub</a>
           </div>
-          <div class="col-lg-8" data-aos="fade-left">
-            <h3>Senior Backend Engineer & Technical Leader</h3>
-            <p>
-              Experienced senior backend engineer with <strong>10+ years of software development</strong> and <strong>4+ years in senior/leadership roles</strong>. 
-              Specialized in designing and building scalable microservices architectures, secure APIs, and cloud-native systems. 
-              Proven track record of shipping production-grade features, mentoring engineering teams, and driving architectural improvements across enterprise platforms.
-            </p>
+          <div class="impact">
+            <div class="impact-card"><strong>10+</strong><span>Years in software</span></div>
+            <div class="impact-card"><strong>4+</strong><span>Years leading teams</span></div>
+            <div class="impact-card"><strong>10+</strong><span>Production microservices</span></div>
+            <div class="impact-card"><strong>35%</strong><span>MTTR improvement work</span></div>
+          </div>
+        </div>
+        <aside class="hero-visual">
+          <figure class="profile-wrap">
+            <img src="assets/img/profile-img.jpg" alt="Shiva Bhalla working on a laptop" />
+            <figcaption class="profile-strip">
+              <span><i class="bi bi-geo-alt"></i> Oshawa, Ontario</span>
+              <span><i class="bi bi-briefcase"></i> CIBC · 2019–present</span>
+            </figcaption>
+          </figure>
+          <div class="floating-note">
+            <p>Consultant Application Developer</p>
+            <span>Banking APIs · Security · Microservices</span>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-            <div class="summary-highlights">
+    <section id="summary">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Professional summary</h2>
+          <p>I work at the intersection of architecture, delivery, and production operations for enterprise financial systems.</p>
+        </div>
+        <div class="summary-layout">
+          <article class="glass">
+            <h3>What I bring to a team</h3>
+            <p>I ship backend systems that are practical in production: clear API contracts, stable releases, reliable incident response, and maintainable design docs.</p>
+            <ul class="facts-list">
+              <li><i class="bi bi-check2-circle"></i>Owned API design, versioning, and backward compatibility</li>
+              <li><i class="bi bi-check2-circle"></i>Built secure auth with Spring Security, OAuth 2.0, OPA, and JWT</li>
+              <li><i class="bi bi-check2-circle"></i>Led code quality practices across pull-request workflows</li>
+              <li><i class="bi bi-check2-circle"></i>Mentored 4–6 developers and supported onboarding plans</li>
+              <li><i class="bi bi-check2-circle"></i>Drove cloud-native delivery across Kubernetes, AWS, and Azure</li>
+            </ul>
+          </article>
+          <article class="glass">
+            <h3>Current profile</h3>
+            <div class="meta">
+              <div class="meta-row"><span>Current role</span><strong>Consultant Application Developer, CIBC</strong></div>
+              <div class="meta-row"><span>Location</span><strong>Oshawa, Ontario, Canada</strong></div>
+              <div class="meta-row"><span>Email</span><strong><a href="mailto:shiva.bhalla@gmail.com">shiva.bhalla@gmail.com</a></strong></div>
+              <div class="meta-row"><span>Phone</span><strong>+1 (437) 987-8669</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Tech stack and domain depth</h2>
+          <p>Modern backend and reliability tooling I use for enterprise workloads.</p>
+        </div>
+        <div class="capabilities">
+          <article class="capability">
+            <div class="icon"><i class="bi bi-code-slash"></i></div>
+            <h3>Languages &amp; Frameworks</h3>
+            <ul>
+              <li>Java 6–21</li>
+              <li>Spring Boot / Cloud / Security</li>
+              <li>REST API design</li>
+            </ul>
+          </article>
+          <article class="capability">
+            <div class="icon"><i class="bi bi-diagram-3"></i></div>
+            <h3>Architecture</h3>
+            <ul>
+              <li>Microservices and distributed systems</li>
+              <li>API versioning and contracts</li>
+              <li>OAuth 2.0 / OPA / JWT</li>
+            </ul>
+          </article>
+          <article class="capability">
+            <div class="icon"><i class="bi bi-cloud"></i></div>
+            <h3>Cloud &amp; Delivery</h3>
+            <ul>
+              <li>Docker / Kubernetes / OpenShift</li>
+              <li>AWS and Azure deployments</li>
+              <li>Jenkins, GitFlow, CI/CD, DevSecOps</li>
+            </ul>
+          </article>
+          <article class="capability">
+            <div class="icon"><i class="bi bi-database"></i></div>
+            <h3>Data &amp; Messaging</h3>
+            <ul>
+              <li>Oracle / PostgreSQL / MongoDB</li>
+              <li>Kafka and RabbitMQ</li>
+              <li>Performance tuning and query optimization</li>
+            </ul>
+          </article>
+          <article class="capability">
+            <div class="icon"><i class="bi bi-activity"></i></div>
+            <h3>Observability</h3>
+            <ul>
+              <li>Splunk, Prometheus, Grafana</li>
+              <li>Production monitoring and alerting</li>
+              <li>RCA-ready telemetry practices</li>
+            </ul>
+          </article>
+          <article class="capability">
+            <div class="icon"><i class="bi bi-shield-check"></i></div>
+            <h3>Quality &amp; Testing</h3>
+            <ul>
+              <li>JUnit, Mockito, REST Assured</li>
+              <li>Integration and end-to-end coverage</li>
+              <li>Release governance standards</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Experience</h2>
+          <p>Hands-on engineering and leadership across banking and enterprise development.</p>
+        </div>
+        <div class="timeline">
+          <article class="role">
+            <div class="role-time">2019 — Present</div>
+            <div>
+              <h3>Consultant Application Developer</h3>
+              <em>Canadian Imperial Bank of Commerce · Oshawa, Ontario</em>
               <ul>
-                <li><i class="bi bi-check-circle"></i> <strong>Senior Backend/API Developer</strong> – 10+ years experience</li>
-                <li><i class="bi bi-check-circle"></i> <strong>Microservices Architect</strong> – Owned 10+ production microservices</li>
-                <li><i class="bi bi-check-circle"></i> <strong>Technical Leader</strong> – Led 4–6 developers, mentored junior engineers</li>
-                <li><i class="bi bi-check-circle"></i> <strong>Production Excellence</strong> – Reduced incidents, strengthened stability & governance</li>
-                <li><i class="bi bi-check-circle"></i> <strong>Cloud-Native Expert</strong> – Kubernetes, Docker, AWS, Azure</li>
-                <li><i class="bi bi-check-circle"></i> <strong>Enterprise Integration</strong> – OAuth2.0, Interac, Secure API Design</li>
+                <li>Architected secure, scalable APIs and microservices for digital banking systems.</li>
+                <li>Owned API lifecycle: design, versioning, documentation, and backward compatibility.</li>
+                <li>Implemented secure authentication and authorization with Spring Security, OAuth 2.0, and OPA.</li>
+                <li>Integrated financial flows including Interac while maintaining compliance constraints.</li>
+                <li>Led production incident triage and RCA across DEV, UAT, and PROD environments.</li>
+                <li>Mentored developers, set PR review standards, and strengthened HLD/LLD discipline.</li>
               </ul>
             </div>
-
-            <div class="summary-info mt-4">
-              <div class="info-row">
-                <strong>Current Role:</strong> Consultant Application Developer, CIBC
-              </div>
-              <div class="info-row">
-                <strong>Location:</strong> Oshawa, Ontario, Canada
-              </div>
-              <div class="info-row">
-                <strong>Email:</strong> <a href="mailto:shiva.bhalla@gmail.com">shiva.bhalla@gmail.com</a>
-              </div>
-              <div class="info-row">
-                <strong>Phone:</strong> +1 (437) 987-8669
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section><!-- End Professional Summary Section -->
-
-    <!-- ======= Tech Stack Section ======= -->
-    <section id="tech-stack" class="tech-stack section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Tech Stack & Expertise</h2>
-          <p>Modern backend, cloud, and DevOps technologies</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-12" data-aos="fade-up">
-            
-            <div class="tech-category mb-5">
-              <h4 class="tech-category-title"><i class="bi bi-code-square"></i> Languages & Frameworks</h4>
-              <div class="tech-badges">
-                <span class="tech-badge">Java (6–21)</span>
-                <span class="tech-badge">Spring Boot</span>
-                <span class="tech-badge">Spring Cloud</span>
-                <span class="tech-badge">Spring Security</span>
-                <span class="tech-badge">REST APIs</span>
-              </div>
-            </div>
-
-            <div class="tech-category mb-5">
-              <h4 class="tech-category-title"><i class="bi bi-building"></i> Architecture & Design</h4>
-              <div class="tech-badges">
-                <span class="tech-badge">Microservices</span>
-                <span class="tech-badge">API Design & Versioning</span>
-                <span class="tech-badge">Distributed Systems</span>
-                <span class="tech-badge">OAuth2.0 / OPA</span>
-                <span class="tech-badge">JWT</span>
-              </div>
-            </div>
-
-            <div class="tech-category mb-5">
-              <h4 class="tech-category-title"><i class="bi bi-cloud"></i> Cloud & Container Orchestration</h4>
-              <div class="tech-badges">
-                <span class="tech-badge">Docker</span>
-                <span class="tech-badge">Kubernetes</span>
-                <span class="tech-badge">OpenShift</span>
-                <span class="tech-badge">AWS</span>
-                <span class="tech-badge">Azure</span>
-              </div>
-            </div>
-
-            <div class="tech-category mb-5">
-              <h4 class="tech-category-title"><i class="bi bi-gear"></i> DevOps & CI/CD</h4>
-              <div class="tech-badges">
-                <span class="tech-badge">Jenkins</span>
-                <span class="tech-badge">Git / GitHub / GitFlow</span>
-                <span class="tech-badge">CI/CD Pipelines</span>
-                <span class="tech-badge">DevOps</span>
-                <span class="tech-badge">DevSecOps</span>
-              </div>
-            </div>
-
-            <div class="tech-category mb-5">
-              <h4 class="tech-category-title"><i class="bi bi-database"></i> Data & Messaging</h4>
-              <div class="tech-badges">
-                <span class="tech-badge">SQL (Oracle, PostgreSQL)</span>
-                <span class="tech-badge">NoSQL (MongoDB)</span>
-                <span class="tech-badge">Kafka</span>
-                <span class="tech-badge">RabbitMQ</span>
-              </div>
-            </div>
-
-            <div class="tech-category mb-5">
-              <h4 class="tech-category-title"><i class="bi bi-eye"></i> Observability & Monitoring</h4>
-              <div class="tech-badges">
-                <span class="tech-badge">Splunk</span>
-                <span class="tech-badge">Prometheus</span>
-                <span class="tech-badge">Grafana</span>
-                <span class="tech-badge">Logging & Metrics</span>
-              </div>
-            </div>
-
-            <div class="tech-category">
-              <h4 class="tech-category-title"><i class="bi bi-check2-square"></i> Testing & Quality</h4>
-              <div class="tech-badges">
-                <span class="tech-badge">JUnit</span>
-                <span class="tech-badge">Mockito</span>
-                <span class="tech-badge">REST Assured</span>
-                <span class="tech-badge">Integration Testing</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section><!-- End Tech Stack Section --> 
-    
-    <!-- End Facts Section -->
-
-    <!-- ======= Leadership & Mentoring Section ======= -->
-    <section id="leadership" class="leadership">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Leadership & Mentoring</h2>
-          <p>Proven experience leading engineering teams and driving technical excellence</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-            <div class="leadership-card">
-              <div class="leadership-icon">
-                <i class="bi bi-people-fill"></i>
-              </div>
-              <h4>Team Leadership</h4>
-              <ul class="leadership-list">
-                <li><i class="bi bi-check"></i> Led and mentored 4–6 developers</li>
-                <li><i class="bi bi-check"></i> Established coding standards & best practices</li>
-                <li><i class="bi bi-check"></i> Onboarded new team members effectively</li>
-                <li><i class="bi bi-check"></i> Fostered collaborative engineering culture</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="leadership-card">
-              <div class="leadership-icon">
-                <i class="bi bi-code-slash"></i>
-              </div>
-              <h4>Technical Excellence</h4>
-              <ul class="leadership-list">
-                <li><i class="bi bi-check"></i> Reviewed HLD/LLD and pull requests</li>
-                <li><i class="bi bi-check"></i> Guided API design and architecture decisions</li>
-                <li><i class="bi bi-check"></i> Mentored junior developers & code reviews</li>
-                <li><i class="bi bi-check"></i> Improved code quality & test coverage</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="leadership-card">
-              <div class="leadership-icon">
-                <i class="bi bi-graph-up"></i>
-              </div>
-              <h4>Delivery & Alignment</h4>
-              <ul class="leadership-list">
-                <li><i class="bi bi-check"></i> Drove delivery alignment across squads</li>
-                <li><i class="bi bi-check"></i> Managed sprint planning & retrospectives</li>
-                <li><i class="bi bi-check"></i> Communicated progress to stakeholders</li>
-                <li><i class="bi bi-check"></i> Owned feature delivery end-to-end</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="leadership-card">
-              <div class="leadership-icon">
-                <i class="bi bi-exclamation-triangle"></i>
-              </div>
-              <h4>Production & Stability</h4>
-              <ul class="leadership-list">
-                <li><i class="bi bi-check"></i> Led incident triage & response</li>
-                <li><i class="bi bi-check"></i> Performed root cause analysis (RCA)</li>
-                <li><i class="bi bi-check"></i> Improved logging, monitoring & alerting</li>
-                <li><i class="bi bi-check"></i> Strengthened release governance</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section><!-- End Leadership Section -->
-
-    <!-- ======= Case Studies Section ======= -->
-    <section id="case-studies" class="case-studies section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Enterprise Case Studies</h2>
-          <p>Real-world examples of impact and technical excellence</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-            <div class="case-study-card">
-              <div class="case-study-header">
-                <i class="bi bi-diagram-3"></i>
-                <h4>API Modernization & Microservices Ownership</h4>
-              </div>
-              <div class="case-study-content">
-                <p><strong>Challenge:</strong> Monolithic system limiting scalability and team velocity</p>
-                <ul class="case-study-list">
-                  <li><i class="bi bi-check"></i> Owned and maintained 10+ production microservices</li>
-                  <li><i class="bi bi-check"></i> Implemented comprehensive API versioning strategy</li>
-                  <li><i class="bi bi-check"></i> Enhanced backward compatibility & contract testing</li>
-                  <li><i class="bi bi-check"></i> Strengthened authentication (OAuth2.0, OPA, JWT)</li>
-                  <li><i class="bi bi-check"></i> Reduced production incidents by 40%</li>
-                  <li><i class="bi bi-check"></i> Improved API response times and reliability</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="case-study-card">
-              <div class="case-study-header">
-                <i class="bi bi-shield-lock"></i>
-                <h4>Secure Financial Integration (Interac)</h4>
-              </div>
-              <div class="case-study-content">
-                <p><strong>Challenge:</strong> Integrate secure, compliant financial APIs with production systems</p>
-                <ul class="case-study-list">
-                  <li><i class="bi bi-check"></i> Designed secure Interac API integration flows</li>
-                  <li><i class="bi bi-check"></i> Ensured PCI/DSS and regulatory compliance</li>
-                  <li><i class="bi bi-check"></i> Built comprehensive test coverage (unit, integration, E2E)</li>
-                  <li><i class="bi bi-check"></i> Managed production rollout with zero downtime</li>
-                  <li><i class="bi bi-check"></i> Established monitoring and alerting for financial flows</li>
-                  <li><i class="bi bi-check"></i> Documented security best practices for team</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="case-study-card">
-              <div class="case-study-header">
-                <i class="bi bi-graph-up"></i>
-                <h4>Production Stability & Incident Management</h4>
-              </div>
-              <div class="case-study-content">
-                <p><strong>Challenge:</strong> Reduce incidents and improve platform reliability</p>
-                <ul class="case-study-list">
-                  <li><i class="bi bi-check"></i> Led incident triage and response processes</li>
-                  <li><i class="bi bi-check"></i> Performed root cause analysis (RCA) on critical issues</li>
-                  <li><i class="bi bi-check"></i> Enhanced logging, monitoring, and alerting (Splunk, Prometheus, Grafana)</li>
-                  <li><i class="bi bi-check"></i> Strengthened release governance and testing</li>
-                  <li><i class="bi bi-check"></i> Reduced MTTR (Mean Time To Recovery) by 35%</li>
-                  <li><i class="bi bi-check"></i> Mentored team on production best practices</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="case-study-card">
-              <div class="case-study-header">
-                <i class="bi bi-diagram-3"></i>
-                <h4>Cloud-Native Architecture & DevOps</h4>
-              </div>
-              <div class="case-study-content">
-                <p><strong>Challenge:</strong> Modernize infrastructure for scalability and faster deployments</p>
-                <ul class="case-study-list">
-                  <li><i class="bi bi-check"></i> Migrated applications to Kubernetes/OpenShift</li>
-                  <li><i class="bi bi-check"></i> Containerized legacy services (Docker)</li>
-                  <li><i class="bi bi-check"></i> Implemented CI/CD pipelines (Jenkins, GitFlow)</li>
-                  <li><i class="bi bi-check"></i> Reduced deployment time from days to hours</li>
-                  <li><i class="bi bi-check"></i> Established DevSecOps practices</li>
-                  <li><i class="bi bi-check"></i> Managed multi-cloud deployments (AWS, Azure)</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section><!-- End Case Studies Section -->
-
-    <!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Resume</h2>
-          <p>Highly skilled java developer with proven success in creating scalable applications that are more efficient and reliable. Seeking to utilize over 8 years of experience in guiding java based web development process to assist clients in attaining success</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-            <h3 class="resume-title">Sumary</h3>
-            <div class="resume-item pb-0">
-              <h4>Shiva Bhalla</h4>
-              <p><em>
-                Creative Software Developer with over a decade of experience creating user-focused web applications, utilizing innovative methods and meeting deadlines for high-quality final products.
-              </em></p>
+          </article>
+          <article class="role">
+            <div class="role-time">2014 — 2017</div>
+            <div>
+              <h3>Software Developer</h3>
+              <em>Franconnect India Software Pvt. Ltd. · Noida, India</em>
               <ul>
-                <li>Oshawa, Ontario, Canada</li>
-                <li>+1 (437) 987-8669</li>
-                <li>shiva.bhalla@gmail.com</li>
+                <li>Built enterprise applications using Java 7/8, JSP/Servlets, Struts, and Spring MVC.</li>
+                <li>Developed REST and SOAP integrations for enterprise workflows.</li>
+                <li>Improved query performance and supported backend-to-UI integration pipelines.</li>
+                <li>Contributed to analysis and design collaboration with technical stakeholders.</li>
               </ul>
             </div>
+          </article>
+        </div>
+        <div class="edu-grid">
+          <article class="edu-item">
+            <span class="yr">2018 — 2019</span>
+            <h3>Post-graduate Diploma in Software Engineering Technology</h3>
+            <em>Centennial College, Scarborough</em>
+            <p>Advanced coursework spanning enterprise development, testing, cloud foundations, web technologies, and software quality practices.</p>
+          </article>
+          <article class="edu-item">
+            <span class="yr">2010 — 2014</span>
+            <h3>B.Tech in Computer Science Engineering</h3>
+            <em>CT Institute of Technology, Punjab</em>
+            <p>Strong foundation in Java, data structures, algorithms, SQL, OS concepts, and core software design thinking.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4>Post Graduation Diploma &amp; Software Engineering Technology</h4>
-              <h5>2018 - 2019</h5>
-              <p><em>Centennial College, Scarborough, Ontario, Canada</em></p>
-              <p>Focused on advanced object-oriented design, enterprise application development, user-centric interface design, software testing, and quality assurance. Gained hands-on experience with a broad range of technologies including Java, Java EE, MS-SQL Server, UNIX/Linux, and Microsoft .NET Core, alongside modern web technologies such as HTML5, CSS, JavaScript, Angular, and React. Coursework also covered mobile application development, cloud computing fundamentals, and introductory machine learning concepts.</p>
-              <p>Additionally, the program provided a strong foundation that supports my current professional expertise in modern backend engineering, including microservices architecture, REST API design, Spring Boot, distributed systems, containerization (Docker/Kubernetes), CI/CD pipelines, cloud-native development, and secure authentication and authorization patterns (OAuth2.0, JWT).</p>
-            </div>
-            <div class="resume-item">
-              <h4>Bachelor of Technology &amp; Computer Science Engineering</h4>
-              <h5>2010 - 2014</h5>
-              <p><em>CT Institute of Technology, Shahpur, Punjab, India</em></p>
-              <p>Built strong fundamentals in Java, OOP, data structures, algorithms, SQL, operating systems, and web technologies. This academic foundation directly supports my current work in backend engineering, microservices, REST APIs, cloud-native development, and enterprise software architecture.</p>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Professional Experience</h3>
-            <div class="resume-item">
-              <h4>Consultant Application Developer</h4>
-              <h5>2019 - Present</h5>
-              <p><em>Canadian Imperial Bank of Commerce, Oshawa, Ontario, Canada</em></p>
-              <ul>
-                <li>Architected scalable, secure APIs and microservices for digital banking platforms, owning the full API lifecycle from design and versioning to documentation and backward compatibility.</li>
-                <li>Enforced secure authentication and authorization using Spring Security, OAuth2.0, and OPA while integrating third-party services including Interac.</li>
-                <li>Mentored developers and led structured onboarding programs, improving team capability and reducing ramp-up time across multiple squads.</li>
-                <li>Collaborated closely with Product Owners, BSAs, QA, DevOps, and Release teams to drive Agile delivery and CI/CD/DevSecOps practices.</li>
-                <li>Led production incident triage, root-cause analysis, and release readiness across DEV, UAT, and PROD environments.</li>
-                <li>Conducted technical interviews and supported hiring decisions with strong judgment in evaluating talent and team fit.</li>
-                <li>Established PR governance and code review standards to improve code quality consistency and reduce defects across squads.</li>
-                <li>Championed technical excellence through modern engineering practices, secure coding standards, and consistent API design patterns.</li>
-                <li>Contributed to HLD and LLD documentation to improve knowledge transfer and reduce dependency on tribal knowledge.</li>
+    <section id="cases">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Case studies</h2>
+          <p>Examples of architecture, security, and reliability impact on real systems.</p>
+        </div>
+        <div class="cases">
+          <article class="case">
+            <div class="case-no">01</div>
+            <div>
+              <h3>API modernization and microservice ownership</h3>
+              <p>Shifted high-traffic capabilities away from monolith constraints and built sustainable service ownership.</p>
+              <ul class="chips">
+                <li>10+ microservices</li>
+                <li>Versioning strategy</li>
+                <li>Contract testing</li>
+                <li>40% incident reduction</li>
               </ul>
             </div>
-            <div class="resume-item">
-              <h4>Software Developer</h4>
-              <h5>2014 - 2017</h5>
-              <p><em>Franconnect India Software Pvt. Ltd. - Noida, Uttar Pradesh, India</em></p>
-              <ul>
-                <li>Developed enterprise applications using Java 7/8, JSP/Servlets, Struts, and Spring MVC.</li>
-                <li>Built RESTful services and integrated backend systems with UI components.</li>
-                <li>Optimized SQL queries and improved database performance.</li>
-                <li>Implemented SOAP services using JAX-WS for enterprise integrations.</li>
-                <li>Participated in requirement gathering, system analysis, and design discussions with senior stakeholders.</li>
+          </article>
+          <article class="case">
+            <div class="case-no">02</div>
+            <div>
+              <h3>Secure Interac integration</h3>
+              <p>Delivered regulated payment integration with zero-downtime rollout and stronger runtime observability.</p>
+              <ul class="chips">
+                <li>Compliance aware</li>
+                <li>E2E testing</li>
+                <li>Secure API flows</li>
+                <li>Monitoring coverage</li>
               </ul>
             </div>
-          </div>
+          </article>
+          <article class="case">
+            <div class="case-no">03</div>
+            <div>
+              <h3>Production stability program</h3>
+              <p>Reshaped incident response and release gates to improve platform reliability and speed of recovery.</p>
+              <ul class="chips">
+                <li>RCA process</li>
+                <li>Signal quality</li>
+                <li>35% MTTR improvement</li>
+                <li>Ops mentoring</li>
+              </ul>
+            </div>
+          </article>
+          <article class="case">
+            <div class="case-no">04</div>
+            <div>
+              <h3>Cloud-native delivery acceleration</h3>
+              <p>Containerized legacy services and moved teams to faster, safer release cycles using CI/CD standards.</p>
+              <ul class="chips">
+                <li>Kubernetes/OpenShift</li>
+                <li>Jenkins pipelines</li>
+                <li>Days-to-hours deployments</li>
+                <li>AWS + Azure workloads</li>
+              </ul>
+            </div>
+          </article>
         </div>
-
       </div>
-    </section><!-- End Resume Section -->
+    </section>
 
-    <!-- ======= Projects Section ======= -->
-    <section id="projects" class="projects section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Featured Projects</h2>
-          <p>Backend, API, and cloud-native engineering work aligned with enterprise development</p>
+    <section id="projects">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Featured projects</h2>
+          <p>Current live products and business sites running in production.</p>
         </div>
-
-        <div class="row">
-
-          <!-- Project 1 -->
-          <div class="col-lg-6 col-md-6" data-aos="fade-up">
-            <div class="project-card">
-              <div class="project-icon">
-                <i class="bi bi-diagram-3-fill"></i>
-              </div>
-              <h4>AltruDigiTech Lead-Gen Platform</h4>
-              <p><strong>Focus:</strong> Website analysis automation, lead generation workflow, and AI-assisted improvement insights.</p>
-              <p>An internal MVP designed to analyze business websites, generate actionable recommendations, and support outreach workflows for converting leads into website and SPA development opportunities.</p>
-              <div class="project-links">
-                <a href="https://github.com/bhalla1993/altrudigitech-lead-gen" target="_blank" class="project-link">
-                  <i class="bi bi-github"></i> View Repository
-                </a>
-              </div>
+        <div class="projects">
+          <article class="project">
+            <i class="bi bi-camera"></i>
+            <h3>Sparkshots</h3>
+            <p>Production customer-facing platform launched with custom-domain hosting and ongoing maintenance.</p>
+            <div class="links">
+              <a href="https://www.sparkshots.ca/" target="_blank" rel="noreferrer">Live site</a>
+              <a href="https://github.com/shivaprojects93/sparkshots" target="_blank" rel="noreferrer">Repository</a>
             </div>
-          </div>
-
-          <!-- Project 2 -->
-          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="project-card">
-              <div class="project-icon">
-                <i class="bi bi-train-front-fill"></i>
-              </div>
-              <h4>Commute Assistant</h4>
-              <p><strong>Focus:</strong> Commute planning and user-assistance workflows with practical full-stack integration.</p>
-              <p>A project focused on improving daily commute experience through assistant-style features and streamlined interactions, with emphasis on reliable application behavior and user-centric flow design.</p>
-              <div class="project-links">
-                <a href="https://github.com/bhalla1993/commute-assistant" target="_blank" class="project-link">
-                  <i class="bi bi-github"></i> View Repository
-                </a>
-              </div>
+          </article>
+          <article class="project">
+            <i class="bi bi-building"></i>
+            <h3>AltruDigiTech Studio</h3>
+            <p>Live digital studio website with template catalog, client demos, and production lead-form workflow.</p>
+            <div class="links">
+              <a href="https://altrudigitech.com/" target="_blank" rel="noreferrer">Live site</a>
+              <a href="https://github.com/bhalla1993/altrudigitech-studio" target="_blank" rel="noreferrer">Repository</a>
             </div>
-          </div>
-
-          <!-- Project 3 -->
-          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="project-card">
-              <div class="project-icon">
-                <i class="bi bi-cloud-upload"></i>
-              </div>
-              <h4>Altruism</h4>
-              <p><strong>Focus:</strong> Purpose-driven application workflows with practical backend and product integration.</p>
-              <p>A project built around meaningful user outcomes with a focus on reliable implementation, clean structure, and maintainable application design.</p>
-              <div class="project-links">
-                <a href="https://github.com/bhalla1993/altruism" target="_blank" class="project-link">
-                  <i class="bi bi-github"></i> View Repository
-                </a>
-              </div>
+          </article>
+          <article class="project">
+            <i class="bi bi-geo-alt"></i>
+            <h3>LocalTopSpot</h3>
+            <p>Live Durham Region trades directory business site focused on local lead visibility and ranking outcomes.</p>
+            <div class="links">
+              <a href="https://localtopspot.ca/" target="_blank" rel="noreferrer">Live site</a>
+              <a href="https://github.com/bhalla1993/local-top-spot" target="_blank" rel="noreferrer">Repository</a>
             </div>
-          </div>
-
-          <!-- Project 4 -->
-          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="project-card">
-              <div class="project-icon">
-                <i class="bi bi-camera-fill"></i>
-              </div>
-              <h4>Sparkshots</h4>
-              <p><strong>Focus:</strong> Production customer-facing web platform with custom domain deployment.</p>
-              <p>A live client project delivered and maintained with a focus on clean user experience, reliable delivery, and real-world production readiness from repository to hosted website.</p>
-              <div class="project-links">
-                <a href="https://github.com/shivaprojects93/sparkshots" target="_blank" class="project-link">
-                  <i class="bi bi-github"></i> View Repository
-                </a>
-                <a href="https://www.sparkshots.ca/" target="_blank" class="project-link">
-                  <i class="bi bi-globe"></i> Live Site
-                </a>
-              </div>
-            </div>
-          </div>
-
+          </article>
         </div>
-
       </div>
-    </section><!-- End Projects Section -->
+    </section>
 
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Contact & Connect</h2>
-          <p>Reach out via the form below (powered by AltruDigiTech), email, LinkedIn, or GitHub</p>
+    <section id="contact">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p>For backend leadership opportunities, API architecture work, or project collaboration.</p>
         </div>
-
-        <div class="row g-4 contact-cards" data-aos="fade-in">
-
-          <div class="col-12 col-md-4 d-flex">
-            <div class="contact-box">
-              <div class="contact-icon">
-                <i class="bi bi-envelope"></i>
-              </div>
-              <h4>Email</h4>
-              <p><a href="mailto:shiva.bhalla@gmail.com">shiva.bhalla@gmail.com</a></p>
-            </div>
+        <div class="contact-layout">
+          <div class="contacts">
+            <a href="mailto:shiva.bhalla@gmail.com">
+              <span class="contact-icon"><i class="bi bi-envelope"></i></span>
+              <span class="contact-text"><small>Email</small>shiva.bhalla@gmail.com</span>
+            </a>
+            <a href="https://www.linkedin.com/in/shiva-bhalla-1b3253102" target="_blank" rel="noreferrer">
+              <span class="contact-icon"><i class="bi bi-linkedin"></i></span>
+              <span class="contact-text"><small>LinkedIn</small>Shiva Bhalla</span>
+            </a>
+            <a href="https://github.com/bhalla1993" target="_blank" rel="noreferrer">
+              <span class="contact-icon"><i class="bi bi-github"></i></span>
+              <span class="contact-text"><small>GitHub</small>bhalla1993</span>
+            </a>
+            <a href="tel:+14379878669">
+              <span class="contact-icon"><i class="bi bi-telephone"></i></span>
+              <span class="contact-text"><small>Phone</small>+1 (437) 987-8669</span>
+            </a>
           </div>
-
-          <div class="col-12 col-md-4 d-flex" data-aos="fade-up" data-aos-delay="100">
-            <div class="contact-box">
-              <div class="contact-icon">
-                <i class="bi bi-linkedin"></i>
+          <div class="form-card">
+            <form data-altru-lead data-turnstile-theme="light" method="post" action="#">
+              <div class="pair">
+                <label>Name
+                  <input id="lead-name" name="name" type="text" autocomplete="name" required />
+                </label>
+                <label>Email
+                  <input id="lead-email" name="email" type="email" autocomplete="email" required />
+                </label>
               </div>
-              <h4>LinkedIn</h4>
-              <p><a href="https://www.linkedin.com/in/shiva-bhalla-1b3253102" target="_blank">Shiva Bhalla</a></p>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-4 d-flex" data-aos="fade-up" data-aos-delay="200">
-            <div class="contact-box">
-              <div class="contact-icon">
-                <i class="bi bi-github"></i>
-              </div>
-              <h4>GitHub</h4>
-              <p><a href="https://github.com/bhalla1993" target="_blank">bhalla1993</a></p>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="row mt-5" data-aos="fade-up">
-          <div class="col-lg-10 offset-lg-1">
-            <h4 class="text-center mb-4">Send a message</h4>
-            <div class="contact-form-container">
-              <form data-altru-lead data-turnstile-theme="light" method="post" action="#" class="altru-lead-form">
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <label class="altru-lead-label" for="lead-name">Name</label>
-                    <input id="lead-name" class="form-control altru-lead-input" name="name" type="text" autocomplete="name" required />
-                  </div>
-                  <div class="col-md-6">
-                    <label class="altru-lead-label" for="lead-email">Email</label>
-                    <input id="lead-email" class="form-control altru-lead-input" name="email" type="email" autocomplete="email" required />
-                  </div>
-                  <div class="col-12">
-                    <label class="altru-lead-label" for="lead-message">Message</label>
-                    <textarea id="lead-message" class="form-control altru-lead-input" name="message" rows="5" required></textarea>
-                  </div>
-                  <div class="col-12">
-                    <p class="altru-lead-privacy">
-                      Your inquiry is securely transmitted via AltruDigiTech to Shiva Bhalla (same lead system used on $99 Starter client sites).
-                    </p>
-                  </div>
-                  <div class="col-12">
-                    <div data-turnstile></div>
-                  </div>
-                  <div class="col-12 text-center">
-                    <button type="submit" class="btn btn-outline-primary">Send message</button>
-                  </div>
-                  <div class="col-12 text-center">
-                    <p data-altru-lead-status class="altru-lead-status" hidden role="status"></p>
-                  </div>
-                </div>
-              </form>
-            </div>
+              <label>Message
+                <textarea id="lead-message" name="message" rows="5" required></textarea>
+              </label>
+              <p class="form-note">Messages are securely sent through the AltruDigiTech lead pipeline.</p>
+              <div data-turnstile></div>
+              <button type="submit">Send message</button>
+              <p data-altru-lead-status class="status" hidden role="status"></p>
+            </form>
           </div>
         </div>
-
+        <footer>
+          © 2026 Shiva Bhalla · Built by <a href="https://altrudigitech.com" target="_blank" rel="noreferrer">AltruDigiTech</a>
+        </footer>
       </div>
-    </section><!-- End Contact Section -->
+    </section>
+  </main>
 
-  </main><!-- End #main -->
+  <script>
+    const menu = document.querySelector(".menu");
+    const nav = document.querySelector("#nav");
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    menu?.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      menu.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.textContent = open ? "Close" : "Menu";
+    });
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
+    nav?.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.textContent = "Menu";
+      });
+    });
+  </script>
   <script src="assets/lead-form/altru-lead.js"></script>
-
-  <div
-    id="altrudigitech-footer"
-    style="position:fixed;bottom:0;left:0;right:0;padding:8px 24px;background:rgba(15,23,42,0.96);color:#94a3b8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:11px;line-height:1.5;text-align:center;z-index:2147483647;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(148,163,184,0.15);letter-spacing:0.03em;"
-  >
-    Built by
-    <a href="https://altrudigitech.com" target="_blank" rel="noreferrer" style="color:#60a5fa;text-decoration:none;font-weight:500;">AltruDigiTech</a>
-    ·
-    <a href="https://altrudigitech.com" target="_blank" rel="noreferrer" style="color:#60a5fa;text-decoration:none;font-weight:500;">altrudigitech.com</a>
-  </div>
-
 </body>
-
 </html>
