@@ -15,7 +15,9 @@ export const liveProjects = [
     ctaLabel: 'Visit shivabhalla.altrudigitech.com',
     url: 'https://shivabhalla.altrudigitech.com/',
     thumbnail: shivabhallaPortfolioThumbnail,
-    thumbnailObjectPosition: 'top center',
+    thumbnailObjectPosition: 'center center',
+    thumbnailHeight: { xs: 210, md: 220 },
+    thumbnailOverlay: 'light',
   },
   {
     id: 'sparkshots-photography-website',

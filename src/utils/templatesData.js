@@ -221,7 +221,7 @@ export const templates = [
     shortDescription:
       'Showcase-first home bakery page—product grid, 3-step pre-order flow, custom order form, and pickup-focused copy for IG bakers.',
     thumbnail: imgHomeBakeryDemo,
-    thumbnailObjectPosition: 'top',
+    thumbnailObjectPosition: '42% center',
     demoUrl: `${BASE}templates/business/home-bakery-demo/`,
     clientExampleSlug: 'home-bakery-demo',
     clientExampleUrl: `${BASE}sites/home-bakery-demo/`,

@@ -1,0 +1,129 @@
+#!/usr/bin/env node
+/**
+ * Capture marketing card thumbnails from local client demos (hero-framed, no demo ribbon).
+ *
+ * Prerequisites:
+ *   npx playwright install chromium
+ *   npm run dev   (in another terminal, default http://localhost:5173)
+ *
+ * Usage:
+ *   node scripts/generate-marketing-thumbnails.mjs
+ *   THUMB_BASE=http://127.0.0.1:5173 node scripts/generate-marketing-thumbnails.mjs
+ */
+
+import { chromium } from 'playwright'
+import path from 'path'
+import { fileURLToPath } from 'url'
+
+const rootDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+const outDir = path.join(rootDir, 'src', 'assets', 'images')
+const base = (process.env.THUMB_BASE || 'http://127.0.0.1:5173').replace(/\/$/, '')
+
+/** Match card crop aspect (~2.2:1) — same dimensions as pizzeria card art */
+const VIEWPORT = { width: 1200, height: 548 }
+
+const hideChrome = `
+  .demo-ribbon { display: none !important; }
+  body { padding-top: 0 !important; }
+  header { position: absolute !important; visibility: hidden !important; height: 0 !important; overflow: hidden !important; }
+`
+
+/** Thumbnail-only: inset headline so card crop never clips the first letter */
+const bakeryThumbnailFrame = `
+  .stage { min-height: 100% !important; place-items: center start !important; }
+  .stage-copy {
+    padding: 2rem 2rem 2.2rem 3.75rem !important;
+    max-width: 680px !important;
+    margin-left: 0 !important;
+  }
+  .stage-copy h1 {
+    font-size: 3.25rem !important;
+    line-height: 1.08 !important;
+    padding-left: 2px !important;
+  }
+  .stage::after {
+    background: linear-gradient(90deg, rgba(42,22,15,0.94) 0%, rgba(42,22,15,0.55) 52%, rgba(42,22,15,0.22) 100%) !important;
+  }
+`
+
+const hideChromePortfolio = `
+  header { position: absolute !important; visibility: hidden !important; height: 0 !important; overflow: hidden !important; }
+`
+
+const shots = [
+  {
+    name: 'home-bakery-demo.png',
+    url: `${base}/sites/home-bakery-demo/`,
+    hide: hideChrome + bakeryThumbnailFrame,
+    anchor: '#top',
+    id: 'home-bakery-demo',
+  },
+  {
+    name: 'shivabhalla-portfolio-optimized.jpg',
+    url: `${base}/sites/shivabhalla/`,
+    hide: hideChromePortfolio,
+    anchor: '#top',
+    type: 'jpeg',
+    id: 'shivabhalla',
+  },
+]
+
+const onlyShot = process.env.THUMB_ONLY?.trim()
+
+async function waitForBase(page) {
+  try {
+    const res = await page.goto(`${base}/`, { waitUntil: 'domcontentloaded', timeout: 8000 })
+    return res?.ok()
+  } catch {
+    return false
+  }
+}
+
+async function main() {
+  const browser = await chromium.launch()
+  const page = await browser.newPage()
+  await page.setViewportSize(VIEWPORT)
+
+  const up = await waitForBase(page)
+  if (!up) {
+    console.error(`Cannot reach ${base} — start the app with: npm run dev`)
+    await browser.close()
+    process.exit(2)
+  }
+
+  const queue = onlyShot ? shots.filter((s) => s.id === onlyShot) : shots
+  if (onlyShot && queue.length === 0) {
+    console.error(`Unknown THUMB_ONLY=${onlyShot} (home-bakery-demo | shivabhalla)`)
+    await browser.close()
+    process.exit(2)
+  }
+
+  for (const shot of queue) {
+    await page.goto(shot.url, { waitUntil: 'networkidle', timeout: 60000 })
+    await page.addStyleTag({ content: shot.hide })
+    await page.evaluate((hash) => {
+      const el = document.querySelector(hash) || document.querySelector('main')
+      el?.scrollIntoView({ block: 'start' })
+      window.scrollTo(0, 0)
+    }, shot.anchor)
+    await page.waitForTimeout(500)
+
+    const outPath = path.join(outDir, shot.name)
+    await page.screenshot({
+      path: outPath,
+      type: shot.type === 'jpeg' ? 'jpeg' : 'png',
+      quality: shot.type === 'jpeg' ? 88 : undefined,
+      fullPage: false,
+      animations: 'disabled',
+    })
+    console.log(`Wrote ${shot.name}`)
+  }
+
+  await browser.close()
+  console.log('Done.')
+}
+
+main().catch((err) => {
+  console.error(err)
+  process.exit(1)
+})
