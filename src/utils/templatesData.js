@@ -18,6 +18,7 @@ import imgRealEstateAgent from '../assets/images/real-estate-agent.png'
 import imgRealEstateAgentProfile from '../assets/images/real-estate-agent-profile.png'
 import imgPizzeriaDemo from '../assets/images/pizzeria-demo.png'
 import imgHomeBakeryDemo from '../assets/images/home-bakery-demo.png'
+import imgMobileMechanicDemo from '../assets/images/mobile-mechanic-demo.png'
 import imgSnowRemoval from '../assets/images/snow-removal.png'
 import imgStudentResume from '../assets/images/student-resume.png'
 
@@ -307,6 +308,24 @@ export const templates = [
     recommended: false,
   },
   {
+    id: 'mobile-mechanic-demo',
+    title: 'Mobile Mechanic',
+    category: 'Services Templates',
+    filterCategory: 'Services',
+    tags: ['Services', 'Automotive', 'Mobile', 'Mechanic', 'Fleet', 'GTA'],
+    shortDescription:
+      'Mobile mechanic one-pager — services, service area, gallery, FAQ, and book-on-site form. Demo built for roadside / driveway repair shops.',
+    thumbnail: imgMobileMechanicDemo,
+    thumbnailObjectPosition: 'center 38%',
+    demoUrl: `${BASE}templates/services/mobile-mechanic-demo/`,
+    clientExampleSlug: 'mobile-mechanic-demo',
+    clientExampleUrl: `${BASE}sites/mobile-mechanic-demo/`,
+    type: 'spa-html',
+    popularity: 95,
+    createdAt: '2026-12-03',
+    recommended: true,
+  },
+  {
     id: 'hvac-technician',
     title: 'HVAC Technician',
     category: 'Services Templates',
@@ -366,8 +385,8 @@ export const templates = [
 
 /** Top three “Recommended picks” on /templates — order is explicit, not sort-derived */
 export const recommendedHighlightIds = [
+  'mobile-mechanic-demo',
   'content-creator-demo',
-  'real-estate-agent-profile',
   'home-bakery-demo',
 ]
 

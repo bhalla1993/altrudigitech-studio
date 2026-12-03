@@ -15,6 +15,43 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
+function curlText(url) {
+  return execFileSync(
+    'curl',
+    ['-sS', '-L', '--max-time', '45', '-H', 'Cache-Control: no-cache', url],
+    { encoding: 'utf8' },
+  )
+}
+
+/** Chunks referenced by live index.html + main bundle (what browsers actually load). */
+function collectChunksFromLiveSite(origin) {
+  const html = curlText(`${origin}/`)
+  const mainMatch = html.match(/assets\/(index-[A-Za-z0-9_-]+\.js)/)
+  if (!mainMatch) {
+    throw new Error('Could not find main index-*.js in live index.html')
+  }
+  const mainJs = mainMatch[1]
+  const bundle = curlText(`${origin}/assets/${mainJs}`)
+  const imports = new Set([mainJs])
+  for (const m of bundle.matchAll(/assets\/([A-Za-z0-9_.-]+\.js)/g)) {
+    imports.add(m[1])
+  }
+  for (const m of bundle.matchAll(/\.\/([A-Za-z0-9_.-]+\.js)/g)) {
+    imports.add(m[1])
+  }
+  for (const m of html.matchAll(/assets\/([A-Za-z0-9_.-]+\.js)/g)) {
+    imports.add(m[1])
+  }
+  const layoutName = [...imports].find((n) => n.startsWith('Layout-'))
+  if (layoutName) {
+    const layout = curlText(`${origin}/assets/${layoutName}`)
+    for (const m of layout.matchAll(/\.\/([A-Za-z0-9_.-]+\.js)/g)) {
+      imports.add(m[1])
+    }
+  }
+  return [...imports].sort()
+}
+
 const rootDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const assetsDir = path.join(rootDir, 'dist', 'assets')
 
@@ -71,22 +108,34 @@ function getStatus(url) {
 
 const origin = parseOrigin(process.argv.slice(2))
 
-if (!fs.existsSync(assetsDir)) {
-  console.error('Missing dist/assets — run npm run build first.')
-  process.exit(2)
+let fromDist = process.argv.includes('--from-dist')
+let jsFiles = []
+
+if (!fromDist) {
+  try {
+    jsFiles = collectChunksFromLiveSite(origin)
+    console.log(`Verifying ${jsFiles.length} JS chunks from live index on ${origin} …`)
+  } catch (err) {
+    console.error(`Live index parse failed (${err.message}); falling back to dist/assets.`)
+    fromDist = true
+  }
 }
 
-const jsFiles = fs
-  .readdirSync(assetsDir)
-  .filter((name) => name.endsWith('.js'))
-  .sort()
-
-if (jsFiles.length === 0) {
-  console.error('No .js files in dist/assets — run npm run build first.')
-  process.exit(2)
+if (fromDist) {
+  if (!fs.existsSync(assetsDir)) {
+    console.error('Missing dist/assets — run npm run build first.')
+    process.exit(2)
+  }
+  jsFiles = fs
+    .readdirSync(assetsDir)
+    .filter((name) => name.endsWith('.js'))
+    .sort()
+  if (jsFiles.length === 0) {
+    console.error('No .js files in dist/assets — run npm run build first.')
+    process.exit(2)
+  }
+  console.log(`Verifying ${jsFiles.length} JS chunks from dist on ${origin} …`)
 }
-
-console.log(`Verifying ${jsFiles.length} JS chunks on ${origin} …`)
 
 let failed = 0
 

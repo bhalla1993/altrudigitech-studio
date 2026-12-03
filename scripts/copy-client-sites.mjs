@@ -13,6 +13,7 @@ const TEMPLATE_DEMO_PATHS = {
   'real-estate-agent-profile': 'templates/services/real-estate-agent-profile',
   'pizzeria-demo': 'templates/business/pizzeria-demo',
   'home-bakery-demo': 'templates/business/home-bakery-demo',
+  'mobile-mechanic-demo': 'templates/services/mobile-mechanic-demo',
 }
 
 if (!fs.existsSync(clientsDir)) {

@@ -50,6 +50,11 @@ const hideChromePortfolio = `
   header { position: absolute !important; visibility: hidden !important; height: 0 !important; overflow: hidden !important; }
 `
 
+const hideChromeMobileMechanic = `
+  .ribbon, .chrome { display: none !important; }
+  body { padding: 0 !important; }
+`
+
 const shots = [
   {
     name: 'home-bakery-demo.png',
@@ -65,6 +70,13 @@ const shots = [
     anchor: '#top',
     type: 'jpeg',
     id: 'shivabhalla',
+  },
+  {
+    name: 'mobile-mechanic-demo.png',
+    url: `${base}/sites/mobile-mechanic-demo/`,
+    hide: hideChromeMobileMechanic,
+    anchor: '#top',
+    id: 'mobile-mechanic-demo',
   },
 ]
 

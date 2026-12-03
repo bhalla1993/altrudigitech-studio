@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Roadside Pro Mobile — a mobile mechanic who comes to your driveway or roadside. Tires, brakes, batteries, and diagnostics from a stocked service van." />
+  <title>Roadside Pro Mobile | Mobile mechanic · We come to you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer onload="document.dispatchEvent(new Event('turnstile-loaded'))"></script>
+  <script src="assets/lead-form/lead-config.js"></script>
+  <style>
+    :root {
+      --ink: #10151c;
+      --panel: #171e28;
+      --card: #1e2733;
+      --amber: #f5a524;
+      --amber-2: #ffc14d;
+      --paper: #f4f1ea;
+      --ice: #eef2f6;
+      --muted: #8b98a8;
+      --line: rgba(255,255,255,0.1);
+      --ribbon-h: 34px;
+      --nav-h: 70px;
+      --offset: calc(var(--ribbon-h) + var(--nav-h));
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--offset); }
+    body {
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      background: var(--ink);
+      color: var(--ice);
+      line-height: 1.55;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--amber-2); font-weight: 700; text-decoration: none; }
+    a:hover { color: #fff; }
+    :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+    h1, h2, h3 { font-family: Oswald, sans-serif; font-weight: 600; letter-spacing: 0.02em; line-height: 1.08; text-transform: uppercase; }
+    h1 { font-size: clamp(2.5rem, 5.4vw, 4.1rem); }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+    .wrap { width: min(1120px, calc(100% - 2.2rem)); margin: 0 auto; }
+    section { padding: 4.2rem 0; }
+    .eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.55rem; }
+    .lead { color: var(--muted); font-size: 1.05rem; }
+
+    .chrome { position: sticky; top: 0; z-index: 40; }
+    .ribbon {
+      min-height: var(--ribbon-h);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      background: var(--amber); color: #1a1206; font-size: 0.72rem; font-weight: 800;
+      padding: 0.4rem 0.9rem; line-height: 1.35;
+    }
+    header {
+      position: relative; min-height: var(--nav-h);
+      background: rgba(16, 21, 28, 0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .logo { color: #fff; }
+    .logo strong { font-family: Oswald, sans-serif; font-size: 1.35rem; display: block; line-height: 1; }
+    .logo small { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); }
+    .nav-links { list-style: none; display: flex; gap: 1rem; font-size: 0.88rem; font-weight: 700; }
+    .nav-links a { color: var(--ice); }
+    .nav-cta { background: var(--amber); color: #1a1206 !important; padding: 0.48rem 0.85rem; border-radius: 8px; }
+    .nav-toggle { display: none; width: 44px; height: 44px; border: 2px solid var(--amber); border-radius: 10px; background: transparent; position: relative; cursor: pointer; }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after { display: block; width: 18px; height: 2px; background: var(--amber); position: absolute; left: 11px; }
+    .nav-toggle span { top: 20px; }
+    .nav-toggle span::before, .nav-toggle span::after { content: ""; left: 0; }
+    .nav-toggle span::before { top: -6px; }
+    .nav-toggle span::after { top: 6px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.85rem 1.2rem; border-radius: 10px; font: inherit; font-weight: 800; border: 0; cursor: pointer; }
+    .btn-amber { background: var(--amber); color: #1a1206; }
+    .btn-line { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.35); }
+    .btn-line:hover { color: #fff; border-color: #fff; }
+
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      padding: 3.5rem 0 7.5rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(100deg, rgba(10,14,18,0.88) 0%, rgba(10,14,18,0.62) 42%, rgba(10,14,18,0.28) 100%),
+        url('https://images.pexels.com/photos/17429094/pexels-photo-17429094.jpeg?auto=compress&cs=tinysrgb&w=1800') center 30% / cover no-repeat;
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 640px; }
+    .hero p.lead { margin: 1rem 0 1.3rem; max-width: 34rem; color: #e4ebf2; font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.3rem; }
+    .pill { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.35rem 0.6rem; border-radius: 999px; border: 1px solid rgba(245,165,36,0.45); color: var(--amber-2); background: rgba(16,21,28,0.35); }
+
+    .stats {
+      position: absolute; z-index: 1; left: 50%; bottom: 1.4rem; transform: translateX(-50%);
+      width: min(1120px, calc(100% - 2.2rem));
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem;
+    }
+    .stat {
+      text-align: center;
+      background: rgba(16, 21, 28, 0.88);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      backdrop-filter: blur(8px);
+    }
+    .stat b { display: block; font-family: Oswald, sans-serif; font-size: 1.25rem; color: var(--amber-2); }
+    .stat span { color: #c5d0dc; font-size: 0.88rem; }
+
+    .work { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0.7rem; }
+    .work figure { margin: 0; border-radius: 16px; overflow: hidden; position: relative; min-height: 220px; }
+    .work img { width: 100%; height: 280px; object-fit: cover; }
+    .work figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2rem 0.8rem 0.7rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.78)); font-weight: 800; font-size: 0.88rem;
+    }
+
+    .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+    .svc article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .svc img { width: 100%; height: 168px; object-fit: cover; }
+    .svc div { padding: 0.95rem 1rem 1.1rem; }
+    .svc p { color: var(--muted); font-size: 0.92rem; margin-top: 0.35rem; }
+
+    .split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.6rem; align-items: center; }
+    .split img { width: 100%; height: 420px; object-fit: cover; border-radius: 18px; }
+    .checks { list-style: none; margin-top: 1rem; }
+    .checks li { padding: 0.45rem 0 0.45rem 1.4rem; position: relative; color: #d5dee8; }
+    .checks li::before { content: ""; position: absolute; left: 0; top: 0.7rem; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--amber); }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+    .step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem; }
+    .num { font-family: Oswald, sans-serif; font-size: 2rem; color: var(--amber); line-height: 1; }
+    .step p { color: var(--muted); margin-top: 0.4rem; }
+
+    .areas { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
+    .areas span { border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.75rem; font-weight: 700; font-size: 0.86rem; }
+
+    .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+    .quotes article { background: var(--panel); border-radius: 16px; padding: 1.15rem; border: 1px solid var(--line); }
+    .quotes p { color: #d7e0ea; }
+    .quotes small { display: block; margin-top: 0.7rem; color: var(--muted); font-weight: 700; }
+
+    details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 0.5rem; }
+    summary { cursor: pointer; font-weight: 800; }
+    details p { margin-top: 0.45rem; color: var(--muted); }
+
+    .book { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1.4rem; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 1.4rem; }
+    label { display: block; font-size: 0.8rem; font-weight: 800; margin-bottom: 0.25rem; }
+    input, select, textarea { width: 100%; margin-bottom: 0.7rem; padding: 0.65rem 0.7rem; border-radius: 8px; border: 1px solid #3a4858; background: #10161e; color: var(--ice); font: inherit; }
+    textarea { min-height: 100px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .note { font-size: 0.82rem; color: var(--muted); }
+
+    .center { text-align: center; }
+    .center .lead { margin: 0.4rem auto 1.4rem; max-width: 36rem; }
+    #how .center { margin-bottom: 2.25rem; }
+
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+      display: none; gap: 0.5rem; padding: 0.55rem 0.8rem calc(0.55rem + env(safe-area-inset-bottom));
+      background: rgba(16,21,28,0.96); border-top: 1px solid var(--line);
+    }
+    .dock a { flex: 1; text-align: center; }
+
+    footer { text-align: center; padding: 1.15rem 1rem; color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--line); }
+    footer strong { display: block; color: var(--amber-2); font-family: Oswald, sans-serif; font-size: 1.05rem; margin-bottom: 0.3rem; }
+
+    @media (max-width: 900px) {
+      .split, .book, .svc, .steps, .quotes { grid-template-columns: 1fr 1fr; }
+      .work { grid-template-columns: 1fr; }
+      .split img { min-height: 320px; height: 320px; }
+      .hero { min-height: 92vh; padding-bottom: 11rem; }
+    }
+    @media (max-width: 680px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+        flex-direction: column; background: #171e28; padding: 0.6rem 1rem 1rem; border-bottom: 1px solid var(--line);
+      }
+      body.nav-open .nav-links { display: flex; }
+      body { padding-bottom: 72px; }
+      .split, .book, .svc, .steps, .quotes, .stats, .two { grid-template-columns: 1fr; }
+      .stats { position: static; transform: none; width: min(1120px, calc(100% - 2.2rem)); margin: 1.2rem auto 0; }
+      .hero { min-height: auto; padding-bottom: 2.2rem; display: block; }
+      .dock { display: flex; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="chrome">
+  <p class="ribbon">Template demo · layout for a mobile mechanic · personalize with your van, logo, and cities · AltruDigiTech</p>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top"><strong>Roadside Pro</strong><small>Mobile mechanic</small></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#work">On the job</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#van">The van</a></li>
+        <li><a href="#area">Area</a></li>
+        <li><a class="nav-cta" href="#book">Book</a></li>
+      </ul>
+    </div>
+  </header>
+  </div>
+
+  <main id="top">
+    <section class="hero" aria-label="Hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-copy">
+        <p class="eyebrow">Driveway · workplace · roadside</p>
+        <h1>The mechanic comes to the vehicle</h1>
+        <p class="lead">No tow for most jobs. A stocked service van handles tires, brakes, batteries, and diagnostics where the car is parked — across the GTA.</p>
+        <div class="actions">
+          <a class="btn btn-amber" href="tel:+19055550188">Call (905) 555-0188</a>
+          <a class="btn btn-line" href="#book">Request a visit</a>
+        </div>
+        <div class="pills">
+          <span class="pill">Quote before work</span>
+          <span class="pill">Fleet routes</span>
+          <span class="pill">Same-week slots</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>We drive to you</b><span>Home, job site, or the shoulder</span></div>
+        <div class="stat"><b>Tires &amp; brakes</b><span>The jobs that strand people most</span></div>
+        <div class="stat"><b>Written quote</b><span>You approve parts before we start</span></div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <p class="eyebrow">What the work looks like</p>
+        <h2 style="margin-bottom:1rem;">Van, tires, and the job under the car</h2>
+        <div class="work">
+          <figure>
+            <img src="https://images.pexels.com/photos/8660855/pexels-photo-8660855.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Open mobile service truck packed with tires and a tire-changing machine" width="900" height="700" />
+            <figcaption>Service truck — tires and equipment on board</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.pexels.com/photos/17600886/pexels-photo-17600886.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Technician using an impact wrench to change a van tire" width="700" height="700" style="object-position:center 40%;" />
+            <figcaption>Tire change on a van</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.pexels.com/photos/4489749/pexels-photo-4489749.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Mechanic inspecting brakes and suspension under a raised vehicle" width="700" height="700" />
+            <figcaption>Brakes and undercarriage</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="background:#141b24;">
+      <div class="wrap">
+        <div class="center">
+          <p class="eyebrow">Services</p>
+          <h2>Work we do at your location</h2>
+          <p class="lead">Sample menu for a mobile shop. Your real prices and licence go here after you book the site.</p>
+        </div>
+        <div class="svc">
+          <article>
+            <img src="https://images.pexels.com/photos/17429094/pexels-photo-17429094.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Mechanic working at the front wheel of a truck outdoors" />
+            <div><h3>Roadside &amp; no-start</h3><p>Battery test, boost, and starter checks without a tow truck.</p></div>
+          </article>
+          <article>
+            <img src="https://images.pexels.com/photos/3806249/pexels-photo-3806249.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Mechanic fitting a tire with an impact wrench beside the car" />
+            <div><h3>Tires</h3><p>Flat repair, seasonal swap, and torque to spec. Impact gun in the van.</p></div>
+          </article>
+          <article>
+            <img src="https://images.pexels.com/photos/8986177/pexels-photo-8986177.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Mechanic in blue coveralls inspecting wheel nuts on a tire" />
+            <div><h3>Wheel &amp; safety check</h3><p>Lug nuts, tread, and a quick look before you drive on.</p></div>
+          </article>
+          <article>
+            <img src="https://images.pexels.com/photos/4489746/pexels-photo-4489746.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Mechanic in coveralls working under a vehicle with a power tool" />
+            <div><h3>Brakes</h3><p>Pads, rotors, and fluid where the vehicle sits — jack stands every time.</p></div>
+          </article>
+          <article>
+            <img src="https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Mechanic diagnosing an engine with the hood open" />
+            <div><h3>Diagnostics</h3><p>Scan the check-engine light and quote parts before anything is ordered.</p></div>
+          </article>
+          <article>
+            <img src="https://images.pexels.com/photos/3807386/pexels-photo-3807386.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Technician using an air compressor hose on a car tire" />
+            <div><h3>Air, fluids, belts</h3><p>Pressure, oil, coolant — compressor and fluids ride in the van.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="van">
+      <div class="wrap split">
+        <img src="https://images.pexels.com/photos/8660855/pexels-photo-8660855.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Rear of a mobile tire service truck open to show stacked tires and tools" width="1200" height="800" />
+        <div>
+          <p class="eyebrow">The van is the shop</p>
+          <h2>Stocked before we leave the yard</h2>
+          <p class="lead">Tires, a tire machine, air lines, and hand tools travel with the tech. You stay at home or on the job.</p>
+          <ul class="checks">
+            <li>Common tire sizes and a balancer on the truck</li>
+            <li>Scan tool, jack, stands, and torque wrench</li>
+            <li>Invoice by email when the keys go back</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" style="background:#141b24;">
+      <div class="wrap">
+        <div class="center">
+          <p class="eyebrow">Three steps</p>
+          <h2>From a text to keys in hand</h2>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="num">01</div><h3>Send the vehicle</h3><p>Year, make, model, what’s wrong, and where it’s parked.</p></article>
+          <article class="step"><div class="num">02</div><h3>Get a window</h3><p>We confirm a time and a price range before the van rolls.</p></article>
+          <article class="step"><div class="num">03</div><h3>Repair on site</h3><p>Work happens in your driveway. Pay when it’s done.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="area">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">GTA &amp; Durham</p>
+          <h2>Where the van goes</h2>
+          <p class="lead">Demo cities — replace with the zones you actually cover. Travel fee is named before you say yes.</p>
+          <div class="areas">
+            <span>Scarborough</span><span>Pickering</span><span>Ajax</span><span>Whitby</span><span>Oshawa</span>
+            <span>Markham</span><span>North York</span><span>Mississauga</span>
+          </div>
+        </div>
+        <img src="https://images.pexels.com/photos/3806252/pexels-photo-3806252.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Rows of tires stocked for replacement jobs" width="1000" height="700" style="object-position:center;" />
+      </div>
+    </section>
+
+    <section id="reviews" style="background:#141b24;">
+      <div class="wrap">
+        <div class="center">
+          <p class="eyebrow">Sample lines</p>
+          <h2>What customers say</h2>
+          <p class="lead">Placeholder quotes. Swap these for your Google reviews when the site is yours.</p>
+        </div>
+        <div class="quotes">
+          <article><p>“Flat on the 401 shoulder. They had a tire on the truck and I was moving in under an hour.”</p><small>Scarborough · sedan</small></article>
+          <article><p>“Four delivery vans. They come to the yard Wednesday so we don’t lose a route.”</p><small>Ajax · fleet</small></article>
+          <article><p>“Told me the brakes could wait a month. I appreciated the honesty.”</p><small>Oshawa · SUV</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="wrap book">
+        <div>
+          <p class="eyebrow">Book the van</p>
+          <h2>Request a visit</h2>
+          <p class="lead" style="margin:0.6rem 0 1rem;">This form is a demo and goes to AltruDigiTech. On a paid site it emails you, with your phone, cities, and photos of your van.</p>
+          <details open>
+            <summary>Do you work in the rain?</summary>
+            <p>Yes, under cover when we can. Unsafe weather gets rescheduled.</p>
+          </details>
+          <details>
+            <summary>What if it needs a shop?</summary>
+            <p>We say so before taking the job. Major engine work is not a driveway repair.</p>
+          </details>
+          <details>
+            <summary>How do I pay?</summary>
+            <p>Card, cash, or e-transfer when the job is finished. Fleets can be invoiced.</p>
+          </details>
+        </div>
+        <form data-altru-lead data-turnstile-theme="dark" method="post" action="#">
+          <div class="two">
+            <div>
+              <label for="lead-name">Name</label>
+              <input id="lead-name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div>
+              <label for="lead-email">Email</label>
+              <input id="lead-email" name="email" type="email" autocomplete="email" required />
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <label for="vehicle">Vehicle</label>
+              <input id="vehicle" name="vehicle" type="text" placeholder="2019 Toyota RAV4" />
+            </div>
+            <div>
+              <label for="service">Need</label>
+              <select id="service" name="service">
+                <option value="">Choose…</option>
+                <option>Flat tire / tire change</option>
+                <option>Battery / won’t start</option>
+                <option>Brakes</option>
+                <option>Check engine light</option>
+                <option>Fleet visit</option>
+              </select>
+            </div>
+          </div>
+          <label for="lead-message">Where is the vehicle?</label>
+          <textarea id="lead-message" name="message" required placeholder="Driveway, workplace, or roadside — plus what’s wrong."></textarea>
+          <p class="note">Protected by Cloudflare Turnstile.</p>
+          <div data-turnstile></div>
+          <button class="btn btn-amber" type="submit" style="width:100%;margin-top:0.4rem;">Send request</button>
+          <p data-altru-lead-status hidden role="status" style="margin-top:0.55rem;font-weight:800;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Roadside Pro Mobile</strong>
+    Demo layout for a mobile mechanic · <a href="https://altrudigitech.com/templates">AltruDigiTech</a>
+    · Photos: Pexels (roadside repair, tire van, tire change, brakes, diagnostics)
+  </footer>
+
+  <div class="dock">
+    <a class="btn btn-line" href="tel:+19055550188">Call</a>
+    <a class="btn btn-amber" href="#book">Book</a>
+  </div>
+
+  <script src="assets/lead-form/altru-lead.js"></script>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('nav-links');
+      toggle.addEventListener('click', function () {
+        var open = document.body.classList.toggle('nav-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          document.body.classList.remove('nav-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
