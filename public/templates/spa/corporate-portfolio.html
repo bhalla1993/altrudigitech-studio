@@ -17,7 +17,7 @@
     <meta name="copyright" content="Copyright 2026 Altru DigiTech. All rights reserved. Unauthorized use prohibited.">
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apex Consulting - Corporate Portfolio</title>
+    <title>Priya Sharma — Business &amp; Marketing Portfolio</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,23 +90,54 @@
             margin-bottom: 4rem;
         }
         
-        .logo-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: white;
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
             text-decoration: none;
-            display: block;
-            letter-spacing: -0.5px;
+            color: inherit;
         }
-        
-        .logo-tagline {
-            font-size: 0.75rem;
+
+        .brand-mark {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #fff;
+            background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            min-width: 0;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-tag {
+            font-size: 0.68rem;
             color: var(--silver);
-            margin-top: 0.5rem;
-            letter-spacing: 2px;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            font-weight: 500;
+            font-weight: 600;
         }
         
         .sidebar-nav {
@@ -234,11 +265,12 @@
         /* ===== HERO SECTION ===== */
         #hero {
             position: relative;
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             overflow: hidden;
             background: var(--navy);
+            padding: 4rem 0 3rem;
         }
         
         .hero-background {
@@ -262,11 +294,140 @@
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.85) 100%);
         }
         
-        .hero-content {
+        .hero-inner {
             position: relative;
             z-index: 2;
-            max-width: 900px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
             padding: 0 6%;
+            display: grid;
+            grid-template-columns: 1.05fr 0.85fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: none;
+            padding: 0;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #93c5fd;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.6rem, 5vw, 4.25rem);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.05;
+            margin-bottom: 0.65rem;
+            letter-spacing: -0.03em;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.35s;
+        }
+
+        .hero-role {
+            font-size: 1.35rem;
+            color: #e2e8f0;
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.45s;
+        }
+
+        .hero-stat-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 1.75rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.5s;
+        }
+
+        .hero-stat {
+            padding: 0.45rem 0.95rem;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 1.75rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.7s;
+        }
+
+        .hero-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 1.05rem 1.75rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+        }
+
+        .hero-cta-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero-portrait-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 32px 64px rgba(0, 0, 0, 0.45);
+            background: rgba(15, 23, 42, 0.5);
+            opacity: 0;
+            animation: fadeInUp 0.9s ease forwards 0.4s;
+        }
+
+        .hero-portrait-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+        }
+
+        .hero-portrait-caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 1.25rem 1.35rem;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent);
+        }
+
+        .hero-portrait-caption strong {
+            display: block;
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-portrait-caption span {
+            color: #94a3b8;
+            font-size: 0.82rem;
         }
         
         .hero-badge {
@@ -287,12 +448,13 @@
         
         .hero-title {
             font-family: 'Playfair Display', serif;
-            font-size: 5rem;
-            font-weight: 800;
-            color: white;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--silver);
+            line-height: 1.65;
+            margin-bottom: 0;
             opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.55s;
         }
         
         .hero-title.typewriter {
@@ -884,8 +1046,18 @@
                 width: 100%;
             }
             
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-portrait-card {
+                max-width: 380px;
+                margin: 0 auto;
+                order: -1;
+            }
+
             .hero-title {
-                font-size: 3.5rem;
+                font-size: 1.15rem;
             }
             
             .section-title {
@@ -943,8 +1115,13 @@
         <!-- Left Sidebar Navigation -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-logo">
-                <a href="#hero" class="logo-text">APEX</a>
-                <p class="logo-tagline">Consulting Group</p>
+                <a href="#hero" class="brand-lockup">
+                    <span class="brand-mark" aria-hidden="true">PS</span>
+                    <span class="brand-text">
+                        <span class="brand-name">Priya Sharma</span>
+                        <span class="brand-tag">BBA · Co-op 2026</span>
+                    </span>
+                </a>
             </div>
             
             <nav class="sidebar-nav">
@@ -964,19 +1141,19 @@
                     <li class="nav-item">
                         <a href="#services" class="nav-link">
                             <i class="fas fa-briefcase"></i>
-                            <span>Services</span>
+                            <span>Skills</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="#case-studies" class="nav-link">
                             <i class="fas fa-chart-line"></i>
-                            <span>Case Studies</span>
+                            <span>Projects</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="#team" class="nav-link">
                             <i class="fas fa-users"></i>
-                            <span>Team</span>
+                            <span>Experience</span>
                         </a>
                     </li>
                     <li class="nav-item">
@@ -990,9 +1167,9 @@
             
             <div class="sidebar-footer">
                 <div class="sidebar-contact">
-                    <p><strong>Contact Us</strong></p>
-                    <p>Phone: <a href="tel:+15551234567">(555) 123-4567</a></p>
-                    <p>Email: <a href="mailto:info@apexconsulting.com">info@apexconsulting.com</a></p>
+                    <p><strong>Reach me</strong></p>
+                    <p>Phone: <a href="tel:+14165550142">(416) 555-0142</a></p>
+                    <p>Email: <a href="mailto:priya.sharma@email.com">priya.sharma@email.com</a></p>
                 </div>
                 <div class="sidebar-social">
                     <a href="#" class="social-link" title="LinkedIn">
@@ -1014,17 +1191,38 @@
             <section id="hero">
                 <div class="hero-background"></div>
                 <div class="hero-overlay"></div>
-                <div class="hero-content">
-                    <div class="hero-badge">Industry-Leading Consulting</div>
-                    <h1 class="hero-title typewriter">Strategic Solutions for Modern Business</h1>
-                    <p class="hero-subtitle">
-                        We partner with forward-thinking organizations to drive transformation, 
-                        accelerate growth, and achieve sustainable competitive advantage.
-                    </p>
-                    <a href="#contact" class="hero-cta">
-                        <span>Start Your Journey</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
+                <div class="hero-inner">
+                    <div class="hero-content">
+                        <p class="hero-eyebrow">Trent University · Peterborough, ON</p>
+                        <h1 class="hero-name">Priya Sharma</h1>
+                        <p class="hero-role">Marketing &amp; analytics · BBA candidate</p>
+                        <div class="hero-stat-row" aria-label="Highlights">
+                            <span class="hero-stat">GPA 3.8</span>
+                            <span class="hero-stat">Dean&apos;s List × 3</span>
+                            <span class="hero-stat">Co-op Fall 2026</span>
+                            <span class="hero-stat">Hybrid · GTA OK</span>
+                        </div>
+                        <p class="hero-title">
+                            I package campaign results, volunteer metrics, and case-comp work into dashboards and decks hiring managers can scan in minutes—not generic consulting copy.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#contact" class="hero-cta">
+                                <span>Request intro call</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="#case-studies" class="hero-cta-secondary">
+                                <i class="fas fa-folder-open"></i>
+                                <span>See projects</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-portrait-card">
+                        <img src="https://images.pexels.com/photos/3762800/pexels-photo-3762800.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Priya Sharma — business student portrait">
+                        <div class="hero-portrait-caption">
+                            <strong>Available for interviews</strong>
+                            <span>Business analysis · Digital marketing · Program coordination</span>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -1032,18 +1230,16 @@
             <section id="about">
                 <div class="about-content">
                     <div class="section-header fade-in">
-                        <div class="section-badge">Who We Are</div>
-                        <h2 class="section-title">Empowering Organizations Through Strategic Excellence</h2>
+                        <div class="section-badge">About</div>
+                        <h2 class="section-title">Business student who shows the work</h2>
                         <p class="section-description">
-                            Since 2010, Apex Consulting has been the trusted partner for businesses seeking 
-                            transformational change and sustainable growth.
+                            Fourth-year BBA at Trent University (Peterborough)—concentration in marketing with a minor in data analytics.
+                            Comfortable presenting to executives and formatting the appendix they actually read.
                         </p>
                     </div>
                     
                     <p class="mission-statement fade-in">
-                        Our mission is to deliver innovative, data-driven solutions that empower our clients 
-                        to navigate complexity, seize opportunities, and achieve exceptional results in an 
-                        ever-evolving business landscape.
+                        I am looking for a co-op where I can own a KPI, run experiments, and document learnings. On campus I lead case competitions and volunteer finance for student clubs; off campus I have supported small businesses with social calendars and simple CRM hygiene.
                     </p>
                     
                     <div class="values-grid">
@@ -1051,10 +1247,9 @@
                             <div class="value-icon">
                                 <i class="fas fa-lightbulb"></i>
                             </div>
-                            <h3 class="value-title">Innovation</h3>
+                            <h3 class="value-title">Analytical</h3>
                             <p class="value-description">
-                                We leverage cutting-edge methodologies and technologies to deliver solutions 
-                                that keep you ahead of the competition.
+                                Excel, Google Looker Studio, and SQL basics—weekly reporting, cohort charts, and “so what?” summaries for busy managers.
                             </p>
                         </div>
                         
@@ -1062,10 +1257,9 @@
                             <div class="value-icon">
                                 <i class="fas fa-handshake"></i>
                             </div>
-                            <h3 class="value-title">Partnership</h3>
+                            <h3 class="value-title">Collaborative</h3>
                             <p class="value-description">
-                                Your success is our success. We work alongside you as a trusted partner, 
-                                fully committed to achieving your objectives.
+                                Cross-functional projects with engineering and design clubs—clear agendas, shared Notion, and on-time deliverables.
                             </p>
                         </div>
                         
@@ -1073,10 +1267,9 @@
                             <div class="value-icon">
                                 <i class="fas fa-trophy"></i>
                             </div>
-                            <h3 class="value-title">Excellence</h3>
+                            <h3 class="value-title">Reliable</h3>
                             <p class="value-description">
-                                We maintain the highest standards of quality in everything we do, 
-                                delivering measurable results that exceed expectations.
+                                Dean&apos;s list three terms; references from professors and a Durham non-profit board contact available on request.
                             </p>
                         </div>
                     </div>
@@ -1086,11 +1279,10 @@
             <!-- Services Section -->
             <section id="services">
                 <div class="section-header fade-in">
-                    <div class="section-badge">What We Do</div>
-                    <h2 class="section-title">Comprehensive Business Solutions</h2>
+                    <div class="section-badge">Toolkit</div>
+                    <h2 class="section-title">Skills I bring on day one</h2>
                     <p class="section-description">
-                        From strategy to execution, we provide end-to-end consulting services designed to 
-                        transform your business and drive sustainable growth.
+                        Tooling and habits I have used in class projects, internships, and volunteer roles—not a generic agency service list.
                     </p>
                 </div>
                 
@@ -1099,10 +1291,9 @@
                         <div class="service-icon">
                             <i class="fas fa-chart-line"></i>
                         </div>
-                        <h3 class="service-title">Strategy & Planning</h3>
+                        <h3 class="service-title">Marketing analytics</h3>
                         <p class="service-description">
-                            Develop comprehensive strategies aligned with your vision, market dynamics, 
-                            and competitive landscape to drive long-term success.
+                            Campaign tagging, UTM hygiene, Meta &amp; Google dashboards, A/B readouts, and monthly decks with one recommended action.
                         </p>
                     </div>
                     
@@ -1110,10 +1301,9 @@
                         <div class="service-icon">
                             <i class="fas fa-cogs"></i>
                         </div>
-                        <h3 class="service-title">Operations Optimization</h3>
+                        <h3 class="service-title">Operations &amp; PM</h3>
                         <p class="service-description">
-                            Streamline processes, reduce costs, and improve efficiency through 
-                            data-driven operational improvements and best practices.
+                            Notion / Asana boards, RACI sketches, meeting notes, and lightweight SOP docs for recurring team tasks.
                         </p>
                     </div>
                     
@@ -1121,10 +1311,9 @@
                         <div class="service-icon">
                             <i class="fas fa-users-cog"></i>
                         </div>
-                        <h3 class="service-title">Change Management</h3>
+                        <h3 class="service-title">Content &amp; comms</h3>
                         <p class="service-description">
-                            Navigate organizational transformation with structured change programs 
-                            that ensure adoption and minimize disruption.
+                            LinkedIn carousels, employer-brand copy, stakeholder emails, and slide decks that match your template library.
                         </p>
                     </div>
                     
@@ -1132,32 +1321,9 @@
                         <div class="service-icon">
                             <i class="fas fa-digital-tachograph"></i>
                         </div>
-                        <h3 class="service-title">Digital Transformation</h3>
+                        <h3 class="service-title">Customer research</h3>
                         <p class="service-description">
-                            Leverage emerging technologies to modernize operations, enhance customer 
-                            experience, and unlock new revenue streams.
-                        </p>
-                    </div>
-                    
-                    <div class="service-card fade-in">
-                        <div class="service-icon">
-                            <i class="fas fa-money-bill-wave"></i>
-                        </div>
-                        <h3 class="service-title">Financial Advisory</h3>
-                        <p class="service-description">
-                            Optimize financial performance through strategic planning, risk management, 
-                            and value creation initiatives.
-                        </p>
-                    </div>
-                    
-                    <div class="service-card fade-in">
-                        <div class="service-icon">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <h3 class="service-title">Training & Development</h3>
-                        <p class="service-description">
-                            Build internal capabilities through customized training programs that 
-                            empower your teams to excel.
+                            Interview guides, survey setup, affinity mapping, and summary pages hiring managers can skim in five minutes.
                         </p>
                     </div>
                 </div>
@@ -1166,83 +1332,74 @@
             <!-- Case Studies Section -->
             <section id="case-studies">
                 <div class="section-header fade-in">
-                    <div class="section-badge">Our Work</div>
-                    <h2 class="section-title">Client Success Stories</h2>
+                    <div class="section-badge">Projects</div>
+                    <h2 class="section-title">Capstones &amp; volunteer impact</h2>
                     <p class="section-description">
-                        Discover how we've helped leading organizations across industries achieve 
-                        transformational results and sustainable competitive advantage.
+                        Course and community projects with measurable outcomes—ready to walk through in a co-op interview.
                     </p>
                 </div>
                 
                 <div class="case-studies-grid">
                     <div class="case-study-card fade-in">
                         <div class="case-study-image">
-                            <img src="https://images.pexels.com/photos/3184287/pexels-photo-3184287.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Manufacturing Case Study">
-                            <div class="case-study-badge">Manufacturing</div>
+                            <img src="https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Non-profit dashboard project">
+                            <div class="case-study-badge">Capstone</div>
                         </div>
                         <div class="case-study-content">
-                            <h3 class="case-study-title">Global Manufacturing Leader</h3>
+                            <h3 class="case-study-title">Durham food bank donor dashboard</h3>
                             <p class="case-study-summary">
-                                Delivered a comprehensive digital transformation program that increased 
-                                operational efficiency by 35% and reduced costs by $12M annually through 
-                                smart automation and process optimization.
+                                Built a Looker Studio view tying email appeals to donations—helped the board spot a 22% lift from one subject-line test and reallocate volunteer calling shifts.
                             </p>
                             <a href="#" class="case-study-link">
-                                Read Full Case Study <i class="fas fa-arrow-right"></i>
+                                View slide summary <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
                     
                     <div class="case-study-card fade-in">
                         <div class="case-study-image">
-                            <img src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Financial Services Case Study">
-                            <div class="case-study-badge">Financial Services</div>
+                            <img src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Campus retail project">
+                            <div class="case-study-badge">Case comp</div>
                         </div>
                         <div class="case-study-content">
-                            <h3 class="case-study-title">Regional Banking Institution</h3>
+                            <h3 class="case-study-title">Campus retail pop-up GTM plan</h3>
                             <p class="case-study-summary">
-                                Led a strategic growth initiative that expanded market share by 18% 
-                                and improved customer satisfaction scores by 42% through enhanced 
-                                digital banking experiences.
+                                Trent DECA team placement—market sizing, promo calendar, and break-even model presented to a panel of local owners; placed 2nd regionals.
                             </p>
                             <a href="#" class="case-study-link">
-                                Read Full Case Study <i class="fas fa-arrow-right"></i>
+                                View one-pager <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
                     
                     <div class="case-study-card fade-in">
                         <div class="case-study-image">
-                            <img src="https://images.pexels.com/photos/3184460/pexels-photo-3184460.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Retail Case Study">
-                            <div class="case-study-badge">Retail</div>
+                            <img src="https://images.pexels.com/photos/3184460/pexels-photo-3184460.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Social campaign project">
+                            <div class="case-study-badge">Volunteer</div>
                         </div>
                         <div class="case-study-content">
-                            <h3 class="case-study-title">Multi-Channel Retail Chain</h3>
+                            <h3 class="case-study-title">Main Street shop Instagram reset</h3>
                             <p class="case-study-summary">
-                                Orchestrated an omnichannel transformation that unified online and 
-                                in-store experiences, resulting in 28% revenue growth and improved 
-                                inventory turnover by 40%.
+                                Six-week content sprint for a Peterborough retailer—template posts, reel scripts, and a simple UTM sheet; walk-in traffic up during promo weeks per owner interview.
                             </p>
                             <a href="#" class="case-study-link">
-                                Read Full Case Study <i class="fas fa-arrow-right"></i>
+                                See content kit <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
                     
                     <div class="case-study-card fade-in">
                         <div class="case-study-image">
-                            <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Healthcare Case Study">
-                            <div class="case-study-badge">Healthcare</div>
+                            <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Process mapping project">
+                            <div class="case-study-badge">Class</div>
                         </div>
                         <div class="case-study-content">
-                            <h3 class="case-study-title">Healthcare Provider Network</h3>
+                            <h3 class="case-study-title">Club event intake SOP</h3>
                             <p class="case-study-summary">
-                                Implemented integrated care model and technology platform that 
-                                improved patient outcomes by 31% and reduced operational costs by 
-                                $8M while enhancing care coordination.
+                                Mapped Trent BizSoc event requests in Miro, cut approval lag from 9 days to 3, and handed off a Notion form + checklist for next year&apos;s exec team.
                             </p>
                             <a href="#" class="case-study-link">
-                                Read Full Case Study <i class="fas fa-arrow-right"></i>
+                                View process map <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
@@ -1252,11 +1409,10 @@
             <!-- Team Section -->
             <section id="team">
                 <div class="section-header fade-in">
-                    <div class="section-badge">Meet Our Team</div>
-                    <h2 class="section-title">Leadership Excellence</h2>
+                    <div class="section-badge">Experience</div>
+                    <h2 class="section-title">Roles &amp; leadership</h2>
                     <p class="section-description">
-                        Our team of seasoned professionals brings decades of combined experience 
-                        across industries, functions, and geographies.
+                        Paid, volunteer, and campus roles that show how I work—not a fictional consulting bench.
                     </p>
                 </div>
                 
@@ -1264,52 +1420,52 @@
                     <div class="team-member fade-in">
                         <div class="team-photo-wrapper">
                             <div class="team-photo">
-                                <img src="https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Michael Chen">
+                                <img src="https://images.pexels.com/photos/3762800/pexels-photo-3762800.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Marketing coordinator role">
                             </div>
                         </div>
-                        <h3 class="team-name">Michael Chen</h3>
-                        <p class="team-role">Managing Partner</p>
+                        <h3 class="team-name">Marketing Coordinator (PT)</h3>
+                        <p class="team-role">Local retail · Summers 2023–24</p>
                         <p class="team-bio">
-                            20+ years leading transformation initiatives for Fortune 500 companies.
+                            Scheduled posts, tracked promos in Sheets, and reported weekly KPIs to the owner—learned retail seasonality firsthand.
                         </p>
                     </div>
                     
                     <div class="team-member fade-in">
                         <div class="team-photo-wrapper">
                             <div class="team-photo">
-                                <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sarah Williams">
+                                <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Case competition">
                             </div>
                         </div>
-                        <h3 class="team-name">Sarah Williams</h3>
-                        <p class="team-role">Strategy Director</p>
+                        <h3 class="team-name">VP Case Competitions</h3>
+                        <p class="team-role">Trent Business Society · 2024–25</p>
                         <p class="team-bio">
-                            Expert in corporate strategy and market entry with 15 years experience.
+                            Ran workshops, recruited mentors, and grew competition sign-ups 30% year over year.
                         </p>
                     </div>
                     
                     <div class="team-member fade-in">
                         <div class="team-photo-wrapper">
                             <div class="team-photo">
-                                <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400" alt="David Martinez">
+                                <img src="https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Volunteer analyst role">
                             </div>
                         </div>
-                        <h3 class="team-name">David Martinez</h3>
-                        <p class="team-role">Operations Lead</p>
+                        <h3 class="team-name">Volunteer Insights Analyst</h3>
+                        <p class="team-role">Regional non-profit · Ongoing</p>
                         <p class="team-bio">
-                            Specializes in operational excellence and process optimization.
+                            Monthly donation reports, board-ready charts, and ad-hoc survey summaries for program leads.
                         </p>
                     </div>
                     
                     <div class="team-member fade-in">
                         <div class="team-photo-wrapper">
                             <div class="team-photo">
-                                <img src="https://images.pexels.com/photos/2381069/pexels-photo-2381069.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Emily Thompson">
+                                <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Peer tutor role">
                             </div>
                         </div>
-                        <h3 class="team-name">Emily Thompson</h3>
-                        <p class="team-role">Digital Transformation</p>
+                        <h3 class="team-name">Peer Tutor — Intro Statistics</h3>
+                        <p class="team-role">Trent Learning Centre · 2023–24</p>
                         <p class="team-bio">
-                            Leads technology-enabled business transformation programs globally.
+                            Explained regression and Excel models in plain language—good practice for stakeholder-facing analytics.
                         </p>
                     </div>
                 </div>
@@ -1319,19 +1475,17 @@
             <section id="contact">
                 <div class="section-header fade-in">
                     <div class="section-badge">Get In Touch</div>
-                    <h2 class="section-title">Let's Start a Conversation</h2>
+                    <h2 class="section-title">Let&apos;s connect</h2>
                     <p class="section-description">
-                        Ready to transform your business? Contact us today to discuss how we can 
-                        help you achieve your strategic objectives.
+                        Hiring for co-op or internship? Send a note with your team, start window, and whether the role is remote, hybrid, or on-site.
                     </p>
                 </div>
                 
                 <div class="contact-container">
                     <div class="contact-info fade-in">
-                        <h3>Corporate Headquarters</h3>
+                        <h3>Based in Ontario</h3>
                         <p>
-                            We're here to answer your questions and explore how we can work together 
-                            to drive your business forward.
+                            Peterborough during school; GTA for summer. Happy to share transcript, work samples, and references after a quick intro call.
                         </p>
                         
                         <div class="contact-details">
@@ -1340,8 +1494,8 @@
                                     <i class="fas fa-map-marker-alt"></i>
                                 </div>
                                 <div class="contact-item-content">
-                                    <h4>Address</h4>
-                                    <p>123 Business Plaza, Suite 500<br>New York, NY 10001</p>
+                                    <h4>Location</h4>
+                                    <p>Peterborough &amp; Durham Region<br>Ontario, Canada</p>
                                 </div>
                             </div>
                             
@@ -1351,7 +1505,7 @@
                                 </div>
                                 <div class="contact-item-content">
                                     <h4>Phone</h4>
-                                    <p><a href="tel:+15551234567">(555) 123-4567</a></p>
+                                    <p><a href="tel:+14165550142">(416) 555-0142</a></p>
                                 </div>
                             </div>
                             
@@ -1361,7 +1515,7 @@
                                 </div>
                                 <div class="contact-item-content">
                                     <h4>Email</h4>
-                                    <p><a href="mailto:info@apexconsulting.com">info@apexconsulting.com</a></p>
+                                    <p><a href="mailto:priya.sharma@email.com">priya.sharma@email.com</a></p>
                                 </div>
                             </div>
                         </div>
@@ -1416,7 +1570,7 @@
             <!-- Footer -->
             <footer>
                 <div class="footer-content">
-                    <p class="footer-text">© 2026 Apex Consulting Group. All rights reserved. | Driving excellence since 2010.</p>
+                    <p class="footer-text">© 2026 Priya Sharma · Student portfolio demo · Built with AltruDigiTech $99 Starter</p>
                 </div>
             </footer>
         </main>

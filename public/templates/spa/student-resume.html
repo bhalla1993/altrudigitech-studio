@@ -17,7 +17,7 @@
     <meta name="copyright" content="Copyright 2026 Altru DigiTech. All rights reserved. Unauthorized use prohibited.">
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alex Rivera - Computer Science Student</title>
+    <title>Maya Kaur — Computer Science Student · Co-op Portfolio</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,10 +50,10 @@
         
         /* ===== COLOR PALETTE ===== */
         :root {
-            --primary: #4299e1;
-            --primary-dark: #3182ce;
-            --secondary: #48bb78;
-            --accent: #ed8936;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0d9488;
+            --accent: #f59e0b;
             --text-dark: #2d3748;
             --text-medium: #4a5568;
             --text-light: #718096;
@@ -90,11 +90,52 @@
         }
         
         .nav-logo {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary);
             text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .nav-brand .brand-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+        }
+
+        .nav-brand .brand-wordmark {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.15;
+        }
+
+        .nav-brand .brand-wordmark em {
+            font-style: normal;
+            color: var(--primary);
+        }
+
+        .nav-brand .brand-sub {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--text-light);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
         }
         
         .nav-menu {
@@ -168,10 +209,47 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: url('https://images.pexels.com/photos/1438072/pexels-photo-1438072.jpeg?auto=compress&cs=tinysrgb&w=1920');
+            background-image: url('https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=1920');
             background-size: cover;
             background-position: center;
-            opacity: 0.15;
+            opacity: 0.22;
+        }
+
+        .hero-co-op-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 1rem;
+            margin-bottom: 1.25rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-skill-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-skill-chips span {
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.25);
         }
         
         .hero-content {
@@ -1152,7 +1230,13 @@
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#hero" class="nav-logo">AR</a>
+            <a href="#hero" class="nav-logo nav-brand">
+                <span class="brand-mark" aria-hidden="true">MK</span>
+                <span>
+                    <span class="brand-wordmark">Maya <em>Kaur</em></span>
+                    <span class="brand-sub">CS · Co-op</span>
+                </span>
+            </a>
             <button class="mobile-menu-btn" id="mobileMenuBtn">
                 <i class="fas fa-bars"></i>
             </button>
@@ -1172,12 +1256,20 @@
     <section id="hero">
         <div class="hero-background"></div>
         <div class="hero-content">
-            <p class="hero-greeting">👋 Hello, I'm</p>
-            <h1 class="hero-name">Alex Rivera</h1>
-            <p class="hero-title">Computer Science Student</p>
+            <p class="hero-greeting">Hello — I&apos;m</p>
+            <div class="hero-co-op-badge"><i class="fas fa-briefcase" aria-hidden="true"></i> Seeking Summer 2026 co-op · Software</div>
+            <h1 class="hero-name">Maya Kaur</h1>
+            <p class="hero-title">B.Sc. Computer Science · Ontario Tech University</p>
             <p class="hero-tagline">
-                Passionate about building innovative software solutions and exploring emerging technologies. Aspiring full-stack developer with a love for problem-solving.
+                I build web apps and data projects for real users—hackathons, class capstones, and volunteer tools for local orgs. Based in the GTA, open to hybrid roles across Ontario.
             </p>
+            <div class="hero-skill-chips" aria-label="Core skills">
+                <span>Python</span>
+                <span>Java</span>
+                <span>React</span>
+                <span>SQL</span>
+                <span>Git</span>
+            </div>
             <div class="hero-cta-group">
                 <a href="#" class="btn-primary" onclick="alert('Resume download functionality would be implemented here'); return false;">
                     <i class="fas fa-download"></i>
@@ -1205,14 +1297,14 @@
             <div class="about-content">
                 <div class="about-image-wrapper fade-in">
                     <div class="about-image">
-                        <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Alex Rivera">
+                        <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Maya Kaur">
                     </div>
                 </div>
                 
                 <div class="about-text fade-in">
-                    <h3>Hi there! 👋</h3>
+                    <h3>About me</h3>
                     <p class="about-bio">
-                        I'm a third-year Computer Science student at State University with a deep passion for software development and technology. I love building projects that solve real-world problems, and I'm constantly learning new frameworks and tools. When I'm not coding, you'll find me participating in hackathons, contributing to open-source projects, or exploring the latest tech trends.
+                        Third-year Computer Science student at Ontario Tech University (GPA 3.7). I like shipping small tools that help real people—scheduling for campus clubs, dashboards for volunteer drives, and hackathon MVPs. Comfortable in agile teams, code reviews, and writing clear README docs for handoff.
                     </p>
                     
                     <div class="about-info-grid">
@@ -1222,7 +1314,7 @@
                             </div>
                             <div class="info-details">
                                 <h4>Location</h4>
-                                <p>San Francisco, CA</p>
+                                <p>Oshawa, ON · GTA</p>
                             </div>
                         </div>
                         
@@ -1232,7 +1324,7 @@
                             </div>
                             <div class="info-details">
                                 <h4>Email</h4>
-                                <p><a href="mailto:alex.rivera@email.com">alex.rivera@email.com</a></p>
+                                <p><a href="mailto:maya.kaur@email.com">maya.kaur@email.com</a></p>
                             </div>
                         </div>
                         
@@ -1242,7 +1334,7 @@
                             </div>
                             <div class="info-details">
                                 <h4>Phone</h4>
-                                <p>(555) 123-4567</p>
+                                <p>(416) 555-0198</p>
                             </div>
                         </div>
                         
@@ -1252,7 +1344,7 @@
                             </div>
                             <div class="info-details">
                                 <h4>LinkedIn</h4>
-                                <p><a href="#">/in/alexrivera</a></p>
+                                <p><a href="#">/in/maya-kaur-cs</a></p>
                             </div>
                         </div>
                         
@@ -1262,7 +1354,7 @@
                             </div>
                             <div class="info-details">
                                 <h4>GitHub</h4>
-                                <p><a href="#">@alexrivera</a></p>
+                                <p><a href="#">@mayakaur-dev</a></p>
                             </div>
                         </div>
                         
@@ -1292,11 +1384,11 @@
             <div class="education-card fade-in">
                 <div class="education-header">
                     <div class="education-title">
-                        <h3>Bachelor of Science in Computer Science</h3>
-                        <p>State University</p>
+                        <h3>Bachelor of Science (Honours), Computer Science</h3>
+                        <p>Ontario Tech University · Oshawa, ON</p>
                     </div>
                     <div class="education-date">
-                        Expected May 2027
+                        Expected Apr 2027
                     </div>
                 </div>
                 
@@ -1305,7 +1397,7 @@
                         <i class="fas fa-graduation-cap"></i>
                         <div>
                             <h4>GPA</h4>
-                            <p>3.85 / 4.0</p>
+                            <p>3.7 / 4.0</p>
                         </div>
                     </div>
                     
@@ -1341,7 +1433,7 @@
                 <div class="education-list">
                     <h4>Academic Achievements</h4>
                     <ul>
-                        <li>1st Place - University Hackathon 2025 (Team Lead)</li>
+                        <li>1st Place — Ontario Tech Hackathon 2025 (team lead)</li>
                         <li>Outstanding Student in Computer Science Award</li>
                         <li>Published research paper on machine learning applications</li>
                     </ul>

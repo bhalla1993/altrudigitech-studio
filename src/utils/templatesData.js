@@ -75,7 +75,8 @@ export const templates = [
     category: 'Resume Templates',
     filterCategory: 'Resume',
     tags: ['Resume', 'Student', 'Entry Level', 'Modern'],
-    shortDescription: 'Clean, modern single-page resume for students and recent graduates.',
+    shortDescription:
+      'Co-op ready CS resume—Ontario student story, skill chips, projects, and PDF/contact CTAs.',
     thumbnail: imgStudentResume,
     demoUrl: `${BASE}templates/spa/student-resume.html`,
     /** Marketing SPA demo; production client example uses iPortfolio-style layout */
@@ -123,7 +124,8 @@ export const templates = [
     category: 'Portfolio Templates',
     filterCategory: 'Portfolio',
     tags: ['Portfolio', 'Corporate', 'Consulting', 'Professional'],
-    shortDescription: 'Polished corporate portfolio for consultants and business professionals.',
+    shortDescription:
+      'Sidebar portfolio for business & marketing students—skills, capstones, experience (co-op focused).',
     thumbnail: imgCorporatePortfolio,
     demoUrl: `${BASE}templates/spa/corporate-portfolio.html`,
     type: 'spa-html',
@@ -137,7 +139,8 @@ export const templates = [
     category: 'Portfolio Templates',
     filterCategory: 'Portfolio',
     tags: ['Portfolio', 'Creative', 'Design', 'Visual'],
-    shortDescription: 'Expressive creative portfolio for designers, artists, and creative professionals.',
+    shortDescription:
+      'Design-student portfolio with case-study style projects—branding, UI, and motion samples.',
     thumbnail: imgCreativePortfolio,
     demoUrl: `${BASE}templates/spa/creative-portfolio.html`,
     type: 'spa-html',

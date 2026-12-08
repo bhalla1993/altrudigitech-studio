@@ -17,7 +17,7 @@
     <meta name="copyright" content="Copyright 2026 Altru DigiTech. All rights reserved. Unauthorized use prohibited.">
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jordan Blake - Creative Portfolio</title>
+    <title>Sam Okonkwo — Creative Portfolio · Design Student</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,14 +96,57 @@
         }
         
         .nav-logo {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-brand .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.8rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #fff;
+            background: var(--gradient-pink);
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+        }
+
+        .nav-brand .brand-wordmark {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.35rem;
             font-weight: 700;
             background: var(--gradient-purple);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            text-decoration: none;
+            line-height: 1.1;
+        }
+
+        .nav-brand .brand-dot {
+            color: #ec4899;
+            -webkit-text-fill-color: #ec4899;
+        }
+
+        .nav-brand .brand-sub {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            -webkit-text-fill-color: var(--text-light);
+            color: var(--text-light);
         }
         
         .nav-menu {
@@ -1049,7 +1092,13 @@
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#hero" class="nav-logo">JB</a>
+            <a href="#hero" class="nav-logo nav-brand">
+                <span class="brand-mark" aria-hidden="true">SO</span>
+                <span>
+                    <span class="brand-wordmark">sam<span class="brand-dot">.</span>design</span>
+                    <span class="brand-sub">Sheridan · Portfolio</span>
+                </span>
+            </a>
             <button class="mobile-menu-btn" id="mobileMenuBtn">
                 <i class="fas fa-bars"></i>
             </button>
@@ -1072,14 +1121,13 @@
             <div class="shape"></div>
         </div>
         <div class="hero-content">
-            <div class="hero-badge">✨ Creative Designer & Developer</div>
+            <div class="hero-badge">Graphic Design · Sheridan · Internship 2026</div>
             <h1 class="hero-title">
-                Hey, I'm<br>
-                <span class="hero-gradient-text">Jordan Blake</span>
+                I&apos;m<br>
+                <span class="hero-gradient-text">Sam Okonkwo</span>
             </h1>
             <p class="hero-tagline">
-                Crafting beautiful digital experiences through design, code, and creativity. 
-                Turning ideas into vibrant realities.
+                Branding, UI, and motion for student startups and campus orgs. Case studies below show problem → process → outcome—not placeholder fluff.
             </p>
             <div class="hero-cta-group">
                 <a href="#projects" class="btn-primary">
@@ -1105,42 +1153,39 @@
             <div class="about-content">
                 <div class="about-image-wrapper slide-in-left">
                     <div class="about-image">
-                        <img src="https://images.pexels.com/photos/2381069/pexels-photo-2381069.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Jordan Blake">
+                        <img src="https://images.pexels.com/photos/3762800/pexels-photo-3762800.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sam Okonkwo">
                     </div>
                 </div>
                 
                 <div class="about-text slide-in-right">
-                    <h3>Creative Mind, Technical Heart 💜</h3>
+                    <h3>Designer who ships</h3>
                     <p class="about-bio">
-                        I'm a creative designer and developer passionate about building stunning digital experiences. 
-                        With a background in graphic design and front-end development, I blend aesthetics with functionality 
-                        to create work that not only looks amazing but feels incredible to use. Currently pursuing my degree 
-                        in Digital Media while freelancing and building my portfolio one colorful project at a time.
+                        Fourth-year Bachelor of Design student at Sheridan College (Trafalgar). I work in Figma, Illustrator, and After Effects—and I code landing pages when prototypes need to feel real. Looking for a summer internship in brand, product design, or marketing design across the GTA.
                     </p>
                     
                     <div class="about-info-grid">
                         <div class="info-card">
                             <i class="fas fa-envelope"></i>
                             <h4>Email</h4>
-                            <p><a href="mailto:jordan@example.com">jordan@example.com</a></p>
+                            <p><a href="mailto:sam.okonkwo@email.com">sam.okonkwo@email.com</a></p>
                         </div>
                         
                         <div class="info-card">
                             <i class="fab fa-linkedin"></i>
                             <h4>LinkedIn</h4>
-                            <p><a href="#">/in/jordanblake</a></p>
+                            <p><a href="#">/in/sam-okonkwo-design</a></p>
                         </div>
                         
                         <div class="info-card">
                             <i class="fab fa-github"></i>
                             <h4>GitHub</h4>
-                            <p><a href="#">@jordanblake</a></p>
+                            <p><a href="#">@samokonkwo</a></p>
                         </div>
                         
                         <div class="info-card">
                             <i class="fas fa-map-marker-alt"></i>
                             <h4>Location</h4>
-                            <p>Los Angeles, CA</p>
+                            <p>Oakville, ON</p>
                         </div>
                     </div>
                 </div>
@@ -1155,7 +1200,7 @@
                 <div class="section-badge">Portfolio</div>
                 <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
                 <p class="section-subtitle">
-                    A curated selection of my favorite work showcasing design, development, and creativity
+                    Selected class and client work—each card lists tools and a one-line result you can talk about in an interview.
                 </p>
             </div>
             
@@ -1166,10 +1211,9 @@
                         <div class="project-overlay">Design</div>
                     </div>
                     <div class="project-content">
-                        <h3 class="project-title">Vibrant Brand Identity</h3>
+                        <h3 class="project-title">Campus Food Co-op Rebrand</h3>
                         <p class="project-description">
-                            Complete brand identity system for a modern tech startup including logo design, 
-                            color palette, typography, and brand guidelines.
+                            Logo, packaging, and Instagram templates for a student-run market—lifted event sign-ups 40% over one semester (measured vs. prior poster art).
                         </p>
                         <div class="project-tags">
                             <span class="tag">Branding</span>
@@ -1185,10 +1229,9 @@
                         <div class="project-overlay">Development</div>
                     </div>
                     <div class="project-content">
-                        <h3 class="project-title">Modern E-commerce UI</h3>
+                        <h3 class="project-title">Thrift Pop-up Shop Site</h3>
                         <p class="project-description">
-                            Sleek and responsive e-commerce platform with smooth animations, 
-                            integrated payment processing, and intuitive user experience.
+                            One-page shop for a charity thrift pop-up—mobile checkout flow, inventory highlights, and donate CTA built in HTML/CSS for fast deploy.
                         </p>
                         <div class="project-tags">
                             <span class="tag">React</span>
