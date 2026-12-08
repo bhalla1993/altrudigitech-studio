@@ -29,6 +29,8 @@ import {
   templates,
 } from '../utils/templatesData'
 
+const studioPickTemplate = templates.find((t) => t.studioPick) || null
+
 function templateMatchesSearch(template, query) {
   const q = query.trim().toLowerCase()
   if (!q) return true
@@ -66,13 +68,19 @@ function TemplatesPage() {
 
     if (selectedSort === 'Recommended') {
       return [...filtered].sort((a, b) => {
+        const pick = Number(Boolean(b.studioPick)) - Number(Boolean(a.studioPick))
+        if (pick !== 0) return pick
         const rec = Number(Boolean(b.recommended)) - Number(Boolean(a.recommended))
         if (rec !== 0) return rec
         return new Date(b.createdAt || '2024-01-01') - new Date(a.createdAt || '2024-01-01')
       })
     }
 
-    return [...filtered].sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
+    return [...filtered].sort((a, b) => {
+      const pick = Number(Boolean(b.studioPick)) - Number(Boolean(a.studioPick))
+      if (pick !== 0) return pick
+      return (b.popularity || 0) - (a.popularity || 0)
+    })
   }, [selectedFilter, selectedSort, searchQuery])
 
   useLayoutEffect(() => {
@@ -116,6 +124,36 @@ function TemplatesPage() {
             <Typography color="text.secondary" sx={{ maxWidth: 860 }}>
               Browse customizable templates for creators, trades, shops, and resumes. Each design is a starting point for our $99 Starter—we tailor content after intake and payment.
             </Typography>
+
+            {studioPickTemplate &&
+            !searchQuery.trim() &&
+            (selectedFilter === 'All' || selectedFilter === 'Resume') ? (
+              <Box
+                sx={{
+                  p: { xs: 2, md: 2.5 },
+                  borderRadius: 3,
+                  border: '2px solid',
+                  borderColor: 'secondary.main',
+                  background: (theme) =>
+                    `linear-gradient(135deg, ${theme.palette.secondary.main}14 0%, ${theme.palette.background.paper} 55%)`,
+                }}
+              >
+                <Stack spacing={2}>
+                  <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+                    <WorkspacePremiumOutlinedIcon color="secondary" />
+                    <Typography variant="h2" sx={{ fontSize: { xs: '1.35rem', md: '1.65rem' } }}>
+                      Studio flagship template
+                    </Typography>
+                  </Stack>
+                  <Typography color="text.secondary" sx={{ maxWidth: 720 }}>
+                    {studioPickTemplate.title} is our most interactive design—built for reels, co-op hiring, and students who want more than a static resume layout.
+                  </Typography>
+                  <Box sx={{ maxWidth: 420 }}>
+                    <TemplatePreviewCard template={studioPickTemplate} instant />
+                  </Box>
+                </Stack>
+              </Box>
+            ) : null}
 
             <TextField
               size="small"

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Maya Chen — software engineering co-op portfolio. What’s in the bag: projects, skills, and a GTA co-op story." />
+  <title>Maya Chen | What’s in my bag · Student portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer onload="document.dispatchEvent(new Event('turnstile-loaded'))"></script>
+  <script src="assets/lead-form/lead-config.js"></script>
+  <style>
+    :root {
+      --ink: #101114;
+      --cream: #f3efe6;
+      --paper: #fffaf3;
+      --lime: #d6ff3e;
+      --coral: #ff5a3c;
+      --muted: #5e615c;
+      --line: rgba(16, 17, 20, 0.12);
+      --ribbon-h: 36px;
+      --nav-h: 68px;
+      --scroll-offset: calc(var(--ribbon-h) + var(--nav-h) + 12px);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--scroll-offset); }
+    body { font-family: Outfit, system-ui, sans-serif; background: var(--cream); color: var(--ink); line-height: 1.5; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+    h1, h2, h3 { font-family: Syne, sans-serif; letter-spacing: -0.04em; line-height: 0.95; }
+    h1 { font-size: clamp(3rem, 8vw, 6.2rem); }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
+
+    .chrome { position: sticky; top: 0; z-index: 80; }
+    .demo-ribbon {
+      min-height: var(--ribbon-h);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      background: var(--ink); color: var(--lime);
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.45rem 0.8rem; line-height: 1.35;
+    }
+    header { background: var(--cream); border-bottom: 2px solid var(--ink); }
+    .nav-inner {
+      width: min(1120px, calc(100% - 2rem)); margin: 0 auto;
+      min-height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo strong { font-family: Syne, sans-serif; font-size: 1.15rem; display: block; }
+    .logo small { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+    .nav-links { list-style: none; display: flex; align-items: center; gap: 1rem; font-weight: 700; font-size: 0.9rem; }
+    .nav-cta { background: var(--lime); color: var(--ink); padding: 0.5rem 0.85rem; border-radius: 999px; border: 2px solid var(--ink); }
+    .nav-toggle { display: none; width: 46px; height: 46px; border: 2px solid var(--ink); background: var(--lime); position: relative; cursor: pointer; }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+      position: absolute; left: 12px; width: 18px; height: 2px; background: var(--ink); content: "";
+    }
+    .nav-toggle span { top: 21px; }
+    .nav-toggle span::before { top: -7px; }
+    .nav-toggle span::after { top: 7px; }
+    body.nav-open .nav-toggle span { background: transparent; }
+    body.nav-open .nav-toggle span::before { top: 0; transform: rotate(45deg); }
+    body.nav-open .nav-toggle span::after { top: 0; transform: rotate(-45deg); }
+
+    .hero {
+      min-height: calc(100svh - var(--scroll-offset));
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.5rem; align-items: center;
+      padding: 1.5rem 0 2.5rem;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+      background: var(--ink); color: var(--lime); padding: 0.35rem 0.6rem; border-radius: 999px;
+    }
+    .hero h1 { margin: 0.8rem 0 0.9rem; }
+    .hero h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 2px var(--ink); }
+    .lead { font-size: 1.12rem; max-width: 34rem; color: #2c2e2a; font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.3rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.1rem; border-radius: 999px; font: inherit; font-weight: 800;
+      border: 2px solid var(--ink); cursor: pointer; background: var(--paper);
+    }
+    .btn-lime { background: var(--lime); }
+    .btn:hover { transform: translateY(-2px); }
+
+    .scene {
+      position: relative; height: min(640px, 78svh); border-radius: 28px; overflow: hidden;
+      border: 3px solid var(--ink); box-shadow: 14px 14px 0 var(--ink);
+      background:
+        radial-gradient(circle at 50% 18%, #fff7c8 0 18%, transparent 42%),
+        linear-gradient(#efe7d4, #d7cbb4);
+      perspective: 1100px;
+    }
+    .pack {
+      position: absolute; left: 50%; bottom: 36px; width: 250px; height: 340px;
+      transform: translateX(-50%);
+      transform-style: preserve-3d;
+    }
+    .straps {
+      position: absolute; top: 78px; left: 18px; right: 18px; height: 150px; z-index: 1;
+    }
+    .straps span {
+      position: absolute; top: 0; width: 28px; height: 150px; border-radius: 20px;
+      background: #163528; border: 3px solid #0c1c16;
+    }
+    .straps span:first-child { left: 8px; transform: rotate(8deg); }
+    .straps span:last-child { right: 8px; transform: rotate(-8deg); }
+    .body {
+      position: absolute; left: 18px; right: 18px; bottom: 0; height: 230px; z-index: 2;
+      background: linear-gradient(160deg, #3e8f68, #1f5a40 55%, #143828);
+      border: 3px solid #0c1c16; border-radius: 46px 46px 36px 36px;
+      box-shadow: inset 0 -18px 0 rgba(0,0,0,0.18), 0 18px 0 rgba(16,17,20,0.08);
+    }
+    .pocket {
+      position: absolute; left: 28px; right: 28px; bottom: 22px; height: 72px;
+      border: 3px dashed rgba(214,255,62,0.7); border-radius: 16px;
+    }
+    .mouth {
+      position: absolute; left: 48px; right: 48px; bottom: 168px; height: 210px; z-index: 3;
+    }
+    .loot {
+      position: absolute; bottom: 8px; display: grid; justify-items: center; gap: 0.25rem;
+      color: var(--ink); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      transform: translateY(78%);
+      transition: transform 0.9s var(--ease);
+    }
+    .loot .obj { filter: drop-shadow(0 10px 0 rgba(16,17,20,0.12)); }
+    .loot b { font-family: Syne, sans-serif; font-size: 0.72rem; letter-spacing: 0; text-transform: none; }
+    .obj { border: 3px solid #0c1c16; }
+    .laptop .obj {
+      width: 92px; height: 62px; border-radius: 8px; background: #1b1c20; position: relative;
+    }
+    .laptop .obj::after {
+      content: ""; position: absolute; left: -8px; right: -8px; bottom: -10px; height: 8px;
+      background: #cfd3c4; border: 3px solid #0c1c16; border-radius: 0 0 6px 6px;
+    }
+    .laptop .obj i {
+      position: absolute; inset: 7px 8px 12px; background: var(--lime); border-radius: 3px; display: block;
+    }
+    .books .obj { width: 54px; height: 74px; background: var(--coral); border-radius: 3px 8px 8px 3px; box-shadow: 7px 0 0 #1b4d8a, 14px 0 0 var(--paper); }
+    .case .obj { width: 78px; height: 36px; border-radius: 10px; background: var(--lime); position: relative; }
+    .case .obj::before {
+      content: ""; position: absolute; left: 8px; right: 8px; top: 14px; height: 3px; background: #0c1c16;
+    }
+    .loot.laptop { left: 8px; transition-delay: 0.55s; }
+    .loot.books { left: 78px; transition-delay: 0.72s; }
+    .loot.case { left: 108px; transition-delay: 0.9s; }
+    .scene.play .loot.laptop { transform: translate(-46px, -168px) rotate(-14deg); }
+    .scene.play .loot.books { transform: translate(8px, -196px) rotate(8deg); }
+    .scene.play .loot.case { transform: translate(62px, -150px) rotate(-6deg); }
+    .flap {
+      position: absolute; left: 28px; right: 28px; top: 62px; height: 128px; z-index: 6;
+      background: linear-gradient(#4ea67a, #246246);
+      border: 3px solid #0c1c16; border-radius: 70px 70px 22px 22px;
+      transform-origin: center bottom;
+      transform: rotateX(8deg);
+      transition: transform 0.85s var(--ease);
+      box-shadow: 0 10px 0 rgba(0,0,0,0.12);
+    }
+    .zip {
+      position: absolute; left: 22px; right: 22px; bottom: 10px; height: 7px; border-radius: 99px;
+      background: repeating-linear-gradient(90deg, var(--lime) 0 7px, #0c1c16 7px 11px);
+      transform: scaleX(0.15); transform-origin: left center;
+      transition: transform 0.55s var(--ease);
+    }
+    .pull {
+      position: absolute; left: 18px; bottom: -2px; width: 14px; height: 18px; border-radius: 4px;
+      background: var(--lime); border: 2px solid #0c1c16;
+      transition: left 0.55s var(--ease);
+    }
+    .scene.play .flap { transform: rotateX(-72deg); transition-delay: 0.35s; }
+    .scene.play .zip { transform: scaleX(1); }
+    .scene.play .pull { left: calc(100% - 36px); }
+    .handle {
+      position: absolute; left: 78px; top: 28px; width: 94px; height: 46px; z-index: 0;
+      border: 8px solid #143828; border-bottom: 0; border-radius: 50px 50px 0 0;
+    }
+    .tap {
+      position: absolute; left: 50%; bottom: 108px; z-index: 9;
+      transform: translateX(-50%);
+      background: var(--lime); color: var(--ink);
+      border: 3px solid #0c1c16; border-radius: 999px;
+      padding: 0.72rem 0.95rem; font: inherit; font-weight: 800; cursor: pointer;
+      box-shadow: 4px 4px 0 #0c1c16;
+      animation: nudge 1.3s ease-in-out infinite;
+      white-space: nowrap;
+    }
+    @keyframes nudge { 50% { transform: translateX(-50%) translateY(-7px); } }
+    .scene.play .tap { display: none; }
+    .scene:not(.play) .body { animation: breathe 1.6s ease-in-out infinite; }
+    @keyframes breathe { 50% { transform: scale(1.03); } }
+    .chip {
+      position: absolute; left: 50%; top: 46%; z-index: 7;
+      background: #fff; border: 2px solid #0c1c16; border-radius: 999px;
+      padding: 0.32rem 0.55rem; font-size: 0.72rem; font-weight: 800;
+      opacity: 0; pointer-events: none;
+      transform: translate(-50%, 30px) scale(0.5);
+      transition: transform 0.7s var(--ease), opacity 0.4s var(--ease);
+      transition-delay: var(--d, 0.6s);
+    }
+    .scene.play .chip {
+      opacity: 1;
+      transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1);
+    }
+    .c1 { --x: -150px; --y: -150px; --r: -8deg; --d: 0.65s; }
+    .c2 { --x: -40px; --y: -190px; --r: 4deg; --d: 0.78s; }
+    .c3 { --x: 110px; --y: -205px; --r: 7deg; --d: 0.9s; }
+    .c4 { --x: -170px; --y: -70px; --r: -12deg; --d: 1s; }
+    .c5 { --x: 165px; --y: -30px; --r: 10deg; --d: 1.08s; background: var(--coral); color: #fff; }
+
+    section { padding: 4.5rem 0; }
+    .label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--coral); margin-bottom: 0.6rem; }
+    .about {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1.5rem; align-items: stretch;
+    }
+    .panel {
+      background: var(--ink); color: var(--cream); border-radius: 24px; padding: 1.6rem;
+      border: 2px solid var(--ink);
+    }
+    .panel h2 { color: var(--lime); }
+    .facts { margin-top: 1rem; display: grid; gap: 0.55rem; }
+    .facts li { list-style: none; padding-left: 1rem; border-left: 3px solid var(--lime); font-weight: 600; }
+
+    .stickers { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.2rem; }
+    .stickers a, .stickers span {
+      display: inline-block; padding: 0.55rem 0.8rem; border-radius: 14px;
+      border: 2px solid var(--ink); background: var(--paper); font-weight: 800;
+      transform: rotate(var(--tilt, -2deg));
+      transition: transform 0.2s var(--ease), background 0.2s;
+    }
+    .stickers a:hover, .stickers span:hover { background: var(--lime); transform: rotate(0deg) scale(1.04); }
+    .stickers span:nth-child(odd) { --tilt: 3deg; background: #fff; }
+    .stickers span:nth-child(3n) { background: var(--coral); color: #fff; }
+
+    .projects { display: grid; grid-template-columns: 1.2fr 0.8fr 0.8fr; gap: 1rem; margin-top: 1.4rem; }
+    .card {
+      background: var(--paper); border: 2px solid var(--ink); border-radius: 22px; overflow: hidden;
+      box-shadow: 8px 8px 0 rgba(16,17,20,0.12);
+      transition: transform 0.25s var(--ease);
+    }
+    .card:hover { transform: translate(-4px, -4px) rotate(-0.4deg); }
+    .card img { width: 100%; height: 180px; object-fit: cover; }
+    .card div { padding: 1rem 1.05rem 1.15rem; }
+    .card p { color: var(--muted); font-weight: 600; margin-top: 0.35rem; font-size: 0.95rem; }
+    .projects .card:first-child img { height: 240px; }
+
+    .books { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin-top: 1.3rem; }
+    .book {
+      background: var(--paper); border: 2px solid var(--ink); border-radius: 8px 18px 18px 8px;
+      padding: 1.1rem 1rem 1.1rem 1.3rem; min-height: 180px;
+      box-shadow: inset 8px 0 0 var(--lime), 6px 6px 0 var(--ink);
+    }
+    .book:nth-child(2) { box-shadow: inset 8px 0 0 var(--coral), 6px 6px 0 var(--ink); }
+    .book time { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .book h3 { font-size: 1.25rem; margin: 0.45rem 0; }
+    .book p { color: var(--muted); font-weight: 600; }
+
+    .contact {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1.4rem;
+      background: var(--ink); color: var(--cream); border-radius: 28px; padding: 1.6rem;
+    }
+    .contact h2 { color: #fff; }
+    .contact a { color: var(--lime); font-weight: 800; }
+    .sheet label { display: block; font-size: 0.75rem; font-weight: 800; margin: 0.55rem 0 0.25rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .sheet input, .sheet textarea {
+      width: 100%; padding: 0.7rem 0.8rem; border-radius: 12px; border: 2px solid rgba(255,255,255,0.18);
+      background: #1b1c20; color: #fff; font: inherit;
+    }
+    .sheet textarea { min-height: 110px; resize: vertical; }
+    .pocket-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1rem; margin-top: 1.3rem; }
+    .pocket-card {
+      background: var(--paper); border: 2px solid var(--ink); border-radius: 22px; padding: 1.3rem 1.25rem;
+      box-shadow: 8px 8px 0 var(--lime);
+    }
+    .pocket-card:last-child { box-shadow: 8px 8px 0 var(--coral); }
+    .pocket-card ul { margin-top: 0.7rem; padding-left: 1.1rem; color: var(--muted); font-weight: 600; }
+    .pocket-card li + li { margin-top: 0.35rem; }
+    footer {
+      padding: 2rem 1rem 2.4rem; font-size: 0.85rem; font-weight: 600; color: var(--muted);
+      border-top: 2px solid var(--ink); background: #ebe4d6;
+    }
+    footer .wrap { display: grid; gap: 0.45rem; text-align: center; }
+    footer strong { color: var(--ink); font-family: Syne, sans-serif; font-size: 1.05rem; }
+    footer a { color: var(--ink); font-weight: 800; text-decoration: underline; }
+
+    .progress {
+      position: absolute; left: 0; bottom: -4px; height: 4px; width: 100%;
+      background: var(--lime); transform-origin: left center; transform: scaleX(var(--p, 0));
+    }
+    .hero { position: relative; }
+    .doodle {
+      position: absolute; z-index: 0; pointer-events: none; font-size: 1.6rem;
+      animation: drift 7s ease-in-out infinite; animation-delay: var(--d, 0s);
+      opacity: 0.85;
+    }
+    .doodle.d1 { left: 2%; top: 8%; }
+    .doodle.d2 { left: 44%; top: 4%; --d: -2s; }
+    .doodle.d3 { left: 6%; bottom: 10%; --d: -4s; }
+    .doodle.d4 { left: 40%; bottom: 6%; --d: -1s; }
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+      50% { transform: translate(10px, -14px) rotate(8deg); }
+    }
+    .hero > div:first-child { position: relative; z-index: 1; }
+    .hero h1 .ln { display: block; overflow: hidden; }
+    .hero h1 .ln > span { display: inline-block; transform: translateY(105%); animation: rise 0.9s var(--ease) forwards; }
+    .hero h1 .ln:nth-child(2) > span { animation-delay: 0.15s; }
+    @keyframes rise { to { transform: none; } }
+    .role { display: inline-block; color: var(--coral); border-bottom: 3px solid var(--lime); }
+    .role.swap { animation: flip 0.45s var(--ease); }
+    @keyframes flip { from { opacity: 0; transform: translateY(0.5em) rotateX(60deg); } }
+
+    .ticker { overflow: hidden; background: var(--ink); color: var(--lime); border-block: 2px solid var(--ink); }
+    .ticker-track {
+      display: flex; gap: 2.2rem; width: max-content; padding: 0.75rem 0;
+      font-family: Syne, sans-serif; font-size: 1.05rem; text-transform: uppercase;
+      animation: tick 22s linear infinite;
+    }
+    .ticker-track span::after { content: "✦"; margin-left: 2.2rem; color: var(--coral); }
+    @keyframes tick { to { transform: translateX(-50%); } }
+
+    .scene.play .chip { animation: bob 2.6s ease-in-out infinite; animation-delay: calc(var(--d) + 0.8s); }
+    @keyframes bob { 50% { translate: 0 -8px; } }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1.2rem; }
+    .stats div { border: 2px solid rgba(214,255,62,0.4); border-radius: 14px; padding: 0.7rem; text-align: center; }
+    .stats b { display: block; font-family: Syne, sans-serif; font-size: 1.8rem; color: var(--lime); }
+    .stats span { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .js .rv { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    .js .rv.in { opacity: 1; transform: none; }
+    .js .stickers > span { opacity: 0; transform: translateY(-40px) rotate(var(--tilt, -2deg)) scale(0.6); }
+    .js .stickers.in > span {
+      animation: drop 0.6s var(--ease) forwards;
+      animation-delay: calc(var(--i, 0) * 70ms);
+    }
+    @keyframes drop {
+      60% { opacity: 1; transform: translateY(6px) rotate(var(--tilt, -2deg)) scale(1.05); }
+      to { opacity: 1; transform: rotate(var(--tilt, -2deg)) scale(1); }
+    }
+    .stickers > span:hover { animation: wiggle 0.4s ease !important; opacity: 1; }
+    @keyframes wiggle { 25% { transform: rotate(6deg) scale(1.08); } 75% { transform: rotate(-6deg) scale(1.08); } }
+    .js .books.in .book { animation: open-book 0.8s var(--ease) both; animation-delay: calc(var(--i, 0) * 140ms); }
+    .books .book { transform-origin: left center; }
+    .js .books:not(.in) .book { opacity: 0; }
+    @keyframes open-book { from { opacity: 0; transform: perspective(700px) rotateY(-75deg); } to { opacity: 1; transform: none; } }
+    .card { transform-style: preserve-3d; will-change: transform; }
+    .card img { transition: transform 0.6s var(--ease); }
+    .card:hover img { transform: scale(1.06); }
+    .contact .btn-lime { position: relative; overflow: hidden; }
+    .contact .btn-lime::after {
+      content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.7) 50%, transparent 70%);
+      transform: translateX(-120%); animation: shine 2.8s ease-in-out infinite;
+    }
+    @keyframes shine { 55%, 100% { transform: translateX(120%); } }
+
+    html.reel .chrome { display: none; }
+    html.reel .hero { min-height: 100svh; padding-top: 1rem; }
+
+    @media (max-width: 900px) {
+      .nav-toggle { display: block; }
+      header { position: relative; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; background: var(--cream);
+        border-bottom: 2px solid var(--ink); padding: 0.4rem 1rem 0.9rem;
+      }
+      body.nav-open .nav-links { display: flex; }
+      .nav-links a { padding: 0.55rem 0; }
+      .hero, .about, .projects, .books, .contact, .pocket-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .scene { height: 520px; min-height: 520px; order: -1; }
+      .projects .card:first-child img { height: 180px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .scene .flap { transform: rotateX(-72deg); }
+      .scene .zip { transform: scaleX(1); }
+      .scene .pull { left: calc(100% - 36px); }
+      .loot.laptop { transform: translate(-46px, -168px) rotate(-14deg); }
+      .loot.books { transform: translate(8px, -196px) rotate(8deg); }
+      .loot.case { transform: translate(62px, -150px) rotate(-6deg); }
+      .js .rv, .js .stickers > span, .js .books .book, .hero h1 .ln > span { opacity: 1 !important; transform: none !important; }
+      .doodle, .contact .btn-lime::after { display: none; }
+    }
+    @media (max-width: 900px) {
+      .doodle.d2, .doodle.d4 { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="chrome">
+    <p class="demo-ribbon" role="status">Premium showcase · student portfolio template — sample persona · AltruDigiTech</p>
+    <header>
+      <div class="nav-inner">
+        <a class="logo" href="#top"><strong>Maya Chen</strong><small>Co-op · GTA</small></a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Path</a></li>
+          <li><a href="#pocket">Side pocket</a></li>
+          <li><a class="nav-cta" href="#contact">Hire me</a></li>
+        </ul>
+      </div>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+    </header>
+  </div>
+
+  <main id="top">
+    <section class="wrap hero">
+      <span class="doodle d1" aria-hidden="true">✏️</span>
+      <span class="doodle d2" aria-hidden="true">⭐</span>
+      <span class="doodle d3" aria-hidden="true">📎</span>
+      <span class="doodle d4" aria-hidden="true">✈️</span>
+      <div>
+        <span class="kicker">Open the bag</span>
+        <h1><span class="ln"><span>What’s in</span></span><span class="ln"><span><em>my bag.</em></span></span></h1>
+        <p class="lead">Maya Chen · <span class="role" id="role">full-stack</span> co-op. Projects, skills, and a GTA story — unpacked like a reel, readable like a resume.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lime" href="#projects">See the work</a>
+          <button class="btn" type="button" id="replay">Pack it up</button>
+        </div>
+      </div>
+      <div class="scene" id="scene" aria-label="Backpack opening">
+        <div class="pack">
+          <div class="handle" aria-hidden="true"></div>
+          <div class="mouth">
+            <a class="loot laptop" href="#projects"><span class="obj"><i></i></span><b>Projects</b></a>
+            <a class="loot books" href="#education"><span class="obj"></span><b>Path</b></a>
+            <a class="loot case" href="#skills"><span class="obj"></span><b>Skills</b></a>
+          </div>
+          <div class="straps" aria-hidden="true"><span></span><span></span></div>
+          <div class="body"><div class="pocket"></div></div>
+          <div class="flap" aria-hidden="true">
+            <div class="zip"></div>
+            <div class="pull"></div>
+          </div>
+          <button class="tap" id="open-bag" type="button" aria-expanded="false">Click me — see what’s inside</button>
+        </div>
+        <span class="chip c1">TypeScript</span>
+        <span class="chip c2">React</span>
+        <span class="chip c3">Python</span>
+        <span class="chip c4">SQL</span>
+        <span class="chip c5">Git</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Open to co-op</span><span>TypeScript</span><span>GTA · Ontario</span><span>React</span><span>Peer tutor</span><span>Python</span><span>Hackathon finalist</span>
+        <span>Open to co-op</span><span>TypeScript</span><span>GTA · Ontario</span><span>React</span><span>Peer tutor</span><span>Python</span><span>Hackathon finalist</span>
+      </div>
+    </div>
+
+    <section id="about" class="wrap">
+      <div class="about">
+        <div class="rv">
+          <p class="label">About</p>
+          <h2>Built for co-op, not a theme.</h2>
+          <p class="lead" style="margin-top:0.8rem;">I ship calm interfaces: mobile-first layouts, forms that don’t fight people, and code a teammate can read on Monday.</p>
+        </div>
+        <div class="panel rv" style="--i:1">
+          <h2>Quick facts</h2>
+          <ul class="facts">
+            <li>GTA · hybrid across Ontario</li>
+            <li>4–8 month software co-op</li>
+            <li>Peer tutor · Java & data structures</li>
+            <li>GitHub + LinkedIn ready</li>
+          </ul>
+          <div class="stats">
+            <div><b data-count="12">12</b><span>Repos shipped</span></div>
+            <div><b data-count="40" data-suffix="+">40+</b><span>Students tutored</span></div>
+            <div><b data-count="3">3</b><span>Hackathons</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="wrap">
+      <p class="label rv">Pencil case</p>
+      <h2 class="rv">Stickers I actually use.</h2>
+      <div class="stickers" data-watch>
+        <span>TypeScript</span><span>React</span><span>Node</span><span>Python</span>
+        <span>SQL</span><span>Git</span><span>Playwright</span><span>REST</span>
+        <span>Accessible HTML</span><span>Figma</span>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap">
+      <p class="label rv">Laptop</p>
+      <h2 class="rv">Selected work</h2>
+      <div class="projects" data-stagger>
+        <article class="card">
+          <img src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Laptop on a desk during a late study session" width="1200" height="800" />
+          <div>
+            <h3>Study hall check-in</h3>
+            <p>Waitlist for a campus lab — React, a small API, and an admin view that tutors actually open.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Code on a monitor" width="800" height="1000" />
+          <div>
+            <h3>Seed CLI</h3>
+            <p>Python fixtures for integration tests. One command, realistic CSVs.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Design sketches and a notebook" width="800" height="1000" />
+          <div>
+            <h3>This portfolio</h3>
+            <p>Premium backpack template — photo, stickers, and a reel-first hero.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="wrap">
+      <p class="label rv">Notebooks</p>
+      <h2 class="rv">The path so far</h2>
+      <div class="books" data-watch>
+        <article class="book">
+          <time>2023 — now</time>
+          <h3>Software engineering</h3>
+          <p>Ontario co-op program. Dean’s list. Hackathon finalist.</p>
+        </article>
+        <article class="book">
+          <time>Summer 2025</time>
+          <h3>QA intern</h3>
+          <p>Playwright coverage for a fintech onboarding flow.</p>
+        </article>
+        <article class="book">
+          <time>Ongoing</time>
+          <h3>Peer tutor</h3>
+          <p>First-year Java drop-ins. Explaining beats memorizing.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pocket" class="wrap">
+      <p class="label rv">Side pocket</p>
+      <h2 class="rv">What else is packed.</h2>
+      <div class="pocket-grid" data-stagger>
+        <article class="pocket-card">
+          <h3>Looking for</h3>
+          <ul>
+            <li>4–8 month software co-op, May or September</li>
+            <li>Product teams in the GTA, hybrid or remote in Ontario</li>
+            <li>Front-end, full-stack, or platform — happy to learn the house stack</li>
+          </ul>
+        </article>
+        <article class="pocket-card">
+          <h3>Also in the pocket</h3>
+          <ul>
+            <li>English and Mandarin</li>
+            <li>Campus hackathon crew · design club</li>
+            <li>Available for a 20-minute intro call this month</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap">
+      <div class="contact rv">
+        <div>
+          <p class="label" style="color:var(--lime);">Envelope</p>
+          <h2>Let’s talk co-op.</h2>
+          <p style="margin-top:0.8rem;font-weight:600;color:#d7d4cb;">Demo inbox only — <a href="mailto:hello@example.edu">hello@example.edu</a>. Form posts to the AltruDigiTech sandbox.</p>
+        </div>
+        <form class="sheet" data-altru-lead data-turnstile-theme="dark" method="post" action="#">
+          <label for="lead-name">Name</label>
+          <input id="lead-name" name="name" type="text" required autocomplete="name" />
+          <label for="lead-email">Email</label>
+          <input id="lead-email" name="email" type="email" required autocomplete="email" />
+          <label for="lead-message">Message</label>
+          <textarea id="lead-message" name="message" required placeholder="Team, timeline, stack…"></textarea>
+          <p style="font-size:0.72rem;margin-top:0.45rem;color:#b7b4ab;">Protected by Cloudflare Turnstile.</p>
+          <div data-turnstile></div>
+          <button class="btn btn-lime" type="submit" style="width:100%;margin-top:0.7rem;">Send</button>
+          <p data-altru-lead-status hidden role="status" style="margin-top:0.5rem;font-weight:800;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Maya Chen · sample student persona</strong>
+      <p>Premium backpack portfolio by <a href="https://altrudigitech.com">AltruDigiTech</a> — a one-page co-op site for Ontario students. Click the bag to unpack projects, path, and skills.</p>
+      <p>Not a real person or employer. Swap the name, photos, and copy after intake. Desk photos via Pexels.</p>
+      <p><a href="https://altrudigitech.com/templates">See templates</a> · <a href="https://altrudigitech.com/contact">Start a Starter</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/lead-form/altru-lead.js"></script>
+  <script>
+    (function () {
+      if (new URLSearchParams(location.search).get('reel') === '1') {
+        document.documentElement.classList.add('reel');
+      }
+      var scene = document.getElementById('scene');
+      var replay = document.getElementById('replay');
+      var openBag = document.getElementById('open-bag');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reel = document.documentElement.classList.contains('reel');
+      function play() {
+        scene.classList.add('play');
+        if (openBag) openBag.setAttribute('aria-expanded', 'true');
+      }
+      function pack() {
+        scene.classList.remove('play');
+        if (openBag) openBag.setAttribute('aria-expanded', 'false');
+      }
+      if (openBag) openBag.addEventListener('click', function (e) {
+        e.stopPropagation();
+        play();
+      });
+      if (reduce || reel) play();
+      if (replay) replay.addEventListener('click', pack);
+
+      var bar = document.getElementById('progress');
+      function onScroll() {
+        var max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(3) : 0);
+      }
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var roleEl = document.getElementById('role');
+      var roles = ['full-stack', 'front-end', 'QA automation', 'platform'];
+      var ri = 0;
+      if (!reduce) setInterval(function () {
+        ri = (ri + 1) % roles.length;
+        roleEl.classList.remove('swap');
+        void roleEl.offsetWidth;
+        roleEl.textContent = roles[ri];
+        roleEl.classList.add('swap');
+      }, 2200);
+
+      document.querySelectorAll('[data-stagger]').forEach(function (group) {
+        Array.prototype.forEach.call(group.children, function (el, i) {
+          el.classList.add('rv');
+          el.style.setProperty('--i', i);
+        });
+      });
+      document.querySelectorAll('.stickers > span, .books .book').forEach(function (el) {
+        el.style.setProperty('--i', Array.prototype.indexOf.call(el.parentNode.children, el));
+      });
+
+      function countUp(el) {
+        var end = Number(el.dataset.count);
+        var suffix = el.dataset.suffix || '';
+        var start = performance.now();
+        function step(t) {
+          var k = Math.min(1, (t - start) / 1100);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suffix : '');
+          if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      var watched = document.querySelectorAll('.rv, [data-watch]');
+      if ('IntersectionObserver' in window && !reduce) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            en.target.classList.add('in');
+            en.target.querySelectorAll('[data-count]').forEach(countUp);
+            io.unobserve(en.target);
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+        watched.forEach(function (el) { io.observe(el); });
+      } else {
+        watched.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      if (!reduce && matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.card').forEach(function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width - 0.5;
+            var y = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transition = 'transform 0.12s ease-out';
+            card.style.transform = 'perspective(800px) rotateY(' + (x * 10).toFixed(2) + 'deg) rotateX(' + (-y * 10).toFixed(2) + 'deg) translateY(-4px)';
+          });
+          card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+        });
+      }
+
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('nav-links');
+      toggle.addEventListener('click', function () {
+        var open = document.body.classList.toggle('nav-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          document.body.classList.remove('nav-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

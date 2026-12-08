@@ -14,6 +14,7 @@ const TEMPLATE_DEMO_PATHS = {
   'pizzeria-demo': 'templates/business/pizzeria-demo',
   'home-bakery-demo': 'templates/business/home-bakery-demo',
   'mobile-mechanic-demo': 'templates/services/mobile-mechanic-demo',
+  'student-backpack-demo': 'templates/portfolio/student-backpack-demo',
 }
 
 if (!fs.existsSync(clientsDir)) {

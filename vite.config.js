@@ -18,6 +18,7 @@ const TEMPLATE_DEMO_PATHS = {
   'pizzeria-demo': 'templates/business/pizzeria-demo',
   'home-bakery-demo': 'templates/business/home-bakery-demo',
   'mobile-mechanic-demo': 'templates/services/mobile-mechanic-demo',
+  'student-backpack-demo': 'templates/portfolio/student-backpack-demo',
 }
 
 const MIME = {
@@ -59,6 +60,12 @@ function trailingSlashRedirects(req, res, next) {
   const businessDemoMatch = pathOnly.match(/^\/templates\/business\/([^/]+)$/)
   if (businessDemoMatch) {
     res.writeHead(301, { Location: `/templates/business/${businessDemoMatch[1]}/${qs}` })
+    res.end()
+    return
+  }
+  const portfolioDemoMatch = pathOnly.match(/^\/templates\/portfolio\/([^/]+)$/)
+  if (portfolioDemoMatch) {
+    res.writeHead(301, { Location: `/templates/portfolio/${portfolioDemoMatch[1]}/${qs}` })
     res.end()
     return
   }

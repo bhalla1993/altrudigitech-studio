@@ -22,11 +22,20 @@ function TemplatePreviewCard({ template, index = 0, instant = false }) {
   const reduceMotion = useReducedMotion()
   const disableMotion = reduceMotion || isMobile || instant
 
+  const isStudioPick = Boolean(template.studioPick)
+
   const card = (
     <Card
       sx={{
         height: '100%',
         overflow: 'hidden',
+        ...(isStudioPick
+          ? {
+              border: '2px solid',
+              borderColor: 'secondary.main',
+              boxShadow: '0 0 0 1px rgba(0,0,0,0.06), 0 12px 28px rgba(124,58,237,0.18)',
+            }
+          : {}),
         transition: disableMotion ? 'box-shadow 180ms ease' : 'transform 220ms ease, box-shadow 220ms ease',
         '@media (hover: hover)': {
           '&:hover': disableMotion ? { boxShadow: 4 } : { transform: 'translateY(-6px)', boxShadow: 6 },
@@ -51,8 +60,13 @@ function TemplatePreviewCard({ template, index = 0, instant = false }) {
       />
       <CardContent>
         <Stack spacing={1.25}>
-          <Stack direction="row" spacing={1}>
+          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
             <Chip label={template.filterCategory || template.category} size="small" variant="outlined" />
+            {isStudioPick ? (
+              <Chip label="Studio pick" size="small" color="secondary" variant="filled" />
+            ) : template.tier === 'premium' ? (
+              <Chip label="Premium showcase" size="small" color="secondary" variant="outlined" />
+            ) : null}
           </Stack>
           <Typography variant="h6">{template.title}</Typography>
           <Typography variant="body2" color="text.secondary">

@@ -78,6 +78,14 @@ const shots = [
     anchor: '#top',
     id: 'mobile-mechanic-demo',
   },
+  {
+    name: 'student-backpack-demo.png',
+    url: `${base}/sites/student-backpack-demo/?reel=1`,
+    hide: '',
+    anchor: '#top',
+    id: 'student-backpack-demo',
+    settleMs: 1400,
+  },
 ]
 
 const onlyShot = process.env.THUMB_ONLY?.trim()
@@ -112,13 +120,13 @@ async function main() {
 
   for (const shot of queue) {
     await page.goto(shot.url, { waitUntil: 'networkidle', timeout: 60000 })
-    await page.addStyleTag({ content: shot.hide })
+    if (shot.hide?.trim()) await page.addStyleTag({ content: shot.hide })
     await page.evaluate((hash) => {
       const el = document.querySelector(hash) || document.querySelector('main')
       el?.scrollIntoView({ block: 'start' })
       window.scrollTo(0, 0)
     }, shot.anchor)
-    await page.waitForTimeout(500)
+    await page.waitForTimeout(shot.settleMs ?? 500)
 
     const outPath = path.join(outDir, shot.name)
     await page.screenshot({

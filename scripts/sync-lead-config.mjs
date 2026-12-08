@@ -55,6 +55,11 @@ const CLIENTS = [
     clientId: 'mobile-mechanic-demo',
     businessName: 'Mobile mechanic (template demo)',
   },
+  {
+    slug: 'student-backpack-demo',
+    clientId: 'student-backpack-demo',
+    businessName: 'Student backpack portfolio (premium showcase)',
+  },
 ]
 
 function loadDevVars(filePath) {

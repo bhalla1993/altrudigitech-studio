@@ -21,6 +21,7 @@ import imgHomeBakeryDemo from '../assets/images/home-bakery-demo.png'
 import imgMobileMechanicDemo from '../assets/images/mobile-mechanic-demo.png'
 import imgSnowRemoval from '../assets/images/snow-removal.png'
 import imgStudentResume from '../assets/images/student-resume.png'
+import imgStudentBackpackDemo from '../assets/images/student-backpack-demo.png'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -49,6 +50,26 @@ export const templates = [
   },
   // ── Resume ──────────────────────────────────────────────────────────────
   {
+    id: 'student-backpack-demo',
+    title: 'Student Backpack Portfolio',
+    category: 'Resume Templates',
+    filterCategory: 'Resume',
+    tags: ['Resume', 'Student', 'Portfolio', 'Premium', 'Animation'],
+    shortDescription:
+      'Studio flagship — click-to-open backpack, scroll motion, and reel-ready hero. Our most animated student co-op portfolio.',
+    thumbnail: imgStudentBackpackDemo,
+    thumbnailObjectPosition: 'center 42%',
+    demoUrl: `${BASE}templates/portfolio/student-backpack-demo/`,
+    clientExampleSlug: 'student-backpack-demo',
+    clientExampleUrl: `${BASE}sites/student-backpack-demo/`,
+    type: 'spa-html',
+    tier: 'premium',
+    studioPick: true,
+    popularity: 99,
+    createdAt: '2026-12-08',
+    recommended: true,
+  },
+  {
     id: 'student-resume',
     title: 'Student Resume',
     category: 'Resume Templates',
@@ -64,7 +85,7 @@ export const templates = [
     type: 'spa-html',
     popularity: 91,
     createdAt: '2026-04-18',
-    recommended: true,
+    recommended: false,
   },
   {
     id: 'it-consultant',
@@ -385,8 +406,8 @@ export const templates = [
 
 /** Top three “Recommended picks” on /templates — order is explicit, not sort-derived */
 export const recommendedHighlightIds = [
+  'student-backpack-demo',
   'mobile-mechanic-demo',
-  'content-creator-demo',
   'home-bakery-demo',
 ]
 
