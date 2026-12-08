@@ -69,7 +69,13 @@ function HomePage() {
       {/* ── Hero ────────────────────────────────────────────────────── */}
       <Box component="section" sx={{ mb: 8 }}>
         <AnimatedSection>
-          <Grid container spacing={{ xs: 3, md: 4 }} alignItems={{ xs: 'flex-start', md: 'flex-start' }}>
+          <Grid
+            container
+            rowSpacing={{ xs: 3, md: 4 }}
+            columnSpacing={{ xs: 0, md: 4 }}
+            alignItems={{ xs: 'flex-start', md: 'flex-start' }}
+            sx={{ width: '100%', m: 0 }}
+          >
             {/* Row 1: headline (left) + template mockup (right) */}
             <Grid item xs={12} md={5}>
               <Stack spacing={2} sx={{ justifyContent: 'flex-start', pt: { md: 0.5 } }}>
@@ -135,14 +141,14 @@ function HomePage() {
                     />
                   ))}
                 </Stack>
-                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} sx={{ pt: { xs: 0.25, md: 0.5 } }} flexWrap="wrap" useFlexGap>
+                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} sx={{ pt: { xs: 0.25, md: 0.5 }, width: '100%' }} flexWrap="wrap" useFlexGap>
                   <Button
                     component={RouterLink}
                     to="/pricing"
                     variant="contained"
                     size="large"
                     endIcon={<ArrowForwardIcon />}
-                    sx={{ py: { md: 1.1 }, fontSize: { md: '0.95rem' } }}
+                    sx={{ py: { md: 1.1 }, fontSize: { md: '0.95rem' }, width: { xs: '100%', sm: 'auto' } }}
                   >
                     View $99 Starter
                   </Button>
@@ -151,7 +157,7 @@ function HomePage() {
                     to="/templates"
                     variant="outlined"
                     size="large"
-                    sx={{ py: { md: 1.1 }, fontSize: { md: '0.95rem' } }}
+                    sx={{ py: { md: 1.1 }, fontSize: { md: '0.95rem' }, width: { xs: '100%', sm: 'auto' } }}
                   >
                     Browse Templates
                   </Button>
@@ -160,7 +166,7 @@ function HomePage() {
                     href="#home-launched-proof"
                     variant="outlined"
                     size="large"
-                    sx={{ py: { md: 1.1 }, fontSize: { md: '0.95rem' } }}
+                    sx={{ py: { md: 1.1 }, fontSize: { md: '0.95rem' }, width: { xs: '100%', sm: 'auto' } }}
                   >
                     See real launches
                   </Button>
@@ -172,7 +178,7 @@ function HomePage() {
                     variant="outlined"
                     size="large"
                     startIcon={<InstagramIcon />}
-                    sx={{ py: { md: 1.1 }, fontSize: { md: '0.95rem' } }}
+                    sx={{ py: { md: 1.1 }, fontSize: { md: '0.95rem' }, width: { xs: '100%', sm: 'auto' } }}
                   >
                     DM on Instagram
                   </Button>

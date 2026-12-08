@@ -24,13 +24,18 @@ function Layout() {
           py: { xs: 3.5, md: 5 },
           px: { xs: 2, sm: 3 },
           width: '100%',
+          maxWidth: '100%',
           overflowX: 'clip',
           '& .MuiGrid-container': {
             width: '100%',
+            maxWidth: '100%',
             margin: 0,
           },
-          '& .MuiGrid-item': {
+          /* Spacing + margin:0 on container leaves extra horizontal inset on xs — align with header */
+          '& .MuiGrid-container > .MuiGrid-item': {
             minWidth: 0,
+            paddingLeft: { xs: '0 !important', md: undefined },
+            paddingRight: { xs: '0 !important', md: undefined },
           },
         }}
       >

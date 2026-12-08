@@ -31,10 +31,11 @@ function HomeHeroTemplateMockup() {
       spacing={1.25}
       sx={{
         width: '100%',
+        maxWidth: { xs: '100%', md: 640, lg: 720 },
         height: '100%',
-        mx: { xs: 'auto', md: 0 },
         justifyContent: 'center',
-        maxWidth: { md: 640, lg: 720 },
+        mx: { xs: 0, md: 'auto' },
+        ml: { md: 'auto' },
       }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
