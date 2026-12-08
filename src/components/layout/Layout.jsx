@@ -21,10 +21,23 @@ function Layout() {
         id="main-content"
         component="main"
         maxWidth="lg"
+        disableGutters
         sx={{
           ...pageGutterSx,
           py: { xs: 3.5, md: 5 },
           overflowX: 'clip',
+          '& .MuiGrid-container': {
+            [theme.breakpoints.down('md')]: {
+              width: '100% !important',
+              maxWidth: '100% !important',
+              marginLeft: '0 !important',
+              marginRight: '0 !important',
+              '& > .MuiGrid-item': {
+                paddingLeft: '0 !important',
+                paddingRight: '0 !important',
+              },
+            },
+          },
           '& .MuiGrid-item': {
             minWidth: 0,
           },

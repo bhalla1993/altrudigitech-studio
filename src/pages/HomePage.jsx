@@ -21,7 +21,7 @@ import StudioIntakeForm from '../components/forms/StudioIntakeForm'
 import LiveProjectCard from '../components/cards/LiveProjectCard'
 import HomeHeroTemplateMockup from '../components/home/HomeHeroTemplateMockup'
 import TemplatePreviewCard from '../components/templates/TemplatePreviewCard'
-import { gridSpacing, mobileSafeGridSx } from '../styles/pageLayout'
+import { gridSpacing, mobileSafeGridSx, sectionCardGridSx } from '../styles/pageLayout'
 import {
   brand,
   business,
@@ -205,12 +205,11 @@ function HomePage() {
               </Link>
               .
             </Typography>
-            <Grid container {...gridSpacing(2)} sx={mobileSafeGridSx}>
+            <Box sx={sectionCardGridSx(3, 2)}>
               {launchProcessSteps.map((step, index) => {
                 const StepIcon = launchProcessStepIcons[index] ?? RocketLaunchIcon
                 return (
-                <Grid item xs={12} md={4} key={step.title}>
-                  <Card sx={{ height: '100%' }}>
+                  <Card key={step.title} sx={{ height: '100%', minWidth: 0 }}>
                     <CardContent>
                       <Stack spacing={1}>
                         <Stack direction="row" spacing={1} alignItems="center">
@@ -238,9 +237,9 @@ function HomePage() {
                       </Stack>
                     </CardContent>
                   </Card>
-                </Grid>
-              )})}
-            </Grid>
+                )
+              })}
+            </Box>
           </Stack>
         </AnimatedSection>
       </Box>
@@ -265,13 +264,13 @@ function HomePage() {
                 {homeLaunchProof.durhamNote}
               </Typography>
             </Stack>
-            <Grid container {...gridSpacing(3)} sx={mobileSafeGridSx}>
+            <Box sx={sectionCardGridSx(2, 3)}>
               {homeFeaturedLaunches.map((project, index) => (
-                <Grid key={project.id} item xs={12} md={6}>
+                <Box key={project.id} sx={{ minWidth: 0, width: '100%' }}>
                   <LiveProjectCard project={project} index={index} />
-                </Grid>
+                </Box>
               ))}
-            </Grid>
+            </Box>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.2}>
               <Button component={RouterLink} to="/live-projects" variant="outlined" endIcon={<ArrowForwardIcon />}>
                 All Live Projects

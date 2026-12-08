@@ -28,3 +28,15 @@ export const mobileSafeGridSx = {
   width: '100%',
   maxWidth: '100%',
 }
+
+/** Section card rows — CSS grid avoids MUI Grid negative horizontal margins on mobile. */
+export function sectionCardGridSx(columnsMd, gap) {
+  return {
+    display: 'grid',
+    width: '100%',
+    maxWidth: '100%',
+    boxSizing: 'border-box',
+    gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: `repeat(${columnsMd}, minmax(0, 1fr))` },
+    gap,
+  }
+}
