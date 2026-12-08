@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Marcus at RidgeLine — one truck, photo quotes, odd jobs and winter snow in Durham. No surprise bills. Text a picture, get a price." />
+  <title>RidgeLine · Marcus | Odd jobs, installs &amp; snow · Durham</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer onload="document.dispatchEvent(new Event('turnstile-loaded'))"></script>
+  <script src="assets/lead-form/lead-config.js"></script>
+  <style>
+    :root {
+      --kraft: #c9a36a;
+      --paper: #f7f1e6;
+      --ticket: #fffdf8;
+      --ink: #1c1914;
+      --mute: #5c554c;
+      --rule: #d9d0c2;
+      --stamp: #b42318;
+      --pine: #254d3a;
+      --ice: #dce8f0;
+      --nav-h: 68px;
+      --ribbon-h: 34px;
+      --top: calc(var(--ribbon-h) + var(--nav-h));
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--top); }
+    body {
+      font-family: Figtree, system-ui, sans-serif;
+      background:
+        repeating-linear-gradient(-12deg, transparent, transparent 11px, rgba(28,25,20,0.03) 11px, rgba(28,25,20,0.03) 12px),
+        var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--pine); font-weight: 800; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--stamp); outline-offset: 3px; }
+    h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
+    h1 { font-size: clamp(2.4rem, 6.4vw, 4.15rem); }
+    h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
+    .wrap { width: min(1080px, calc(100% - 2rem)); margin: 0 auto; }
+
+    .demo-ribbon {
+      min-height: var(--ribbon-h);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      background: var(--ink); color: #efe7d8; font-size: 0.7rem; font-weight: 700;
+      padding: 0.35rem 0.8rem;
+    }
+    .demo-ribbon a { color: var(--kraft); }
+
+    .site-top { position: sticky; top: 0; z-index: 50; }
+    header {
+      min-height: var(--nav-h);
+      background: rgba(247, 241, 230, 0.94);
+      border-bottom: 1px dashed var(--rule);
+      backdrop-filter: blur(10px);
+    }
+    .nav { min-height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { color: var(--ink); text-decoration: none; }
+    .brand:hover { text-decoration: none; }
+    .brand strong { display: block; font-family: Fraunces, serif; font-size: 1.35rem; line-height: 1; }
+    .brand small { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+    .nav-links { list-style: none; display: flex; align-items: center; gap: 1.15rem; font-size: 0.9rem; font-weight: 700; }
+    .nav-links a { color: var(--ink); text-decoration: none; }
+    .nav-phone {
+      background: var(--stamp); color: #fff !important; padding: 0.48rem 0.9rem;
+      border-radius: 2px; text-decoration: none !important;
+    }
+    .nav-toggle {
+      display: none; width: 44px; height: 44px; border: 1px solid var(--ink); background: transparent; cursor: pointer; position: relative;
+    }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+      display: block; width: 18px; height: 2px; background: var(--ink); position: absolute; left: 12px;
+    }
+    .nav-toggle span { top: 21px; }
+    .nav-toggle span::before, .nav-toggle span::after { content: ""; left: 0; }
+    .nav-toggle span::before { top: -6px; }
+    .nav-toggle span::after { top: 6px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.82rem 1.2rem; font: inherit; font-weight: 800; border: 0; cursor: pointer;
+      border-radius: 2px; text-decoration: none !important;
+    }
+    .btn-stamp { background: var(--stamp); color: #fff; }
+    .btn-stamp:hover { background: #8e1a12; color: #fff; }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      min-height: min(78vh, 720px);
+    }
+    .hero-photo { position: relative; min-height: 420px; overflow: hidden; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 46%; min-height: 420px; }
+    .hero-photo .stamp-tag {
+      position: absolute; top: 1.1rem; left: 1.1rem;
+      background: var(--ticket); color: var(--stamp); font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4rem 0.65rem;
+      transform: rotate(-3deg); box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+    .hero-copy {
+      background: var(--ticket);
+      padding: clamp(1.6rem, 4vw, 3rem);
+      display: flex; flex-direction: column; justify-content: center;
+      border-left: 1px dashed var(--rule);
+    }
+    .ticket-meta {
+      display: flex; flex-wrap: wrap; gap: 0.45rem 1.1rem;
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--mute); margin-bottom: 1rem;
+    }
+    .ticket-meta b { color: var(--stamp); font-weight: 800; }
+    .hero-copy .lede { margin: 1rem 0 1.35rem; color: var(--mute); font-size: 1.08rem; max-width: 36rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .dont { margin-top: 1.15rem; font-size: 0.88rem; color: var(--mute); }
+
+    .intro {
+      padding: 2.4rem 0;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .intro-grid {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: start;
+    }
+    .intro p { font-size: 1.12rem; max-width: 40rem; }
+    .facts { list-style: none; border: 1px solid var(--rule); background: var(--ticket); }
+    .facts li {
+      padding: 0.75rem 1rem; border-bottom: 1px dashed var(--rule);
+      display: flex; justify-content: space-between; gap: 1rem; font-size: 0.92rem;
+    }
+    .facts li:last-child { border-bottom: 0; }
+    .facts span { color: var(--mute); font-weight: 700; }
+    .facts b { font-family: Fraunces, serif; }
+
+    .menu { padding: 3.4rem 0 3.8rem; }
+    .menu-head { max-width: 38rem; margin-bottom: 1.6rem; }
+    .menu-head p { color: var(--mute); margin-top: 0.55rem; }
+    .jobs-table { width: 100%; border-collapse: collapse; background: var(--ticket); }
+    .jobs-table th {
+      text-align: left; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--mute); padding: 0.7rem 1rem; border-bottom: 2px solid var(--ink);
+    }
+    .jobs-table td { padding: 1rem; border-bottom: 1px dashed var(--rule); vertical-align: top; }
+    .jobs-table tr:last-child td { border-bottom: 0; }
+    .jobs-table .job { font-family: Fraunces, serif; font-size: 1.15rem; font-weight: 700; }
+    .jobs-table .from { font-weight: 800; white-space: nowrap; }
+    .jobs-table .note { color: var(--mute); font-size: 0.9rem; margin-top: 0.25rem; }
+    .jobs-table .season { color: var(--stamp); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .winter {
+      background: #17324a;
+      color: var(--ice);
+      padding: 3.2rem 0;
+    }
+    .winter h2 { color: #fff; }
+    .winter p { color: #c5d6e4; max-width: 40rem; margin: 0.7rem 0 1.3rem; }
+    .winter-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.4rem; align-items: center; }
+    .winter img {
+      width: 100%; height: 280px; object-fit: cover; object-position: center 42%;
+      filter: saturate(0.85);
+    }
+    .winter ul { list-style: none; }
+    .winter li { padding: 0.35rem 0 0.35rem 1.15rem; position: relative; }
+    .winter li::before { content: "—"; position: absolute; left: 0; color: var(--kraft); }
+
+    .shots { padding: 3.4rem 0; }
+    .shots-head { display: flex; justify-content: space-between; gap: 1rem; align-items: end; margin-bottom: 1.4rem; flex-wrap: wrap; }
+    .shots-head p { color: var(--mute); max-width: 28rem; }
+    .polaroids {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 1rem;
+    }
+    .polaroids figure {
+      margin: 0; background: var(--ticket); padding: 0.55rem 0.55rem 2.1rem;
+      box-shadow: 0 10px 28px rgba(28,25,20,0.12);
+    }
+    .polaroids img { width: 100%; height: 220px; object-fit: cover; }
+    .polaroids .big img { height: 340px; }
+    .polaroids figcaption {
+      font-family: Fraunces, serif; font-size: 0.95rem; margin-top: 0.55rem; padding: 0 0.2rem;
+    }
+    .polaroids .tilt-l { transform: rotate(-1.4deg); }
+    .polaroids .tilt-r { transform: rotate(1.6deg); }
+
+    .how {
+      padding: 0 0 3.4rem;
+    }
+    .how ol {
+      list-style: none;
+      counter-reset: step;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--rule); background: var(--ticket);
+    }
+    .how li {
+      counter-increment: step;
+      padding: 1.25rem 1.2rem 1.4rem;
+      border-right: 1px dashed var(--rule);
+    }
+    .how li:last-child { border-right: 0; }
+    .how li::before {
+      content: "0" counter(step);
+      display: block; font-family: Fraunces, serif; font-size: 1.6rem; color: var(--stamp); margin-bottom: 0.35rem;
+    }
+    .how p { color: var(--mute); font-size: 0.95rem; margin-top: 0.35rem; }
+
+    .towns { padding: 0 0 3.4rem; }
+    .towns-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+    .chip-row span {
+      border: 1px solid var(--rule); background: var(--ticket); padding: 0.4rem 0.7rem; font-size: 0.86rem; font-weight: 700;
+    }
+    .quotes article {
+      border-top: 1px solid var(--rule); padding: 1rem 0;
+    }
+    .quotes p { font-family: Fraunces, serif; font-size: 1.12rem; font-weight: 500; }
+    .quotes small { display: block; margin-top: 0.4rem; color: var(--mute); font-weight: 700; }
+
+    .book { padding: 0 0 3.6rem; }
+    .book-panel {
+      display: grid; grid-template-columns: 0.9fr 1.1fr;
+      background: var(--ticket); border: 1px solid var(--ink);
+    }
+    .book-copy { padding: 1.5rem 1.4rem; background: #efe6d4; border-right: 1px dashed var(--ink); }
+    .book-copy p { color: var(--mute); margin: 0.55rem 0 0.9rem; }
+    form { padding: 1.4rem; }
+    label { display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 0.22rem; }
+    input, select, textarea {
+      width: 100%; margin-bottom: 0.65rem; padding: 0.62rem 0.7rem;
+      border: 1px solid var(--rule); background: #fff; font: inherit; color: var(--ink);
+    }
+    textarea { min-height: 92px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .note { font-size: 0.8rem; color: var(--mute); }
+
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      display: none; gap: 0.45rem; padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+      background: var(--paper); border-top: 1px dashed var(--rule);
+    }
+    .dock a { flex: 1; text-align: center; }
+    footer {
+      text-align: center; padding: 1.2rem 1rem 1.5rem; font-size: 0.84rem; color: var(--mute);
+      border-top: 1px dashed var(--rule);
+    }
+    footer strong { display: block; font-family: Fraunces, serif; color: var(--ink); margin-bottom: 0.3rem; }
+
+    @media (max-width: 900px) {
+      .hero, .intro-grid, .winter-grid, .towns-grid, .book-panel, .how ol, .polaroids { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .hero-copy { border-left: 0; border-top: 1px dashed var(--rule); }
+      .polaroids .big img, .polaroids img { height: 240px; }
+      .polaroids .tilt-l, .polaroids .tilt-r { transform: none; }
+      .how li { border-right: 0; border-bottom: 1px dashed var(--rule); }
+      .how li:last-child { border-bottom: 0; }
+      .book-copy { border-right: 0; border-bottom: 1px dashed var(--ink); }
+    }
+    @media (max-width: 680px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+        flex-direction: column; align-items: stretch; background: var(--paper);
+        padding: 0.75rem 1rem 1rem; border-bottom: 1px dashed var(--rule);
+      }
+      body.nav-open .nav-links { display: flex; }
+      .two { grid-template-columns: 1fr; }
+      body { padding-bottom: 76px; }
+      .dock { display: flex; }
+      .jobs-table .from { display: block; margin-top: 0.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <p class="demo-ribbon">Template demo · solo handyman, odd jobs &amp; seasonal snow · swap name, photos, towns · <a href="https://altrudigitech.com/templates">AltruDigiTech</a></p>
+
+  <div class="site-top">
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top">
+          <strong>RidgeLine</strong>
+          <small>Marcus · one truck</small>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#menu">Work I take</a></li>
+          <li><a href="#jobs">Photos</a></li>
+          <li><a href="#snow">Winter</a></li>
+          <li><a href="#quote">Get a price</a></li>
+          <li><a class="nav-phone" href="tel:+12895550142">(289) 555-0142</a></li>
+        </ul>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-photo">
+        <img src="https://images.pexels.com/photos/7285924/pexels-photo-7285924.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Handyman fastening a wooden board with a drill" width="1400" height="1000" />
+        <span class="stamp-tag">Photo from Whitby · shelving</span>
+      </div>
+      <div class="hero-copy">
+        <p class="ticket-meta"><span>Job ticket</span><span>Oshawa base</span><b>Same-week if I can</b></p>
+        <h1>Text a photo. I’ll tell you if I can do it — and what it costs.</h1>
+        <p class="lede">I’m Marcus. One truck, no crew to bill you for. TV mounts, patches, decks, odd jobs, and driveway snow in winter. If it’s a full renovation, I’ll say so and send you to someone licensed for it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-stamp" href="#quote">Send the photo</a>
+          <a class="btn btn-ghost" href="tel:+12895550142">Call (289) 555-0142</a>
+        </div>
+        <p class="dont">I don’t do electrical panels, gas, or tear-out kitchens. I do the jobs that sit on your weekend list.</p>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="wrap intro-grid">
+        <div>
+          <h2>Hire the person who shows up — not a dispatcher.</h2>
+          <p style="margin-top:0.8rem;">Most of my work starts on Instagram or a neighbour’s text. You send a picture, I reply with a range, and I come in my own truck. You talk to me on the job. That’s the whole pitch.</p>
+        </div>
+        <ul class="facts">
+          <li><span>Who comes</span><b>Me</b></li>
+          <li><span>Quote</span><b>From your photos</b></li>
+          <li><span>Pay</span><b>When the job’s done</b></li>
+          <li><span>Winter</span><b>Snow routes Nov–Mar</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <div class="menu-head">
+          <h2>What I’ll actually take on</h2>
+          <p>Sample rates for this demo. On a live site these become your real numbers — or you hide the “from” column and quote every job.</p>
+        </div>
+        <table class="jobs-table">
+          <thead>
+            <tr><th>Job</th><th>What’s included</th><th>From</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="job">TV, mirror &amp; shelf mounts</div></td>
+              <td><p class="note">Stud find, bracket, tidy cables. Patch paint if we open the wall.</p></td>
+              <td class="from">$95</td>
+            </tr>
+            <tr>
+              <td><div class="job">Assembly</div></td>
+              <td><p class="note">IKEA, Costco, office desks. Tools ride in the truck.</p></td>
+              <td class="from">$75</td>
+            </tr>
+            <tr>
+              <td><div class="job">Drywall &amp; paint touch-ups</div></td>
+              <td><p class="note">Holes, cracks, blend. Not a whole-house paint job.</p></td>
+              <td class="from">$120</td>
+            </tr>
+            <tr>
+              <td><div class="job">Deck &amp; fence repair</div></td>
+              <td><p class="note">Loose boards, rails, gate latches — before winter hits the wood.</p></td>
+              <td class="from">$150</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="season">Nov–Mar</div>
+                <div class="job">Snow &amp; salting</div>
+              </td>
+              <td><p class="note">Driveways, walks, small lots. Season contract or after a storm.</p></td>
+              <td class="from">Per visit</td>
+            </tr>
+            <tr>
+              <td><div class="job">Pressure washing</div></td>
+              <td><p class="note">Patios, steps, siding refresh for spring.</p></td>
+              <td class="from">$140</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="winter" id="snow">
+      <div class="wrap winter-grid">
+        <div>
+          <h2>When the snow starts, the same number still answers.</h2>
+          <p>I don’t become a different company in January. If you already hire me for odd jobs, you can add the driveway. If you only need snow, that’s fine too — routes are first-come for the season.</p>
+          <ul>
+            <li>Residential drives and walkways</li>
+            <li>Trigger depth we agree on in writing</li>
+            <li>Salt after ice, not “maybe later”</li>
+          </ul>
+        </div>
+        <img src="https://images.pexels.com/photos/30731979/pexels-photo-30731979.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Person clearing snow from a suburban driveway" width="1200" height="800" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="shots" id="jobs">
+      <div class="wrap">
+        <div class="shots-head">
+          <h2>Jobs I already finished</h2>
+          <p>On your live site these become your own photos. Neighbours hire what they can see.</p>
+        </div>
+        <div class="polaroids">
+          <figure class="big tilt-l">
+            <img src="https://images.pexels.com/photos/4107154/pexels-photo-4107154.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Black flat-screen television mounted on a white wall" width="900" height="1200" loading="lazy" style="object-position:center 38%;" />
+            <figcaption>Ajax · TV mount, cables hidden</figcaption>
+          </figure>
+          <figure class="tilt-r">
+            <img src="https://images.pexels.com/photos/5767932/pexels-photo-5767932.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Worker smoothing plaster on a wall with a trowel" width="800" height="600" loading="lazy" style="object-position:center 42%;" />
+            <figcaption>Whitby · drywall patch</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.pexels.com/photos/8832028/pexels-photo-8832028.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Worker drilling screws into wooden deck boards" width="800" height="1200" loading="lazy" style="object-position:center 62%;" />
+            <figcaption>Oshawa · deck boards</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="wrap">
+        <h2 style="margin-bottom:1rem;">How a job actually happens</h2>
+        <ol>
+          <li>
+            <h3>You send the picture</h3>
+            <p>Text, Instagram, or the form. City + what’s broken. Most quotes don’t need a visit.</p>
+          </li>
+          <li>
+            <h3>I send a number</h3>
+            <p>Flat price or an hourly cap — in writing — before I load the truck.</p>
+          </li>
+          <li>
+            <h3>I do it and you pay</h3>
+            <p>You get finished photos. E-transfer or card when I leave.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="towns">
+      <div class="wrap towns-grid">
+        <div>
+          <h2>Durham first. East GTA if the job’s worth the drive.</h2>
+          <p style="color:var(--mute);margin-top:0.55rem;">Swap these for the towns you actually cover. Travel shows up on the quote if I’m leaving Durham.</p>
+          <div class="chip-row">
+            <span>Oshawa</span><span>Whitby</span><span>Ajax</span><span>Pickering</span>
+            <span>Courtice</span><span>Bowmanville</span><span>Uxbridge</span>
+          </div>
+        </div>
+        <div class="quotes">
+          <article>
+            <p>“Sent a photo of the gate. Quote same day, Saturday morning it was fixed.”</p>
+            <small>Whitby · fence latch</small>
+          </article>
+          <article>
+            <p>“Snow route all last winter. Driveway done before I left for work.”</p>
+            <small>Oshawa · seasonal</small>
+          </article>
+          <article>
+            <p>“Three TVs, wires gone. He didn’t leave drywall dust on the sofa.”</p>
+            <small>Pickering · mounts</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="book" id="quote">
+      <div class="wrap">
+        <div class="book-panel">
+          <div class="book-copy">
+            <h2>Get a price from a photo</h2>
+            <p>Demo form — it emails AltruDigiTech. On your Starter site it emails you. Add WhatsApp here if that’s how you actually quote.</p>
+            <p class="note">I usually reply the same day on weekdays. Storm days, snow clients go first.</p>
+          </div>
+          <form data-altru-lead data-turnstile-theme="light" method="post" action="#">
+            <div class="two">
+              <div>
+                <label for="lead-name">Name</label>
+                <input id="lead-name" name="name" type="text" autocomplete="name" required />
+              </div>
+              <div>
+                <label for="lead-phone">Phone or WhatsApp</label>
+                <input id="lead-phone" name="phone" type="tel" autocomplete="tel" />
+              </div>
+            </div>
+            <label for="lead-email">Email</label>
+            <input id="lead-email" name="email" type="email" autocomplete="email" required />
+            <label for="service">What is it?</label>
+            <select id="service" name="service">
+              <option value="">Choose…</option>
+              <option>Mounting / assembly</option>
+              <option>Drywall / paint touch-up</option>
+              <option>Deck / fence repair</option>
+              <option>Snow (seasonal)</option>
+              <option>Pressure washing</option>
+              <option>Other odd job</option>
+            </select>
+            <label for="lead-message">City + what’s wrong. Paste a photo link if you have one.</label>
+            <textarea id="lead-message" name="message" required placeholder="Whitby — two interior doors stick, photos in Google Drive…"></textarea>
+            <p class="note">Protected by Cloudflare Turnstile.</p>
+            <div data-turnstile></div>
+            <button class="btn btn-stamp" type="submit" style="width:100%;margin-top:0.4rem;">Send it to Marcus</button>
+            <p data-altru-lead-status hidden role="status" style="margin-top:0.5rem;font-weight:800;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>RidgeLine · Marcus</strong>
+    Demo for a solo handyman &amp; seasonal snow · <a href="https://altrudigitech.com/templates">AltruDigiTech Starter</a>
+    · Photos: Pexels
+  </footer>
+
+  <div class="dock">
+    <a class="btn btn-ghost" href="tel:+12895550142">Call</a>
+    <a class="btn btn-stamp" href="#quote">Price</a>
+  </div>
+
+  <script src="assets/lead-form/altru-lead.js"></script>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('nav-links');
+      toggle.addEventListener('click', function () {
+        var open = document.body.classList.toggle('nav-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          document.body.classList.remove('nav-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

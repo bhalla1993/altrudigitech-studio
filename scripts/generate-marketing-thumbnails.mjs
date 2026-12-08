@@ -55,6 +55,14 @@ const hideChromeMobileMechanic = `
   body { padding: 0 !important; }
 `
 
+const hideChromeHandyman = `
+  .demo-ribbon, .site-top { display: none !important; }
+  body { padding: 0 !important; }
+  .hero { min-height: 548px !important; }
+  .hero-copy { padding: 1.4rem 1.6rem 1.4rem 2.2rem !important; }
+  .hero-copy h1 { font-size: 2.15rem !important; }
+`
+
 /** Card crop (~2.2:1) — scale hero so headline is never clipped on the left */
 const backpackThumbnailFrame = `
   .wrap.hero {
@@ -127,6 +135,13 @@ const shots = [
     hide: hideChromeMobileMechanic,
     anchor: '#top',
     id: 'mobile-mechanic-demo',
+  },
+  {
+    name: 'local-handyman-demo.png',
+    url: `${base}/sites/local-handyman-demo/`,
+    hide: hideChromeHandyman,
+    anchor: '#top',
+    id: 'local-handyman-demo',
   },
   {
     name: 'student-backpack-demo.png',

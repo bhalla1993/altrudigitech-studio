@@ -1,5 +1,5 @@
-import imgContentCreator from '../assets/images/content-creator.png'
 import imgHomeBakeryDemo from '../assets/images/home-bakery-demo.png'
+import imgLocalHandymanDemo from '../assets/images/local-handyman-demo.png'
 import imgMobileMechanicDemo from '../assets/images/mobile-mechanic-demo.png'
 import imgStudentBackpackDemo from '../assets/images/student-backpack-demo.png'
 
@@ -38,13 +38,13 @@ export const homeHeroSlides = [
     caption: 'Local trades — services, service area, and quote requests from Google and referrals.',
   },
   {
-    id: 'content-creator-demo',
-    title: 'Content creator',
-    subdomainExample: 'your-brand.altrudigitech.com',
-    image: imgContentCreator,
-    viewportBg: '#120f18',
-    demoUrl: `${BASE}templates/creator/content-creator-demo/`,
-    demoLabel: 'Creator page demo',
-    caption: 'Creators & side hustles — link hub, media, and contact without a monthly builder fee.',
+    id: 'local-handyman-demo',
+    title: 'Local handyman',
+    subdomainExample: 'ridge-fix.altrudigitech.com',
+    image: imgLocalHandymanDemo,
+    viewportBg: '#f7f1e6',
+    demoUrl: `${BASE}templates/services/local-handyman-demo/`,
+    demoLabel: 'Handyman demo',
+    caption: 'Solo handyman — photo quotes, a work menu, winter snow, and one link for Google and Instagram.',
   },
 ]

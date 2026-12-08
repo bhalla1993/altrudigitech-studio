@@ -18,6 +18,7 @@ import imgRealEstateAgent from '../assets/images/real-estate-agent.png'
 import imgRealEstateAgentProfile from '../assets/images/real-estate-agent-profile.png'
 import imgPizzeriaDemo from '../assets/images/pizzeria-demo.png'
 import imgHomeBakeryDemo from '../assets/images/home-bakery-demo.png'
+import imgLocalHandymanDemo from '../assets/images/local-handyman-demo.png'
 import imgMobileMechanicDemo from '../assets/images/mobile-mechanic-demo.png'
 import imgSnowRemoval from '../assets/images/snow-removal.png'
 import imgStudentResume from '../assets/images/student-resume.png'
@@ -332,6 +333,24 @@ export const templates = [
     recommended: false,
   },
   {
+    id: 'local-handyman-demo',
+    title: 'Local Handyman',
+    category: 'Services Templates',
+    filterCategory: 'Services',
+    tags: ['Services', 'Handyman', 'Odd Jobs', 'Snow', 'Local', 'Gallery'],
+    shortDescription:
+      'Job-ticket layout for a solo handyman — first-person copy, photo quotes, work menu with sample rates, winter snow band, and polaroid job photos.',
+    thumbnail: imgLocalHandymanDemo,
+    thumbnailObjectPosition: 'center 40%',
+    demoUrl: `${BASE}templates/services/local-handyman-demo/`,
+    clientExampleSlug: 'local-handyman-demo',
+    clientExampleUrl: `${BASE}sites/local-handyman-demo/`,
+    type: 'spa-html',
+    popularity: 97,
+    createdAt: '2026-12-08',
+    recommended: true,
+  },
+  {
     id: 'mobile-mechanic-demo',
     title: 'Mobile Mechanic',
     category: 'Services Templates',
@@ -410,8 +429,8 @@ export const templates = [
 /** Top three “Recommended picks” on /templates — order is explicit, not sort-derived */
 export const recommendedHighlightIds = [
   'student-backpack-demo',
+  'local-handyman-demo',
   'mobile-mechanic-demo',
-  'home-bakery-demo',
 ]
 
 export function getTemplateById(id) {

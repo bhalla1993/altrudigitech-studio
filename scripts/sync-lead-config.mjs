@@ -56,6 +56,11 @@ const CLIENTS = [
     businessName: 'Mobile mechanic (template demo)',
   },
   {
+    slug: 'local-handyman-demo',
+    clientId: 'local-handyman-demo',
+    businessName: 'Local handyman (template demo)',
+  },
+  {
     slug: 'student-backpack-demo',
     clientId: 'student-backpack-demo',
     businessName: 'Student backpack portfolio (premium showcase)',
