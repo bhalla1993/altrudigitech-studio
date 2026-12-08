@@ -2,6 +2,7 @@ import { Box, Container, useMediaQuery, useTheme } from '@mui/material'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
 import MobileBackToTop from '../common/MobileBackToTop'
+import { pageGutterSx } from '../../styles/pageLayout'
 import Footer from './Footer'
 import Header from './Header'
 
@@ -13,7 +14,7 @@ function Layout() {
   const disablePageMotion = reduceMotion || isMobile
 
   return (
-    <Box>
+    <Box sx={{ width: '100%', maxWidth: '100%', overflowX: 'clip' }}>
       <a href="#main-content" className="skip-link">Skip to content</a>
       <Header />
       <Container
@@ -21,19 +22,19 @@ function Layout() {
         component="main"
         maxWidth="lg"
         sx={{
+          ...pageGutterSx,
           py: { xs: 3.5, md: 5 },
-          px: { xs: 2, sm: 3 },
-          width: '100%',
-          maxWidth: '100%',
           overflowX: 'clip',
           '& .MuiGrid-container': {
-            width: '100%',
-            maxWidth: '100%',
-            margin: 0,
+            width: '100% !important',
+            maxWidth: '100% !important',
+            margin: '0 !important',
           },
-          /* Spacing + margin:0 on container leaves extra horizontal inset on xs — align with header */
-          '& .MuiGrid-container > .MuiGrid-item': {
+          '& .MuiGrid-item': {
             minWidth: 0,
+            maxWidth: { xs: '100% !important', md: undefined },
+          },
+          '& .MuiGrid-container > .MuiGrid-item': {
             paddingLeft: { xs: '0 !important', md: undefined },
             paddingRight: { xs: '0 !important', md: undefined },
           },

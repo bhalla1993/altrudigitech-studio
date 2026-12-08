@@ -69,45 +69,43 @@ function HomePage() {
       {/* ── Hero ────────────────────────────────────────────────────── */}
       <Box component="section" sx={{ mb: 8 }}>
         <AnimatedSection>
-          <Grid
-            container
-            rowSpacing={{ xs: 3, md: 4 }}
-            columnSpacing={{ xs: 0, md: 4 }}
-            alignItems={{ xs: 'flex-start', md: 'flex-start' }}
-            sx={{ width: '100%', m: 0 }}
+          <Box
+            sx={{
+              display: 'grid',
+              width: '100%',
+              maxWidth: '100%',
+              boxSizing: 'border-box',
+              gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 5fr) minmax(0, 7fr)' },
+              columnGap: { md: 4 },
+              rowGap: { xs: 3, md: 4 },
+            }}
           >
-            {/* Row 1: headline (left) + template mockup (right) */}
-            <Grid item xs={12} md={5}>
-              <Stack spacing={2} sx={{ justifyContent: 'flex-start', pt: { md: 0.5 } }}>
-                <Chip label={business.studioBadge} color="primary" variant="outlined" sx={{ width: 'fit-content', fontWeight: 600 }} />
-                <Typography
-                  variant="h1"
-                  sx={{
-                    fontSize: { xs: '2.05rem', sm: '2.35rem', md: '2.45rem', lg: '2.75rem' },
-                    lineHeight: 1.14,
-                  }}
-                >
-                  {business.heroHeadline}
-                </Typography>
-              </Stack>
-            </Grid>
-            <Grid
-              item
-              xs={12}
-              md={7}
+            <Stack spacing={2} sx={{ justifyContent: 'flex-start', pt: { md: 0.5 }, minWidth: 0, width: '100%' }}>
+              <Chip label={business.studioBadge} color="primary" variant="outlined" sx={{ width: 'fit-content', fontWeight: 600 }} />
+              <Typography
+                variant="h1"
+                sx={{
+                  fontSize: { xs: '2.05rem', sm: '2.35rem', md: '2.45rem', lg: '2.75rem' },
+                  lineHeight: 1.14,
+                }}
+              >
+                {business.heroHeadline}
+              </Typography>
+            </Stack>
+            <Box sx={{ minWidth: 0, width: '100%', maxWidth: '100%' }}>
+              <HomeHeroTemplateMockup />
+            </Box>
+
+            <Stack
+              spacing={{ xs: 2, md: 1.75 }}
               sx={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                justifyContent: { xs: 'center', md: 'flex-end' },
                 width: '100%',
+                maxWidth: '100%',
+                minWidth: 0,
+                pt: { xs: 0, md: 0.5 },
+                gridColumn: { xs: '1', md: '1 / -1' },
               }}
             >
-              <HomeHeroTemplateMockup />
-            </Grid>
-
-            {/* Row 2: full width within same grid — left edge matches row 1 headline */}
-            <Grid item xs={12}>
-              <Stack spacing={{ xs: 2, md: 1.75 }} sx={{ width: '100%', pt: { xs: 0, md: 0.5 } }}>
                 <Typography variant="body1" color="text.secondary" sx={{ fontWeight: 500, lineHeight: 1.5, fontSize: { md: '1.02rem' }, maxWidth: 900 }}>
                   {business.heroAudience}
                 </Typography>
@@ -183,9 +181,8 @@ function HomePage() {
                     DM on Instagram
                   </Button>
                 </Stack>
-              </Stack>
-            </Grid>
-          </Grid>
+            </Stack>
+          </Box>
         </AnimatedSection>
       </Box>
 

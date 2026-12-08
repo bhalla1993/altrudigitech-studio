@@ -14,6 +14,7 @@ import {
 } from '@mui/material'
 import { motion } from 'framer-motion'
 import { Link as RouterLink } from 'react-router-dom'
+import { pageGutterSx } from '../../styles/pageLayout'
 import { business } from '../../utils/siteData'
 
 const quickLinks = [
@@ -50,7 +51,7 @@ function Footer() {
         transition: 'background 500ms ease',
       }}
     >
-      <Container maxWidth="lg">
+      <Container maxWidth="lg" disableGutters sx={pageGutterSx}>
         <Stack spacing={3.5}>
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={4} justifyContent="space-between">
             <Stack spacing={1.2} sx={{ maxWidth: 460 }}>

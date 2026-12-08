@@ -35,7 +35,6 @@ function HomeHeroTemplateMockup() {
         height: '100%',
         justifyContent: 'center',
         mx: { xs: 0, md: 'auto' },
-        ml: { md: 'auto' },
       }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -48,8 +47,10 @@ function HomeHeroTemplateMockup() {
           border: '1px solid',
           borderColor: 'divider',
           bgcolor: 'background.paper',
-          boxShadow: (theme) =>
-            `0 24px 48px ${theme.palette.mode === 'dark' ? 'rgba(0,0,0,0.45)' : 'rgba(10,15,28,0.12)'}`,
+          boxShadow: (theme) => ({
+            xs: 'none',
+            md: `0 24px 48px ${theme.palette.mode === 'dark' ? 'rgba(0,0,0,0.45)' : 'rgba(10,15,28,0.12)'}`,
+          }),
         }}
       >
         <Stack

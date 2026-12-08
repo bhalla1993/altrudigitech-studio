@@ -18,6 +18,7 @@ import { useTheme } from '@mui/material/styles'
 import { useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { Link as RouterLink, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { pageGutterSx } from '../../styles/pageLayout'
 import { business, navItems } from '../../utils/siteData'
 import { useThemeMode } from '../../styles/ThemeContext'
 
@@ -170,8 +171,8 @@ function Header() {
         transition: 'background 300ms ease, box-shadow 300ms ease',
       }}
     >
-      <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ justifyContent: 'space-between', py: 1 }}>
+      <Container maxWidth="lg" disableGutters sx={pageGutterSx}>
+        <Toolbar disableGutters sx={{ justifyContent: 'space-between', py: 1, width: '100%' }}>
           <AnimatedBrand reduceMotion={reduceMotion} />
 
           <Stack direction="row" spacing={3} sx={{ display: { xs: 'none', md: 'flex' } }}>
