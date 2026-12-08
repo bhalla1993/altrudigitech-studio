@@ -39,7 +39,6 @@
       background-size: 28px 28px, 36px 36px, auto;
       color: var(--icing);
       line-height: 1.55;
-      padding-top: var(--scroll-offset);
     }
     img, video { max-width: 100%; display: block; }
     a { color: var(--butter); font-weight: 800; text-decoration: none; }
@@ -51,14 +50,15 @@
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.2rem; }
     section { padding: 3.5rem 0; }
 
+    .chrome { position: sticky; top: 0; z-index: 1100; }
     .demo-ribbon {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1100; min-height: var(--ribbon-h);
+      min-height: var(--ribbon-h);
       display: flex; align-items: center; justify-content: center; text-align: center;
       background: var(--cherry); color: #fff; font-size: 0.72rem; font-weight: 800;
-      padding: 0.35rem 0.8rem;
+      padding: 0.4rem 0.8rem; line-height: 1.35;
     }
     header {
-      position: fixed; top: var(--ribbon-h); left: 0; right: 0; z-index: 1000; height: var(--nav-h);
+      position: relative; height: var(--nav-h);
       background: var(--butter); color: var(--ink);
       border-bottom: 4px solid var(--ink);
     }
@@ -193,7 +193,11 @@
     .js .pop.in { opacity: 1; transform: none; }
     @keyframes ticker { to { transform: translateX(-50%); } }
 
+    @media (max-width: 480px) {
+      :root { --scroll-offset: calc(var(--ribbon-h) + var(--nav-h) + 28px); }
+    }
     @media (max-width: 900px) {
+      header { position: relative; }
       .nav-toggle { display: block; }
       .nav-links {
         display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
@@ -222,19 +226,21 @@
   </style>
 </head>
 <body>
-  <p class="demo-ribbon" role="status">Template demo · sample cookie bakery — not a real business · AltruDigiTech</p>
-  <header>
-    <div class="nav-inner">
-      <a class="logo" href="#top"><strong>Maple Crumb</strong><small>Cookie window · GTA pickup</small></a>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#case">The case</a></li>
-        <li><a href="#how">How to order</a></li>
-        <li><a href="#order">Pre-order</a></li>
-        <li><a class="nav-cta" href="#order">Grab a box</a></li>
-      </ul>
-    </div>
-  </header>
+  <div class="chrome">
+    <p class="demo-ribbon" role="status">Template demo · sample cookie bakery — not a real business · AltruDigiTech</p>
+    <header>
+      <div class="nav-inner">
+        <a class="logo" href="#top"><strong>Maple Crumb</strong><small>Cookie window · GTA pickup</small></a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#case">The case</a></li>
+          <li><a href="#how">How to order</a></li>
+          <li><a href="#order">Pre-order</a></li>
+          <li><a class="nav-cta" href="#order">Grab a box</a></li>
+        </ul>
+      </div>
+    </header>
+  </div>
 
   <main id="top">
     <section class="stage" aria-label="Cookie tray">
