@@ -68,6 +68,43 @@ const backpackThumbnailFrame = `
   .doodle { display: none !important; }
 `
 
+/** SPA catalog cards — hide studio ribbon; freeze hero animations so Playwright capture is visible */
+const spaThumbnailBase = `
+  #altrudigitech-footer { display: none !important; }
+  #hero, #hero * {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .hero-scroll { display: none !important; }
+`
+
+const studentResumeThumbnailFrame = spaThumbnailBase + `
+  #hero { min-height: 100vh !important; padding-top: 5rem !important; }
+  .hero-name { font-size: 3.5rem !important; }
+  .hero-skill-chips { margin-bottom: 1rem !important; }
+`
+
+const creativePortfolioThumbnailFrame = spaThumbnailBase + `
+  #hero { min-height: 100vh !important; padding-top: 5.5rem !important; }
+  .hero-title { font-size: 4.25rem !important; }
+  .hero-shapes { opacity: 0.35 !important; }
+`
+
+const corporatePortfolioThumbnailFrame = spaThumbnailBase + `
+  .mobile-menu-btn { display: none !important; }
+  .main-content { margin-left: 280px !important; width: calc(100% - 280px) !important; }
+  #hero { min-height: 90vh !important; padding: 3rem 0 !important; }
+  .hero-inner {
+    grid-template-columns: 1fr 0.75fr !important;
+    gap: 2rem !important;
+    padding: 0 4% !important;
+  }
+  .hero-name { font-size: 2.65rem !important; }
+  .hero-portrait-card { max-height: 420px !important; }
+  .hero-portrait-card img { aspect-ratio: 4/5 !important; object-position: top !important; }
+`
+
 const shots = [
   {
     name: 'home-bakery-demo.png',
@@ -100,6 +137,30 @@ const shots = [
     settleMs: 400,
     openBag: true,
   },
+  {
+    name: 'student-resume.png',
+    url: `${base}/templates/spa/student-resume.html`,
+    hide: studentResumeThumbnailFrame,
+    anchor: '#hero',
+    id: 'student-resume',
+    settleMs: 400,
+  },
+  {
+    name: 'creative-portfolio.png',
+    url: `${base}/templates/spa/creative-portfolio.html`,
+    hide: creativePortfolioThumbnailFrame,
+    anchor: '#hero',
+    id: 'creative-portfolio',
+    settleMs: 400,
+  },
+  {
+    name: 'corporate-portfolio.png',
+    url: `${base}/templates/spa/corporate-portfolio.html`,
+    hide: corporatePortfolioThumbnailFrame,
+    anchor: '#hero',
+    id: 'corporate-portfolio',
+    settleMs: 500,
+  },
 ]
 
 const onlyShot = process.env.THUMB_ONLY?.trim()
@@ -127,7 +188,7 @@ async function main() {
 
   const queue = onlyShot ? shots.filter((s) => s.id === onlyShot) : shots
   if (onlyShot && queue.length === 0) {
-    console.error(`Unknown THUMB_ONLY=${onlyShot} (home-bakery-demo | shivabhalla)`)
+    console.error(`Unknown THUMB_ONLY=${onlyShot} — see shot ids in scripts/generate-marketing-thumbnails.mjs`)
     await browser.close()
     process.exit(2)
   }
