@@ -1,18 +1,30 @@
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward'
-import { Box, Button, Stack, Typography } from '@mui/material'
+import { Box, Button, Fade, IconButton, Stack, Typography } from '@mui/material'
+import { useReducedMotion } from 'framer-motion'
+import { useCallback, useEffect, useState } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
-import homeHeroLuxuryPlumbing from '../../assets/images/home-hero-luxury-plumbing.jpg'
-import { brand } from '../../utils/siteData'
+import { homeHeroSlides } from '../../utils/homeHeroSlides'
 
-const HERO_TEMPLATE = {
-  title: 'Luxury Plumbing',
-  demoUrl: `${import.meta.env.BASE_URL}templates/spa/luxury-plumbing.html`,
-  demoLabel: 'Élite Plumbing demo',
-  viewportBg: '#0c121f',
-}
+const ROTATE_MS = 5500
 
 function HomeHeroTemplateMockup() {
-  const demoHref = HERO_TEMPLATE.demoUrl
+  const reduceMotion = useReducedMotion()
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const slide = homeHeroSlides[activeIndex]
+  const demoHref = slide.demoUrl
+
+  const goTo = useCallback((index) => {
+    setActiveIndex((index + homeHeroSlides.length) % homeHeroSlides.length)
+  }, [])
+
+  useEffect(() => {
+    if (reduceMotion || paused || homeHeroSlides.length < 2) return undefined
+    const id = window.setInterval(() => {
+      setActiveIndex((i) => (i + 1) % homeHeroSlides.length)
+    }, ROTATE_MS)
+    return () => window.clearInterval(id)
+  }, [reduceMotion, paused])
 
   return (
     <Stack
@@ -24,6 +36,8 @@ function HomeHeroTemplateMockup() {
         justifyContent: 'center',
         maxWidth: { md: 640, lg: 720 },
       }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
       <Box
         sx={{
@@ -33,7 +47,8 @@ function HomeHeroTemplateMockup() {
           border: '1px solid',
           borderColor: 'divider',
           bgcolor: 'background.paper',
-          boxShadow: (theme) => `0 24px 48px ${theme.palette.mode === 'dark' ? 'rgba(0,0,0,0.45)' : 'rgba(10,15,28,0.12)'}`,
+          boxShadow: (theme) =>
+            `0 24px 48px ${theme.palette.mode === 'dark' ? 'rgba(0,0,0,0.45)' : 'rgba(10,15,28,0.12)'}`,
         }}
       >
         <Stack
@@ -65,23 +80,52 @@ function HomeHeroTemplateMockup() {
               pr: 4,
             }}
           >
-            {brand.subdomainHeroExample}
+            {slide.subdomainExample}
           </Typography>
         </Stack>
-        <Box sx={{ bgcolor: HERO_TEMPLATE.viewportBg, lineHeight: 0 }}>
-          <Box
-            component="img"
-            src={homeHeroLuxuryPlumbing}
-            alt={`$99 Starter template preview — ${HERO_TEMPLATE.title}`}
-            fetchPriority="high"
-            decoding="async"
-            sx={{
-              width: '100%',
-              height: 'auto',
-              display: 'block',
-            }}
-          />
+        <Box sx={{ bgcolor: slide.viewportBg, lineHeight: 0 }}>
+          <Fade in key={slide.id} timeout={reduceMotion ? 0 : 400} appear={false}>
+            <Box
+              component="img"
+              src={slide.image}
+              alt={`$99 Starter template preview — ${slide.title}`}
+              fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
+              decoding="async"
+              sx={{
+                width: '100%',
+                height: 'auto',
+                display: 'block',
+              }}
+            />
+          </Fade>
         </Box>
+        <Stack
+          direction="row"
+          justifyContent="center"
+          spacing={0.75}
+          sx={{ py: 1, borderTop: '1px solid', borderColor: 'divider', bgcolor: 'action.hover' }}
+          role="tablist"
+          aria-label="Template preview carousel"
+        >
+          {homeHeroSlides.map((s, index) => (
+            <IconButton
+              key={s.id}
+              role="tab"
+              aria-selected={index === activeIndex}
+              aria-label={`Show ${s.title} template`}
+              size="small"
+              onClick={() => goTo(index)}
+              sx={{
+                width: 8,
+                height: 8,
+                minWidth: 8,
+                p: 0,
+                bgcolor: index === activeIndex ? 'primary.main' : 'action.disabled',
+                '&:hover': { bgcolor: index === activeIndex ? 'primary.dark' : 'action.selected' },
+              }}
+            />
+          ))}
+        </Stack>
       </Box>
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
@@ -91,7 +135,7 @@ function HomeHeroTemplateMockup() {
         sx={{ flexShrink: 0 }}
       >
         <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.4 }}>
-          Sample $99 Starter — trade &amp; shop templates look like this on your studio subdomain.
+          {slide.caption}
         </Typography>
         <Button
           component="a"
@@ -103,7 +147,7 @@ function HomeHeroTemplateMockup() {
           endIcon={<ArrowOutwardIcon />}
           sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}
         >
-          {HERO_TEMPLATE.demoLabel}
+          {slide.demoLabel}
         </Button>
         <Button component={RouterLink} to="/templates" size="small" sx={{ display: { sm: 'none' } }}>
           All templates

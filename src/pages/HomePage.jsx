@@ -35,7 +35,11 @@ import {
   starterPackage,
 } from '../utils/siteData'
 import { liveProjects } from '../utils/liveProjectsData'
-import { templates } from '../utils/templatesData'
+import { getTemplateById, recommendedHighlightIds } from '../utils/templatesData'
+
+const homeFeaturedTemplates = recommendedHighlightIds
+  .map((id) => getTemplateById(id))
+  .filter(Boolean)
 
 const approachItems = [
   business.hostingClarifier,
@@ -374,7 +378,7 @@ function HomePage() {
               </Stack>
             </Stack>
             <Grid container spacing={3}>
-              {templates.slice(0, 3).map((template, index) => (
+              {homeFeaturedTemplates.map((template, index) => (
                 <Grid key={template.id} item xs={12} md={4}>
                   <TemplatePreviewCard template={template} index={index} />
                 </Grid>

@@ -25,10 +25,10 @@ export const business = {
   siteUrl: brand.siteUrl,
   domain: brand.domain,
   tagline: 'We build your online presence—simple, fast, and affordable.',
-  /** Home hero H1 — outcome first (calls/reputation, not process) */
+  /** Home hero H1 — studio breadth (trades, shops, students, creators) */
   heroHeadline:
-    'Turn social followers and Google searches into calls and quote requests—with a professional mobile site for your trade or shop.',
-  heroAudience: 'For local trades, small shops, and students across Ontario and Canada.',
+    'Professional one-page sites for trades, home businesses, students, and creators—built in Ontario, live in days.',
+  heroAudience: 'Local trades, shops, student portfolios, and creator pages across Ontario and Canada.',
   heroOfferLine: `$99 one-time Starter — launch fast on ${brand.subdomainExample} (included), then add your own .ca when you are ready ($49 setup).`,
   studioBadge: 'Canadian-Owned · Ontario-Based Studio',
   hostingClarifier: `Studio subdomain hosting on ${brand.subdomainExample} is included with no monthly fee from us (CAD). Custom .ca or .com is a $49 CAD setup add-on; annual registrar fees are paid by you directly (often about $15–25 CAD/yr).`,
@@ -123,8 +123,8 @@ export const capacityBadge = 'Currently accepting 3 new Starter builds this week
 /** Home hero trust chips — outcomes first; payment/refund detail stays on Pricing */
 export const heroTrustItems = [
   '$99 one-time (CAD)',
-  'Mobile-friendly — easy to share on social',
-  'Real client launches you can open below',
+  'Mobile-first — one link for Google & Instagram',
+  'Real demos & client launches below',
 ]
 
 /** Home proof section — links to `liveProjects` via `homeFeaturedLaunchIds` */
