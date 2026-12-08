@@ -380,9 +380,9 @@ function HomePage() {
                 </Button>
               </Stack>
             </Stack>
-            <Grid container spacing={3}>
+            <Grid container spacing={3} sx={{ width: '100%' }}>
               {homeFeaturedTemplates.map((template, index) => (
-                <Grid key={template.id} item xs={12} md={4}>
+                <Grid key={template.id} item xs={12} md={4} sx={{ display: 'flex' }}>
                   <TemplatePreviewCard template={template} index={index} />
                 </Grid>
               ))}

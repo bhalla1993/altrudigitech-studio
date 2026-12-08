@@ -25,19 +25,8 @@ function Layout() {
           ...pageGutterSx,
           py: { xs: 3.5, md: 5 },
           overflowX: 'clip',
-          /* xs: drop horizontal grid gutters (hero uses CSS grid). md+: restore MUI spacing gutters. */
-          '& .MuiGrid-container': {
-            width: { xs: '100% !important', md: undefined },
-            maxWidth: '100% !important',
-            margin: { xs: '0 !important', md: undefined },
-          },
           '& .MuiGrid-item': {
             minWidth: 0,
-            maxWidth: { xs: '100% !important', md: undefined },
-          },
-          '& .MuiGrid-container > .MuiGrid-item': {
-            paddingLeft: { xs: '0 !important', md: undefined },
-            paddingRight: { xs: '0 !important', md: undefined },
           },
         }}
       >
