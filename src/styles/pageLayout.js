@@ -12,3 +12,19 @@ export const pageGutterSx = {
     sm: 'max(24px, env(safe-area-inset-right, 0px))',
   },
 }
+
+/**
+ * MUI Grid `spacing` uses negative side margins → content shifts right on iPhone Safari.
+ * Use zero column gutter on xs/sm; keep row gaps + full gutters from md up.
+ */
+export function gridSpacing(gap) {
+  return {
+    rowSpacing: gap,
+    columnSpacing: { xs: 0, md: gap },
+  }
+}
+
+export const mobileSafeGridSx = {
+  width: '100%',
+  maxWidth: '100%',
+}

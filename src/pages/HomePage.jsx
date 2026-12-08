@@ -21,6 +21,7 @@ import StudioIntakeForm from '../components/forms/StudioIntakeForm'
 import LiveProjectCard from '../components/cards/LiveProjectCard'
 import HomeHeroTemplateMockup from '../components/home/HomeHeroTemplateMockup'
 import TemplatePreviewCard from '../components/templates/TemplatePreviewCard'
+import { gridSpacing, mobileSafeGridSx } from '../styles/pageLayout'
 import {
   brand,
   business,
@@ -204,7 +205,7 @@ function HomePage() {
               </Link>
               .
             </Typography>
-            <Grid container spacing={2}>
+            <Grid container {...gridSpacing(2)} sx={mobileSafeGridSx}>
               {launchProcessSteps.map((step, index) => {
                 const StepIcon = launchProcessStepIcons[index] ?? RocketLaunchIcon
                 return (
@@ -264,7 +265,7 @@ function HomePage() {
                 {homeLaunchProof.durhamNote}
               </Typography>
             </Stack>
-            <Grid container spacing={3}>
+            <Grid container {...gridSpacing(3)} sx={mobileSafeGridSx}>
               {homeFeaturedLaunches.map((project, index) => (
                 <Grid key={project.id} item xs={12} md={6}>
                   <LiveProjectCard project={project} index={index} />
@@ -312,7 +313,7 @@ function HomePage() {
                 <Typography variant="body2" color="text.secondary">
                   {business.hostingClarifier}
                 </Typography>
-                <Grid container spacing={2}>
+                <Grid container {...gridSpacing(2)} sx={mobileSafeGridSx}>
                   <Grid item xs={12} md={6}>
                     <Typography variant="subtitle2" gutterBottom>
                       Included
@@ -380,7 +381,7 @@ function HomePage() {
                 </Button>
               </Stack>
             </Stack>
-            <Grid container spacing={3} sx={{ width: '100%' }}>
+            <Grid container {...gridSpacing(3)} sx={mobileSafeGridSx}>
               {homeFeaturedTemplates.map((template, index) => (
                 <Grid key={template.id} item xs={12} md={4} sx={{ display: 'flex' }}>
                   <TemplatePreviewCard template={template} index={index} />
@@ -438,7 +439,7 @@ function HomePage() {
               </Typography>
             </Stack>
 
-            <Grid container spacing={2.5}>
+            <Grid container {...gridSpacing(2.5)} sx={mobileSafeGridSx}>
               <Grid item xs={12} md={6}>
                 <Card sx={{ height: '100%' }}>
                   <CardContent>
@@ -512,7 +513,7 @@ function HomePage() {
                     <RocketLaunchIcon color="primary" />
                     <Typography variant="h6">Our Approach</Typography>
                   </Stack>
-                  <Grid container spacing={1}>
+                  <Grid container {...gridSpacing(1)} sx={mobileSafeGridSx}>
                     {approachItems.map((item) => (
                       <Grid item xs={12} sm={6} key={item}>
                         <Stack direction="row" spacing={0.9} alignItems="flex-start">
@@ -549,7 +550,7 @@ function HomePage() {
               </Typography>
             </Stack>
 
-            <Grid container spacing={3}>
+            <Grid container {...gridSpacing(3)} sx={mobileSafeGridSx}>
               <Grid item xs={12} md={8}>
                 <Card>
                   <CardContent>
