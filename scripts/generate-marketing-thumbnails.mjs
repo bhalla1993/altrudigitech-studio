@@ -55,6 +55,19 @@ const hideChromeMobileMechanic = `
   body { padding: 0 !important; }
 `
 
+/** Card crop (~2.2:1) — scale hero so headline is never clipped on the left */
+const backpackThumbnailFrame = `
+  .wrap.hero {
+    width: min(1120px, calc(100% - 2rem)) !important;
+    padding: 1rem 2rem 1.5rem 3.25rem !important;
+    transform: scale(0.84);
+    transform-origin: top center;
+  }
+  .hero h1 { font-size: clamp(2.35rem, 5.5vw, 4.25rem) !important; }
+  .scene { transform: scale(0.92); transform-origin: center center; }
+  .doodle { display: none !important; }
+`
+
 const shots = [
   {
     name: 'home-bakery-demo.png',
@@ -81,10 +94,11 @@ const shots = [
   {
     name: 'student-backpack-demo.png',
     url: `${base}/sites/student-backpack-demo/?reel=1`,
-    hide: '',
+    hide: backpackThumbnailFrame,
     anchor: '#top',
     id: 'student-backpack-demo',
-    settleMs: 1400,
+    settleMs: 400,
+    openBag: true,
   },
 ]
 
@@ -121,6 +135,10 @@ async function main() {
   for (const shot of queue) {
     await page.goto(shot.url, { waitUntil: 'networkidle', timeout: 60000 })
     if (shot.hide?.trim()) await page.addStyleTag({ content: shot.hide })
+    if (shot.openBag) {
+      await page.click('#open-bag', { force: true }).catch(() => {})
+      await page.waitForTimeout(1100)
+    }
     await page.evaluate((hash) => {
       const el = document.querySelector(hash) || document.querySelector('main')
       el?.scrollIntoView({ block: 'start' })

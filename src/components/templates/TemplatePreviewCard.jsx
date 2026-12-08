@@ -29,13 +29,6 @@ function TemplatePreviewCard({ template, index = 0, instant = false }) {
       sx={{
         height: '100%',
         overflow: 'hidden',
-        ...(isStudioPick
-          ? {
-              border: '2px solid',
-              borderColor: 'secondary.main',
-              boxShadow: '0 0 0 1px rgba(0,0,0,0.06), 0 12px 28px rgba(124,58,237,0.18)',
-            }
-          : {}),
         transition: disableMotion ? 'box-shadow 180ms ease' : 'transform 220ms ease, box-shadow 220ms ease',
         '@media (hover: hover)': {
           '&:hover': disableMotion ? { boxShadow: 4 } : { transform: 'translateY(-6px)', boxShadow: 6 },
