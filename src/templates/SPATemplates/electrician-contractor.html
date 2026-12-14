@@ -190,6 +190,8 @@
       align-items: center;
       position: relative;
       overflow: hidden;
+      background: linear-gradient(165deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      color: #f8fafc;
     }
 
     .hero::before {
@@ -239,7 +241,7 @@
     }
 
     .hero-subtitle {
-      color: var(--text-muted);
+      color: #cbd5e1;
       max-width: 520px;
       margin-bottom: 24px;
       font-size: 0.95rem;
@@ -310,6 +312,20 @@
     .btn-ghost:hover {
       background: rgba(15, 23, 34, 0.8);
       transform: translateY(-1px);
+    }
+
+    .hero .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(250, 204, 21, 0.65);
+      color: #fffbeb;
+    }
+
+    .hero .hero-meta-label {
+      color: #94a3b8;
+    }
+
+    .hero .hero-meta-value {
+      color: #f8fafc;
     }
 
     .hero-media {
@@ -922,23 +938,15 @@
       .form-row {
         grid-template-columns: minmax(0, 1fr);
       }
-
-      header {
-        height: auto;
-      }
-
-      .nav-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding: 8px 0;
-      }
     }
   </style>
+
+  <link rel="stylesheet" href="spa-mobile-base.css" />
+  <script src="spa-mobile-base.js" defer></script>
 </head>
 <body>
   <!-- Header -->
-  <header>
+  <header data-spa-drawer-nav>
     <div class="container nav-inner">
       <div class="logo">
         <div class="logo-mark">
@@ -1371,8 +1379,19 @@
             Burning smell, sparks, or repeated tripping? Shut off power and call immediately.
           </div>
 
-          <div class="map-placeholder">
-            Service area map placeholder – embed your preferred map here.
+          <div class="service-area-map" aria-label="Service area preview">
+            <div class="service-area-map__head">
+              <h3>Service area</h3>
+              <p>Example — Durham &amp; east GTA (demo embed)</p>
+            </div>
+            <div class="map-embed">
+              <iframe title="BrightCircuit — Ajax ON service area demo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Ajax,+ON,+Canada&amp;hl=en&amp;z=10&amp;output=embed"></iframe>
+            </div>
+            <div class="coverage-chips">
+              <span>Ajax</span><span>Pickering</span><span>Whitby</span><span>Oshawa</span>
+            </div>
+            <a class="map-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Ajax,+ON,+Canada" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-diamond-turn-right"></i> Open in Google Maps</a>
+            <p class="map-swap-note">Replace iframe <code>src</code> with your shop or service-zone embed from Google Maps.</p>
           </div>
         </div>
       </div>

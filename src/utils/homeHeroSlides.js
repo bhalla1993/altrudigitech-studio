@@ -1,4 +1,4 @@
-import imgHomeBakeryDemo from '../assets/images/home-bakery-demo.png'
+import imgSmallBatchCoffeeDemo from '../assets/images/small-batch-coffee-demo.png'
 import imgLocalHandymanDemo from '../assets/images/local-handyman-demo.png'
 import imgMobileMechanicDemo from '../assets/images/mobile-mechanic-demo.png'
 import imgStudentBackpackDemo from '../assets/images/student-backpack-demo.png'
@@ -18,14 +18,14 @@ export const homeHeroSlides = [
     caption: 'Co-op & internship portfolios — interactive backpack layout on your studio subdomain.',
   },
   {
-    id: 'home-bakery-demo',
-    title: 'Home bakery',
-    subdomainExample: 'sweet-crumbs.altrudigitech.com',
-    image: imgHomeBakeryDemo,
-    viewportBg: '#1a1210',
-    demoUrl: `${BASE}templates/business/home-bakery-demo/`,
-    demoLabel: 'Home bakery demo',
-    caption: 'Home-based shops — menu, story, and contact on a link you can pin in Instagram.',
+    id: 'small-batch-coffee-demo',
+    title: 'Small-batch coffee',
+    subdomainExample: 'northern-crate.altrudigitech.com',
+    image: imgSmallBatchCoffeeDemo,
+    viewportBg: '#f5efe6',
+    demoUrl: `${BASE}templates/business/small-batch-coffee-demo/`,
+    demoLabel: 'Coffee roaster demo',
+    caption: 'Micro-roasters — scrolly brand page, roast-day pre-orders, and Canada-wide pickup & ship story.',
   },
   {
     id: 'mobile-mechanic-demo',

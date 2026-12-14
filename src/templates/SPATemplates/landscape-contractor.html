@@ -1383,7 +1383,7 @@
         @media (max-width: 968px) {
             .nav-menu {
                 position: fixed;
-                top: 70px;
+                top: var(--spa-nav-offset, 72px);
                 left: -100%;
                 flex-direction: column;
                 background: rgba(250, 248, 245, 0.98);
@@ -1392,7 +1392,7 @@
                 gap: 1.5rem;
                 transition: left 0.3s ease;
                 border-top: 1px solid rgba(45, 80, 22, 0.2);
-                align-items: flex-start;
+                align-items: stretch;
             }
             
             .nav-menu.active {
@@ -1402,45 +1402,138 @@
             .mobile-menu-btn {
                 display: block;
             }
-            
+
+            section {
+                padding: 4.5rem 1.25rem;
+            }
+
+            .container,
+            .hero-content,
+            .section-header,
+            .map-container {
+                width: 100%;
+                max-width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
             .hero-title {
-                font-size: 4rem;
+                font-size: clamp(2rem, 8vw, 2.75rem);
+                line-height: 1.12;
             }
             
             .section-title {
-                font-size: 3rem;
+                font-size: clamp(1.75rem, 7vw, 2.5rem);
+                line-height: 1.15;
             }
-            
+
+            .section-header {
+                margin-bottom: 2.5rem;
+            }
+
+            .about-content,
+            .about-collage,
+            .trust-badges,
+            .services-grid,
             .projects-grid,
             .benefits-grid,
-            .coverage-grid {
-                grid-template-columns: 1fr;
+            .comparison-grid,
+            .process-steps,
+            .testimonials-grid,
+            .coverage-grid,
+            .contact-container,
+            .footer-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1.25rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .service-card,
+            .testimonial-card,
+            .benefit-card,
+            .project-item,
+            .trust-badge {
+                width: 100%;
+                max-width: 100%;
+                padding: 1.5rem 1.25rem;
+            }
+
+            .about-text h3 {
+                font-size: 1.65rem;
+            }
+
+            .collage-image,
+            .collage-image:first-child {
+                grid-column: span 1;
+                height: 200px;
+            }
+
+            .map-container {
+                padding: 1.25rem 1rem;
+            }
+
+            .map-placeholder {
+                height: 260px;
+            }
+
+            .seasonal-title {
+                font-size: clamp(1.65rem, 7vw, 2.25rem);
+            }
+
+            .seasonal-icons {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .seasonal-icon {
+                font-size: 2.5rem;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
             }
             
             .hero-badges {
                 flex-direction: column;
-                align-items: flex-start;
+                align-items: center;
+                width: 100%;
+            }
+
+            .hero-badge {
+                width: 100%;
+                max-width: 20rem;
+                justify-content: center;
+            }
+
+            .hero-content {
+                text-align: center;
+                padding: 0 1.25rem;
+            }
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+                font-size: 1rem;
             }
         }
         
         @media (max-width: 600px) {
-            section {
-                padding: 5rem 5%;
-            }
-            
-            .hero-title {
-                font-size: 2.8rem;
-            }
-            
-            .section-title {
-                font-size: 2.2rem;
-            }
-            
-            .services-grid,
-            .testimonials-grid {
-                grid-template-columns: 1fr;
-            }
-            
             .footer-grid {
                 grid-template-columns: 1fr;
             }
@@ -1448,8 +1541,19 @@
             .form-row {
                 grid-template-columns: 1fr;
             }
+
+            .nav-logo {
+                font-size: 1.35rem;
+            }
+
+            .nav-logo i {
+                font-size: 1.5rem;
+            }
         }
     </style>
+
+  <link rel="stylesheet" href="spa-mobile-base.css" />
+  <script src="spa-mobile-base.js" defer></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -1573,7 +1677,7 @@
                         <img src="https://images.pexels.com/photos/2132227/pexels-photo-2132227.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Garden design">
                     </div>
                     <div class="collage-image">
-                        <img src="https://images.pexels.com/photos/1251176/pexels-photo-1251176.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hardscaping project">
+                        <img src="https://images.pexels.com/photos/1886863/pexels-photo-1886863.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hardscaping project — patio pavers">
                     </div>
                 </div>
             </div>
@@ -1744,7 +1848,7 @@
             
             <div class="projects-grid">
                 <div class="project-item fade-in" data-category="hardscaping">
-                    <img src="https://images.pexels.com/photos/1643389/pexels-photo-1643389.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Interlocking patio">
+                    <img src="https://images.pexels.com/photos/1179229/pexels-photo-1179229.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Interlocking patio and hardscaping">
                     <div class="project-overlay">
                         <div class="project-label">Hardscaping</div>
                         <h3 class="project-title">Elegant Backyard Patio</h3>

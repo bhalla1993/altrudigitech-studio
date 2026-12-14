@@ -777,6 +777,10 @@
             .mobile-menu-btn {
                 display: block;
             }
+
+            .hero-content {
+                padding-top: 3.5rem;
+            }
             
             .hero-title {
                 font-size: 2.5rem;
@@ -843,6 +847,9 @@
             }
         }
     </style>
+
+  <link rel="stylesheet" href="spa-mobile-base.css" />
+  <script src="spa-mobile-base.js" defer></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -1024,8 +1031,10 @@
                         <p>Downtown District</p>
                         <p>Portland, OR 97204</p>
                     </div>
-                    <div class="map-placeholder">
-                        <i class="fas fa-map"></i>
+                    <div class="service-area-map" style="margin-top:12px;">
+                      <div class="map-embed" style="max-height:160px;min-height:140px;">
+                        <iframe title="Artisan Coffee location demo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Portland,+OR+97204&amp;hl=en&amp;z=14&amp;output=embed"></iframe>
+                      </div>
                     </div>
                 </div>
                 

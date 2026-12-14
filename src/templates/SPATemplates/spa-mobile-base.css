@@ -1,0 +1,414 @@
+/* AltruDigiTech SPA templates — shared mobile / iOS fixes */
+:root {
+  --spa-nav-offset: 88px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--spa-nav-offset, 88px) + 12px);
+}
+
+body {
+  overflow-x: hidden;
+  padding-bottom: calc(46px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Fixed hero backgrounds break on iOS; flex heroes must not vertically center under fixed nav */
+@media (max-width: 968px) {
+  .hero-background,
+  #hero .hero-background {
+    background-attachment: scroll !important;
+  }
+
+  nav.navbar,
+  header {
+    z-index: 1000;
+  }
+
+  /* Stack hero children (badge/title + stats), start below measured nav — not centered in 100vh */
+  nav.navbar ~ section#hero,
+  .navbar ~ section#hero,
+  .navbar ~ #hero,
+  section#hero {
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    min-height: 100svh !important;
+    height: auto !important;
+    padding-top: calc(var(--spa-nav-offset, 88px) + env(safe-area-inset-top, 0px) + 16px) !important;
+    padding-bottom: 2.5rem !important;
+    overflow-x: hidden;
+  }
+
+  #hero > .hero-content,
+  section#hero > .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    flex: 0 0 auto;
+    padding-top: 0 !important;
+  }
+
+  #hero > .hero-stats,
+  section#hero > .hero-stats {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100%;
+    flex: 0 0 auto;
+    margin-top: 1.75rem;
+    padding: 0 6%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem !important;
+  }
+
+  .hero-content,
+  #hero .hero-content,
+  .hero-grid > .hero-content {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-title,
+  .hero-subtitle,
+  .hero-name,
+  .hero-greeting,
+  .hero-tagline,
+  .hero-badge {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .hero-cta-group {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat-item {
+    min-width: 0;
+  }
+
+  .hero {
+    padding-top: calc(var(--spa-nav-offset, 88px) + env(safe-area-inset-top, 0px) + 20px) !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    min-height: auto !important;
+  }
+
+  .hero-media {
+    width: 100%;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-media {
+    overflow: visible;
+    margin-top: 0.25rem;
+  }
+
+  .hero-card {
+    overflow: hidden;
+    transform: none !important;
+    min-height: 0;
+  }
+
+  /* Badges stick outside the card on desktop (negative top) — clip on mobile; keep inside image */
+  .hero-floating {
+    top: 14px !important;
+    right: 14px !important;
+    left: auto !important;
+    max-width: min(100%, 16rem);
+    z-index: 3;
+  }
+
+  .hero-tag {
+    max-width: calc(100% - 36px);
+    z-index: 3;
+  }
+
+  .hero-card img,
+  .hero-media > .hero-card img {
+    width: 100%;
+    height: auto;
+    min-height: 220px;
+    max-height: min(46svh, 380px);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
+  .nav-menu,
+  .nav-menu.active {
+    top: var(--spa-nav-offset, 88px) !important;
+  }
+
+  .mobile-menu-btn {
+    top: max(0.85rem, env(safe-area-inset-top, 0px)) !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+  }
+
+  #hero .hero-inner,
+  .main-content #hero {
+    padding-top: calc(var(--spa-nav-offset, 88px) + 12px) !important;
+  }
+
+  nav.navbar .nav-logo {
+    font-size: clamp(1.15rem, 5vw, 1.65rem) !important;
+    line-height: 1.2;
+  }
+
+  nav.navbar .nav-logo i {
+    font-size: 1.15rem !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: clamp(1.85rem, 8vw, 2.75rem) !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  .hero-greeting {
+    font-size: 1.05rem !important;
+    opacity: 1 !important;
+    margin-top: 0.25rem;
+  }
+
+  .hero-name {
+    font-size: clamp(2rem, 10vw, 2.75rem) !important;
+  }
+
+  section {
+    padding-left: max(5%, env(safe-area-inset-left));
+    padding-right: max(5%, env(safe-area-inset-right));
+  }
+}
+
+/* Header templates without hamburger — drawer nav (see spa-mobile-base.js) */
+header[data-spa-drawer-nav] {
+  height: var(--nav-height, 72px) !important;
+}
+
+header[data-spa-drawer-nav] .nav-inner {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  height: 100%;
+}
+
+.spa-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 1.15rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+header[data-spa-drawer-nav] .spa-menu-toggle {
+  display: inline-flex;
+}
+
+@media (max-width: 968px) {
+  header[data-spa-drawer-nav] nav {
+    position: fixed;
+    top: var(--spa-nav-offset, var(--nav-height, 72px));
+    left: 0;
+    right: 0;
+    z-index: 999;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+    background: inherit;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  header[data-spa-drawer-nav] nav.spa-nav-open {
+    max-height: 80vh;
+    opacity: 1;
+    pointer-events: auto;
+    overflow-y: auto;
+  }
+
+  header[data-spa-drawer-nav] nav ul {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 0.75rem 0 1rem !important;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  header[data-spa-drawer-nav] nav li {
+    width: 100%;
+  }
+
+  header[data-spa-drawer-nav] .nav-link {
+    display: block;
+    padding: 0.85rem 0.5rem !important;
+    font-size: 0.95rem !important;
+  }
+}
+
+header[data-spa-drawer-nav].spa-header-light .spa-menu-toggle {
+  background: #fff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+header[data-spa-drawer-nav]:not(.spa-header-light) .spa-menu-toggle {
+  color: #f1f5f9;
+  border-color: rgba(250, 204, 21, 0.35);
+}
+
+/* Shared demo map block (contact / reservations sidebars) */
+.service-area-map {
+  margin-top: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(209, 213, 219, 0.95);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+.service-area-map__head {
+  padding: 12px 14px 8px;
+  border-bottom: 1px solid rgba(209, 213, 219, 0.7);
+}
+
+.service-area-map__head h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: #111827;
+}
+
+.service-area-map__head p {
+  font-size: 0.78rem;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.service-area-map .map-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  min-height: 180px;
+  max-height: 260px;
+  background: #e5e7eb;
+}
+
+.service-area-map .map-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.service-area-map .map-directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 14px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.service-area-map .map-swap-note {
+  margin: 0;
+  padding: 8px 14px 10px;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: #6b7280;
+  border-top: 1px dashed rgba(209, 213, 219, 0.9);
+  background: rgba(241, 245, 249, 0.85);
+}
+
+.service-area-map .coverage-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px 4px;
+}
+
+.service-area-map .coverage-chips span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.08);
+  color: #1e40af;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+/* Wide minmax grids — prevent horizontal clip on phones */
+@media (max-width: 968px) {
+  .services-grid,
+  .testimonials-grid,
+  .testimonials-grid,
+  .menu-grid,
+  .portfolio-grid,
+  .properties-grid,
+  .gallery-grid,
+  .features-grid,
+  .pricing-grid,
+  .plans-grid,
+  .values-grid,
+  .team-grid,
+  .listings-grid,
+  .projects-grid,
+  .benefits-grid,
+  .coverage-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .service-card,
+  .testimonial-card,
+  .benefit-card,
+  .project-item,
+  .menu-card,
+  .portfolio-item,
+  .property-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  header[data-spa-drawer-nav] {
+    height: var(--nav-height, 72px) !important;
+  }
+
+  header[data-spa-drawer-nav] .nav-inner {
+    flex-direction: row !important;
+    align-items: center !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+}

@@ -942,6 +942,7 @@
 
       .hero-media {
         order: -1;
+        margin-bottom: 1.5rem;
       }
 
       nav ul {
@@ -974,17 +975,6 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
-      header {
-        height: auto;
-      }
-
-      .nav-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding: 8px 0;
-      }
-
       .footer-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 32px;
@@ -1007,10 +997,13 @@
       }
     }
   </style>
+
+  <link rel="stylesheet" href="spa-mobile-base.css" />
+  <script src="spa-mobile-base.js" defer></script>
 </head>
 <body>
   <!-- Header / Nav -->
-  <header>
+  <header data-spa-drawer-nav>
     <div class="container nav-inner">
       <div class="logo">ELITE<span>FIT</span> TRAINER</div>
       <nav>

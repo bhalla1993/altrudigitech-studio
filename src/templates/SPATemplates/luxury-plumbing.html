@@ -1110,9 +1110,15 @@
         }
         
         @media (max-width: 968px) {
+            #hero {
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+            }
+
             .nav-menu {
                 position: fixed;
-                top: 75px;
+                top: var(--spa-nav-offset, 88px);
                 left: -100%;
                 flex-direction: column;
                 background: rgba(10, 10, 10, 0.98);
@@ -1150,6 +1156,19 @@
                 margin-top: 3rem;
                 justify-content: center;
             }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-cta-group {
+                justify-content: center;
+            }
         }
         
         @media (max-width: 600px) {
@@ -1180,6 +1199,9 @@
             }
         }
     </style>
+
+  <link rel="stylesheet" href="spa-mobile-base.css" />
+  <script src="spa-mobile-base.js" defer></script>
 </head>
 <body>
     <!-- Navigation -->

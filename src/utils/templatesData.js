@@ -18,6 +18,7 @@ import imgRealEstateAgent from '../assets/images/real-estate-agent.png'
 import imgRealEstateAgentProfile from '../assets/images/real-estate-agent-profile.png'
 import imgPizzeriaDemo from '../assets/images/pizzeria-demo.png'
 import imgHomeBakeryDemo from '../assets/images/home-bakery-demo.png'
+import imgSmallBatchCoffeeDemo from '../assets/images/small-batch-coffee-demo.png'
 import imgLocalHandymanDemo from '../assets/images/local-handyman-demo.png'
 import imgMobileMechanicDemo from '../assets/images/mobile-mechanic-demo.png'
 import imgSnowRemoval from '../assets/images/snow-removal.png'
@@ -257,6 +258,24 @@ export const templates = [
     recommended: true,
   },
   {
+    id: 'small-batch-coffee-demo',
+    title: 'Small-Batch Coffee Roaster',
+    category: 'Business Templates',
+    filterCategory: 'Business',
+    tags: ['Business', 'Coffee', 'Food', 'Pre-order', 'Canada'],
+    shortDescription:
+      'Editorial scrolly for micro-roasters — five bean-to-cup PNG cutouts, color-chapter scroll, roast-day pre-order form, and Canada-wide copy built for Instagram reels.',
+    thumbnail: imgSmallBatchCoffeeDemo,
+    thumbnailObjectPosition: 'center 42%',
+    demoUrl: `${BASE}templates/business/small-batch-coffee-demo/`,
+    clientExampleSlug: 'small-batch-coffee-demo',
+    clientExampleUrl: `${BASE}sites/small-batch-coffee-demo/`,
+    type: 'spa-html',
+    popularity: 98,
+    createdAt: '2026-12-08',
+    recommended: true,
+  },
+  {
     id: 'fitness-trainer',
     title: 'Personal Fitness Trainer',
     category: 'Business Templates',
@@ -429,8 +448,8 @@ export const templates = [
 /** Top three “Recommended picks” on /templates — order is explicit, not sort-derived */
 export const recommendedHighlightIds = [
   'student-backpack-demo',
+  'small-batch-coffee-demo',
   'local-handyman-demo',
-  'mobile-mechanic-demo',
 ]
 
 export function getTemplateById(id) {

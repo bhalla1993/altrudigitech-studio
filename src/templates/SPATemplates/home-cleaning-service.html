@@ -1066,6 +1066,9 @@
             }
         }
     </style>
+
+  <link rel="stylesheet" href="spa-mobile-base.css" />
+  <script src="spa-mobile-base.js" defer></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -1467,10 +1470,15 @@
                     <h3 class="service-area-title">Service Coverage Area</h3>
                     <p class="service-area-text">We proudly serve the entire Bay Area with professional cleaning services. Same-day availability in most locations.</p>
                     
-                    <div class="map-placeholder">
-                        <i class="fas fa-map-marked-alt"></i>
-                        <p><strong>Interactive Map</strong></p>
-                        <p>Bay Area Coverage</p>
+                    <div class="service-area-map">
+                        <div class="service-area-map__head">
+                            <h3>Bay Area coverage</h3>
+                            <p>Demo service-area map</p>
+                        </div>
+                        <div class="map-embed">
+                            <iframe title="Home cleaning — San Francisco Bay demo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=San+Francisco,+CA&amp;hl=en&amp;z=10&amp;output=embed"></iframe>
+                        </div>
+                        <p class="map-swap-note">Swap embed for your real coverage map or office address.</p>
                     </div>
                     
                     <ul class="coverage-list">

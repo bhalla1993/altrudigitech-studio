@@ -190,6 +190,8 @@
       align-items: center;
       position: relative;
       overflow: hidden;
+      background: linear-gradient(165deg, #0b1220 0%, #132337 50%, #1a3352 100%);
+      color: #f1f5f9;
     }
 
     .hero::before {
@@ -237,7 +239,7 @@
     }
 
     .hero-subtitle {
-      color: var(--text-muted);
+      color: #cbd5e1;
       max-width: 520px;
       margin-bottom: 24px;
       font-size: 0.95rem;
@@ -261,9 +263,17 @@
       color: var(--text-muted);
     }
 
+    .hero .hero-meta-label {
+      color: #94a3b8;
+    }
+
     .hero-meta-value {
       font-size: 1rem;
       font-weight: 600;
+    }
+
+    .hero .hero-meta-value {
+      color: #f8fafc;
     }
 
     .btn-row {
@@ -308,6 +318,17 @@
     .btn-ghost:hover {
       background: rgba(15, 23, 34, 0.8);
       transform: translateY(-1px);
+    }
+
+    .hero .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+    }
+
+    .hero .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #ffffff;
     }
 
     .hero-media {
@@ -720,18 +741,95 @@
       font-size: 0.8rem;
     }
 
-    .map-placeholder {
-      margin-top: 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(209, 213, 219, 0.9);
+    .service-area-map {
+      margin-top: 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(209, 213, 219, 0.95);
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
       overflow: hidden;
-      background: #ffffff;
-      height: 180px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .service-area-map__head {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid rgba(209, 213, 219, 0.7);
+    }
+
+  .service-area-map__head h3 {
+      font-family: "Rajdhani", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .service-area-map__head p {
+      font-size: 0.82rem;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    .map-embed {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      min-height: 200px;
+      max-height: 280px;
+      background: #dbeafe;
+    }
+
+    .map-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .coverage-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px 10px;
+    }
+
+    .coverage-chips span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(31, 155, 255, 0.1);
+      color: #1e40af;
+      border: 1px solid rgba(31, 155, 255, 0.25);
+    }
+
+    .map-directions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 14px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .map-directions:hover {
+      text-decoration: underline;
+    }
+
+    .map-swap-note {
+      margin: 0;
+      padding: 10px 14px 12px;
+      font-size: 0.72rem;
+      line-height: 1.45;
+      color: #6b7280;
+      border-top: 1px dashed rgba(209, 213, 219, 0.9);
+      background: rgba(241, 245, 249, 0.85);
     }
 
     /* Footer */
@@ -926,23 +1024,15 @@
       .form-row {
         grid-template-columns: minmax(0, 1fr);
       }
-
-      header {
-        height: auto;
-      }
-
-      .nav-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding: 8px 0;
-      }
     }
   </style>
+
+  <link rel="stylesheet" href="spa-mobile-base.css" />
+  <script src="spa-mobile-base.js" defer></script>
 </head>
 <body>
   <!-- Header -->
-  <header>
+  <header data-spa-drawer-nav>
     <div class="container nav-inner">
       <div class="logo">
         <div class="logo-mark">
@@ -1361,8 +1451,39 @@
             No heat or no cooling? Call the emergency line for fastest response.
           </div>
 
-          <div class="map-placeholder">
-            Service area map placeholder – embed your preferred map here.
+          <div class="service-area-map" aria-label="Service area preview">
+            <div class="service-area-map__head">
+              <h3>Where we work</h3>
+              <p>Example map — Durham Region &amp; surrounding GTA (swap for your address or zone)</p>
+            </div>
+            <div class="map-embed">
+              <iframe
+                title="PolarFlow HVAC — Durham Region service area (demo map)"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Oshawa,+ON,+Canada&amp;hl=en&amp;z=10&amp;output=embed"
+              ></iframe>
+            </div>
+            <div class="coverage-chips">
+              <span>Oshawa</span>
+              <span>Whitby</span>
+              <span>Ajax</span>
+              <span>Pickering</span>
+              <span>Courtice</span>
+              <span>Bowmanville</span>
+            </div>
+            <a
+              class="map-directions"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Oshawa,+ON,+Canada"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>
+              Open in Google Maps
+            </a>
+            <p class="map-swap-note">
+              On your live site: replace the iframe <code>src</code> with your shop address or draw your service area in Google Maps → Share → Embed a map.
+            </p>
           </div>
         </div>
       </div>

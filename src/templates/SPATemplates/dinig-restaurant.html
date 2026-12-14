@@ -1063,6 +1063,7 @@
 
       .hero-media {
         order: -1;
+        margin-bottom: 1.5rem;
       }
     }
 
@@ -1103,23 +1104,15 @@
       .form-row {
         grid-template-columns: minmax(0, 1fr);
       }
-
-      header {
-        height: auto;
-      }
-
-      .nav-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding: 8px 0;
-      }
     }
   </style>
+
+  <link rel="stylesheet" href="spa-mobile-base.css" />
+  <script src="spa-mobile-base.js" defer></script>
 </head>
 <body>
   <!-- Header -->
-  <header>
+  <header data-spa-drawer-nav>
     <div class="container nav-inner">
       <div class="logo">
         <div class="logo-mark">
@@ -1521,8 +1514,16 @@
             Dress Code: Elevated evening attire
           </div>
 
-          <div class="map-placeholder">
-            Map placeholder – embed your preferred map here
+          <div class="service-area-map" aria-label="Restaurant location preview">
+            <div class="service-area-map__head">
+              <h3>27 Noir Lane</h3>
+              <p>Demo map — city-centre dining (swap embed)</p>
+            </div>
+            <div class="map-embed">
+              <iframe title="Noir and Gold — Toronto demo map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Toronto,+ON,+Canada&amp;hl=en&amp;z=13&amp;output=embed"></iframe>
+            </div>
+            <a class="map-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Toronto,+ON,+Canada" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-diamond-turn-right"></i> Open in Google Maps</a>
+            <p class="map-swap-note">Use Google Maps → Share → Embed for your real restaurant pin.</p>
           </div>
         </div>
       </div>

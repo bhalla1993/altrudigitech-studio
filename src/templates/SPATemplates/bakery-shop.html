@@ -1128,23 +1128,15 @@
       .form-row {
         grid-template-columns: minmax(0, 1fr);
       }
-
-      header {
-        height: auto;
-      }
-
-      .nav-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding: 8px 0;
-      }
     }
   </style>
+
+  <link rel="stylesheet" href="spa-mobile-base.css" />
+  <script src="spa-mobile-base.js" defer></script>
 </head>
 <body>
   <!-- Header -->
-  <header>
+  <header data-spa-drawer-nav class="spa-header-light">
     <div class="container nav-inner">
       <div class="logo">
         <div class="logo-mark">
@@ -1648,8 +1640,16 @@
             Open Daily: 7:00 AM – 4:00 PM · Closed Tuesdays
           </div>
 
-          <div class="map-placeholder">
-            Map placeholder – embed your preferred map here
+          <div class="service-area-map" aria-label="Bakery location preview">
+            <div class="service-area-map__head">
+              <h3>Pickup location</h3>
+              <p>Demo — GTA bakery pickup (swap for your kitchen address)</p>
+            </div>
+            <div class="map-embed">
+              <iframe title="Blush and Crumb — Mississauga demo map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Mississauga,+ON,+Canada&amp;hl=en&amp;z=12&amp;output=embed"></iframe>
+            </div>
+            <a class="map-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Mississauga,+ON,+Canada" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-diamond-turn-right"></i> Open in Google Maps</a>
+            <p class="map-swap-note">Replace with your home-kitchen or retail pickup address embed.</p>
           </div>
 
           <div class="fresh-badge">

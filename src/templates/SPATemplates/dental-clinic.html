@@ -775,23 +775,15 @@
       .form-row {
         grid-template-columns: minmax(0, 1fr);
       }
-
-      header {
-        height: auto;
-      }
-
-      .nav-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding: 8px 0;
-      }
     }
   </style>
+
+  <link rel="stylesheet" href="spa-mobile-base.css" />
+  <script src="spa-mobile-base.js" defer></script>
 </head>
 <body>
   <!-- Header -->
-  <header>
+  <header data-spa-drawer-nav class="spa-header-light">
     <div class="container nav-inner">
       <div class="logo">
         <div class="logo-icon">
@@ -1142,8 +1134,16 @@
               Mon–Fri: 8:00 AM – 6:00 PM · Sat: 9:00 AM – 1:00 PM
             </div>
 
-            <div class="map-placeholder">
-              Map placeholder – embed Google Maps here
+            <div class="service-area-map" aria-label="Clinic location preview">
+              <div class="service-area-map__head">
+                <h3>Visit the clinic</h3>
+                <p>Demo map — replace with your practice address</p>
+              </div>
+              <div class="map-embed">
+                <iframe title="Bright Smile Dental — Whitby ON demo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Whitby,+ON,+Canada&amp;hl=en&amp;z=13&amp;output=embed"></iframe>
+              </div>
+              <a class="map-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Whitby,+ON,+Canada" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-diamond-turn-right"></i> Open in Google Maps</a>
+              <p class="map-swap-note">Paste your Google Maps embed URL when the clinic goes live.</p>
             </div>
 
             <div class="social-row">
