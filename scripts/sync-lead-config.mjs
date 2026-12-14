@@ -61,11 +61,6 @@ const CLIENTS = [
     businessName: 'Local handyman (template demo)',
   },
   {
-    slug: 'small-batch-coffee-demo',
-    clientId: 'small-batch-coffee-demo',
-    businessName: 'Small-batch coffee roaster (template demo)',
-  },
-  {
     slug: 'student-backpack-demo',
     clientId: 'student-backpack-demo',
     businessName: 'Student backpack portfolio (premium showcase)',

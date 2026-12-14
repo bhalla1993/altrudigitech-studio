@@ -63,18 +63,6 @@ const hideChromeHandyman = `
   .hero-copy h1 { font-size: 2.15rem !important; }
 `
 
-const hideChromeCoffeeScrolly = `
-  .demo-ribbon, .site-nav, .progress-rail, .dock, .site-footer { display: none !important; }
-  body, html { overflow: hidden !important; height: 548px !important; }
-  .scroll-stage, .panel {
-    min-height: 548px !important;
-    height: 548px !important;
-  }
-  .panel { align-items: center !important; padding: 1rem 2rem 1rem 2.5rem !important; }
-  .panel-copy h2 { font-size: 2.85rem !important; }
-  .product-shot { width: 260px !important; }
-`
-
 /** Card crop (~2.2:1) — scale hero so headline is never clipped on the left */
 const backpackThumbnailFrame = `
   .wrap.hero {
@@ -154,13 +142,6 @@ const shots = [
     hide: hideChromeHandyman,
     anchor: '#top',
     id: 'local-handyman-demo',
-  },
-  {
-    name: 'small-batch-coffee-demo.png',
-    url: `${base}/sites/small-batch-coffee-demo/`,
-    hide: hideChromeCoffeeScrolly,
-    anchor: '#flavours',
-    id: 'small-batch-coffee-demo',
   },
   {
     name: 'student-backpack-demo.png',

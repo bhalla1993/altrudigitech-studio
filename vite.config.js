@@ -19,7 +19,6 @@ const TEMPLATE_DEMO_PATHS = {
   'home-bakery-demo': 'templates/business/home-bakery-demo',
   'mobile-mechanic-demo': 'templates/services/mobile-mechanic-demo',
   'local-handyman-demo': 'templates/services/local-handyman-demo',
-  'small-batch-coffee-demo': 'templates/business/small-batch-coffee-demo',
   'student-backpack-demo': 'templates/portfolio/student-backpack-demo',
 }
 

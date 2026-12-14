@@ -15,7 +15,6 @@ const TEMPLATE_DEMO_PATHS = {
   'home-bakery-demo': 'templates/business/home-bakery-demo',
   'mobile-mechanic-demo': 'templates/services/mobile-mechanic-demo',
   'local-handyman-demo': 'templates/services/local-handyman-demo',
-  'small-batch-coffee-demo': 'templates/business/small-batch-coffee-demo',
   'student-backpack-demo': 'templates/portfolio/student-backpack-demo',
 }
 
@@ -33,9 +32,16 @@ fs.mkdirSync(sitesOut, { recursive: true })
 
 const skipDirNames = new Set(['.github', 'node_modules'])
 
+/** In repo for local dev — omit from dist / Cloudflare until wired in TEMPLATE_DEMO_PATHS */
+const deploySkipSlugs = new Set(['small-batch-coffee-demo'])
+
 for (const slug of fs.readdirSync(clientsDir)) {
   if (slug.startsWith('_') || slug.startsWith('.')) continue
   if (skipDirNames.has(slug)) continue
+  if (deploySkipSlugs.has(slug)) {
+    console.log(`copy-client-sites: skip ${slug} (not published)`)
+    continue
+  }
 
   const src = path.join(clientsDir, slug)
   if (!fs.statSync(src).isDirectory()) continue

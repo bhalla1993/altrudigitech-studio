@@ -1,5 +1,7 @@
 # Client: small-batch-coffee-demo (studio template)
 
+**Status:** Work in progress — not wired into the marketing catalog or production deploy until ready.
+
 | Field | Value |
 | --- | --- |
 | **Slug** | `small-batch-coffee-demo` |
