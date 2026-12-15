@@ -159,7 +159,7 @@ export const templates = [
     shortDescription:
       'Ink-and-brass atelier for commission artists—3D work stage, sticky disciplines, about, client notes, process, and a private commission form (mobile-first).',
     thumbnail: imgKeepsakeArtistDemo,
-    thumbnailObjectPosition: 'center 35%',
+    thumbnailObjectPosition: 'center 42%',
     demoUrl: `${BASE}templates/portfolio/keepsake-artist-demo/`,
     clientExampleSlug: 'keepsake-artist-demo',
     clientExampleUrl: `${BASE}sites/keepsake-artist-demo/`,

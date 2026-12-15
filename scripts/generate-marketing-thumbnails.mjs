@@ -17,7 +17,7 @@ import { fileURLToPath } from 'url'
 
 const rootDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const outDir = path.join(rootDir, 'src', 'assets', 'images')
-const base = (process.env.THUMB_BASE || 'http://127.0.0.1:5173').replace(/\/$/, '')
+const base = (process.env.THUMB_BASE || 'http://localhost:5173').replace(/\/$/, '')
 
 /** Match card crop aspect (~2.2:1) — same dimensions as pizzeria card art */
 const VIEWPORT = { width: 1200, height: 548 }
@@ -99,6 +99,46 @@ const creativePortfolioThumbnailFrame = spaThumbnailBase + `
   .hero-shapes { opacity: 0.35 !important; }
 `
 
+/** Card crop (~2.2:1) — desktop hero grid, frozen deck, no chrome */
+const keepsakeThumbnailFrame = `
+  .progress, .top, .menu, .menu-btn, .float-cta, .marquee { display: none !important; }
+  body { padding: 0 !important; overflow: hidden !important; }
+  body.is-booted .dk,
+  body.is-booted .hero-copy > * {
+    opacity: 1 !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  body.is-booted .dk {
+    transform: translate(-50%, -50%) translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) translateZ(var(--z, 0px)) !important;
+  }
+  body.is-booted .hero-copy > * { transform: none !important; }
+  .dk-in { animation: none !important; }
+  .deck-inner { transform: none !important; }
+  .hero {
+    min-height: 548px !important;
+    height: 548px !important;
+    max-height: 548px !important;
+    padding: 2.75rem 2.5rem 1.25rem 3rem !important;
+    overflow: hidden !important;
+    display: grid !important;
+    grid-template-columns: 0.95fr 1.05fr !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+  }
+  .hero-copy { order: 1 !important; }
+  .deck { order: 2 !important; --deck-h: 460px !important; height: 460px !important; margin: 0 !important; }
+  .flourish { font-size: 20rem !important; right: 0 !important; top: -4% !important; }
+  .hero-name { margin: 0.35rem 0 0.55rem !important; }
+  .hero-name .script { font-size: 4.35rem !important; line-height: 0.92 !important; }
+  .hero-name .serif { font-size: 2.65rem !important; }
+  .hero-lede { font-size: 0.88rem !important; max-width: 19rem !important; margin: 0 !important; }
+  .hero-cta { margin-top: 0.85rem !important; }
+  .hero-cta .btn-ghost, .hero-meta { display: none !important; }
+  .hero-cta .btn-brass { min-height: 2.5rem !important; padding: 0.55rem 1rem !important; font-size: 0.64rem !important; }
+  .dk-label { display: none !important; }
+`
+
 const corporatePortfolioThumbnailFrame = spaThumbnailBase + `
   .mobile-menu-btn { display: none !important; }
   .main-content { margin-left: 280px !important; width: calc(100% - 280px) !important; }
@@ -155,10 +195,11 @@ const shots = [
   {
     name: 'keepsake-artist-demo.png',
     url: `${base}/sites/keepsake-artist-demo/`,
-    hide: `${hideChrome}\n.float-cta, .progress, .menu-btn { display: none !important; } body.show-float { padding-bottom: 0 !important; }`,
+    hide: hideChrome + keepsakeThumbnailFrame,
     anchor: '#top',
     id: 'keepsake-artist-demo',
-    settleMs: 400,
+    settleMs: 900,
+    bootHero: true,
   },
   {
     name: 'student-resume.png',
@@ -219,6 +260,10 @@ async function main() {
   for (const shot of queue) {
     await page.goto(shot.url, { waitUntil: 'networkidle', timeout: 60000 })
     if (shot.hide?.trim()) await page.addStyleTag({ content: shot.hide })
+    if (shot.bootHero) {
+      await page.evaluate(() => document.body.classList.add('is-booted'))
+      await page.waitForTimeout(350)
+    }
     if (shot.openBag) {
       await page.click('#open-bag', { force: true }).catch(() => {})
       await page.waitForTimeout(1100)
