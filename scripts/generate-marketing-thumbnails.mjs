@@ -99,10 +99,11 @@ const creativePortfolioThumbnailFrame = spaThumbnailBase + `
   .hero-shapes { opacity: 0.35 !important; }
 `
 
-/** Card crop (~2.2:1) — desktop hero grid, frozen deck, no chrome */
+/** Card crop (~2.2:1) — same desktop hero as live site (type + fanned deck), no scale clip */
 const keepsakeThumbnailFrame = `
-  .progress, .top, .menu, .menu-btn, .float-cta, .marquee { display: none !important; }
-  body { padding: 0 !important; overflow: hidden !important; }
+  .progress, .top, .menu, .menu-btn, .float-cta-shell, .marquee { display: none !important; }
+  main > *:not(.hero) { display: none !important; }
+  body { padding: 0 !important; margin: 0 !important; overflow: hidden !important; background: var(--ink) !important; }
   body.is-booted .dk,
   body.is-booted .hero-copy > * {
     opacity: 1 !important;
@@ -119,24 +120,27 @@ const keepsakeThumbnailFrame = `
     min-height: 548px !important;
     height: 548px !important;
     max-height: 548px !important;
-    padding: 2.75rem 2.5rem 1.25rem 3rem !important;
     overflow: hidden !important;
     display: grid !important;
-    grid-template-columns: 0.95fr 1.05fr !important;
+    grid-template-columns: 1fr 1.1fr !important;
     align-items: center !important;
-    gap: 1.5rem !important;
+    gap: 1.75rem !important;
+    padding: 2.35rem 2.25rem 1.5rem 3rem !important;
+    transform: none !important;
   }
   .hero-copy { order: 1 !important; }
-  .deck { order: 2 !important; --deck-h: 460px !important; height: 460px !important; margin: 0 !important; }
-  .flourish { font-size: 20rem !important; right: 0 !important; top: -4% !important; }
-  .hero-name { margin: 0.35rem 0 0.55rem !important; }
-  .hero-name .script { font-size: 4.35rem !important; line-height: 0.92 !important; }
-  .hero-name .serif { font-size: 2.65rem !important; }
-  .hero-lede { font-size: 0.88rem !important; max-width: 19rem !important; margin: 0 !important; }
-  .hero-cta { margin-top: 0.85rem !important; }
+  .deck { order: 2 !important; --deck-h: 400px !important; height: 400px !important; margin: 0 !important; }
+  .dk-1 { --w: 40%; }
+  .dk-2 { --w: 42%; --x: -58%; }
+  .dk-3 { --w: 42%; --x: 58%; }
+  .dk-4 { --w: 50%; }
+  .flourish { font-size: 22rem !important; right: 2% !important; top: 2% !important; opacity: 0.5 !important; }
+  .hero-name .script { font-size: 4.75rem !important; }
+  .hero-name .serif { font-size: 3rem !important; }
+  .hero-lede { font-size: 0.88rem !important; max-width: 20rem !important; }
   .hero-cta .btn-ghost, .hero-meta { display: none !important; }
-  .hero-cta .btn-brass { min-height: 2.5rem !important; padding: 0.55rem 1rem !important; font-size: 0.64rem !important; }
-  .dk-label { display: none !important; }
+  .dk-label { font-size: 0.58rem !important; padding: 0.4rem 0.55rem !important; }
+  .dk-label b { font-size: 0.74rem !important; }
 `
 
 const corporatePortfolioThumbnailFrame = spaThumbnailBase + `

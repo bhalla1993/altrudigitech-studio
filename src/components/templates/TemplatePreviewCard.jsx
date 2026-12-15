@@ -45,10 +45,10 @@ function TemplatePreviewCard({ template, index = 0, instant = false }) {
           width: '100%',
           height: 185,
           minHeight: 185,
-          objectFit: 'cover',
+          objectFit: template.thumbnailObjectFit ?? 'cover',
           objectPosition: template.thumbnailObjectPosition ?? 'top',
           display: 'block',
-          bgcolor: 'grey.100',
+          bgcolor: template.thumbnailBg ?? 'grey.100',
         }}
       />
       <CardContent>
