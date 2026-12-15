@@ -20,6 +20,7 @@ const TEMPLATE_DEMO_PATHS = {
   'mobile-mechanic-demo': 'templates/services/mobile-mechanic-demo',
   'local-handyman-demo': 'templates/services/local-handyman-demo',
   'student-backpack-demo': 'templates/portfolio/student-backpack-demo',
+  'keepsake-artist-demo': 'templates/portfolio/keepsake-artist-demo',
 }
 
 const MIME = {

@@ -153,6 +153,14 @@ const shots = [
     openBag: true,
   },
   {
+    name: 'keepsake-artist-demo.png',
+    url: `${base}/sites/keepsake-artist-demo/`,
+    hide: `${hideChrome}\n.float-cta, .progress, .menu-btn { display: none !important; } body.show-float { padding-bottom: 0 !important; }`,
+    anchor: '#top',
+    id: 'keepsake-artist-demo',
+    settleMs: 400,
+  },
+  {
     name: 'student-resume.png',
     url: `${base}/templates/spa/student-resume.html`,
     hide: studentResumeThumbnailFrame,

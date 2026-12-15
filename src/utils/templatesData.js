@@ -23,6 +23,7 @@ import imgMobileMechanicDemo from '../assets/images/mobile-mechanic-demo.png'
 import imgSnowRemoval from '../assets/images/snow-removal.png'
 import imgStudentResume from '../assets/images/student-resume.png'
 import imgStudentBackpackDemo from '../assets/images/student-backpack-demo.png'
+import imgKeepsakeArtistDemo from '../assets/images/keepsake-artist-demo.png'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -148,6 +149,25 @@ export const templates = [
     popularity: 86,
     createdAt: '2026-04-18',
     recommended: true,
+  },
+  {
+    id: 'keepsake-artist-demo',
+    title: 'Fine Art & Keepsake Artist',
+    category: 'Portfolio Templates',
+    filterCategory: 'Portfolio',
+    tags: ['Portfolio', 'Artist', 'Calligraphy', 'Commissions', 'Mobile-first'],
+    shortDescription:
+      'Ink-and-brass atelier for commission artists—3D work stage, sticky disciplines, about, client notes, process, and a private commission form (mobile-first).',
+    thumbnail: imgKeepsakeArtistDemo,
+    thumbnailObjectPosition: 'center 35%',
+    demoUrl: `${BASE}templates/portfolio/keepsake-artist-demo/`,
+    clientExampleSlug: 'keepsake-artist-demo',
+    clientExampleUrl: `${BASE}sites/keepsake-artist-demo/`,
+    type: 'spa-html',
+    popularity: 100,
+    createdAt: '2026-12-15',
+    recommended: true,
+    studioPick: true,
   },
 
   // ── Business ─────────────────────────────────────────────────────────────
@@ -428,9 +448,9 @@ export const templates = [
 
 /** Top three “Recommended picks” on /templates — order is explicit, not sort-derived */
 export const recommendedHighlightIds = [
+  'keepsake-artist-demo',
   'student-backpack-demo',
   'local-handyman-demo',
-  'mobile-mechanic-demo',
 ]
 
 export function getTemplateById(id) {

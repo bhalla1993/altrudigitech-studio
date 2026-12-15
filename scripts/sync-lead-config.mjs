@@ -65,6 +65,11 @@ const CLIENTS = [
     clientId: 'student-backpack-demo',
     businessName: 'Student backpack portfolio (premium showcase)',
   },
+  {
+    slug: 'keepsake-artist-demo',
+    clientId: 'keepsake-artist-demo',
+    businessName: 'Fine art & keepsake commissions (template demo)',
+  },
 ]
 
 function loadDevVars(filePath) {
