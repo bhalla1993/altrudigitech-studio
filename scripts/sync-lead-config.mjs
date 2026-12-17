@@ -70,6 +70,11 @@ const CLIENTS = [
     clientId: 'keepsake-artist-demo',
     businessName: 'Fine art & keepsake commissions (template demo)',
   },
+  {
+    slug: 'pracheenart',
+    clientId: 'pracheenart',
+    businessName: 'Pracheenart — calligraphy, engraving & watercolour (preview)',
+  },
 ]
 
 function loadDevVars(filePath) {
