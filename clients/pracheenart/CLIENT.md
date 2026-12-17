@@ -1,4 +1,6 @@
-# Client: Pracheenart (preview)
+# Client: Pracheen (preview)
+
+Business name **Pracheen** · artist **Prachee**. Repo slug / subdomain remain `pracheenart` (IG handle).
 
 | Field | Value |
 |-------|--------|

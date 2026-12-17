@@ -73,7 +73,7 @@ const CLIENTS = [
   {
     slug: 'pracheenart',
     clientId: 'pracheenart',
-    businessName: 'Pracheen Art — calligraphy, engraving & watercolour (preview)',
+    businessName: 'Pracheen — calligraphy, engraving & watercolour (preview)',
   },
 ]
 
