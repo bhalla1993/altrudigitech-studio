@@ -22,6 +22,7 @@ const TEMPLATE_DEMO_PATHS = {
   'student-backpack-demo': 'templates/portfolio/student-backpack-demo',
   'keepsake-artist-demo': 'templates/portfolio/keepsake-artist-demo',
   'financial-consultant-demo': 'templates/services/financial-consultant-demo',
+  'indian-grocery-demo': 'templates/business/indian-grocery-demo',
 }
 
 const MIME = {
