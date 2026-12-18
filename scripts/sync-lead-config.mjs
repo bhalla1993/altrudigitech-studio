@@ -41,9 +41,9 @@ const CLIENTS = [
     businessName: 'Shanaya — creator links',
   },
   {
-    slug: 'noreena-kanwal',
-    clientId: 'noreena-kanwal',
-    businessName: 'Noreena Kanwal — financial consultant (preview)',
+    slug: 'financial-consultant-demo',
+    clientId: 'internal-demo',
+    businessName: 'Canadian financial consultant (template demo)',
   },
   {
     slug: 'home-bakery-demo',
@@ -69,11 +69,6 @@ const CLIENTS = [
     slug: 'keepsake-artist-demo',
     clientId: 'keepsake-artist-demo',
     businessName: 'Fine art & keepsake commissions (template demo)',
-  },
-  {
-    slug: 'pracheenart',
-    clientId: 'pracheenart',
-    businessName: 'Pracheen Art — calligraphy, engraving & watercolour (preview)',
   },
 ]
 

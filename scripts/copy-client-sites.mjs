@@ -17,6 +17,7 @@ const TEMPLATE_DEMO_PATHS = {
   'local-handyman-demo': 'templates/services/local-handyman-demo',
   'student-backpack-demo': 'templates/portfolio/student-backpack-demo',
   'keepsake-artist-demo': 'templates/portfolio/keepsake-artist-demo',
+  'financial-consultant-demo': 'templates/services/financial-consultant-demo',
 }
 
 if (!fs.existsSync(clientsDir)) {
