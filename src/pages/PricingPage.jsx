@@ -19,6 +19,7 @@ import {
 import { motion } from 'framer-motion'
 import { Link as RouterLink } from 'react-router-dom'
 import Seo from '../components/common/Seo'
+import { capacityChipSx } from '../styles/pageLayout'
 import {
   brand,
   business,
@@ -55,7 +56,7 @@ function PricingPage() {
               One flat Starter package for local trades, small shops, and students. Pay once for your site on{' '}
               <strong>{brand.subdomainExample}</strong>—add upgrades only when you need them.
             </Typography>
-            <Chip label={capacityBadge} color="primary" variant="outlined" sx={{ width: 'fit-content', fontWeight: 600 }} />
+            <Chip label={capacityBadge} color="primary" variant="outlined" sx={capacityChipSx} />
             <Typography variant="body2" color="text.secondary" sx={{ fontStyle: 'italic' }}>
               {pricingFootnote}
             </Typography>
@@ -175,20 +176,56 @@ function PricingPage() {
             <CardContent>
               <Stack spacing={1.5}>
                 <Typography variant="h5">Add-ons</Typography>
-                <Table size="small">
+                <Stack spacing={1.25} sx={{ display: { xs: 'flex', md: 'none' } }}>
+                  {pricingAddOns.map((row) => (
+                    <Box
+                      key={row.name}
+                      sx={{
+                        p: 1.5,
+                        borderRadius: 2,
+                        border: '1px solid',
+                        borderColor: 'divider',
+                      }}
+                    >
+                      <Stack
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="flex-start"
+                        spacing={1}
+                        sx={{ mb: 0.75 }}
+                      >
+                        <Typography variant="subtitle2" sx={{ fontWeight: 600, pr: 0.5 }}>
+                          {row.name}
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          sx={{ fontWeight: 700, whiteSpace: 'nowrap', color: 'primary.main', flexShrink: 0 }}
+                        >
+                          {row.price}
+                        </Typography>
+                      </Stack>
+                      <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.45 }}>
+                        {row.detail}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Stack>
+                <Table size="small" sx={{ display: { xs: 'none', md: 'table' }, width: '100%' }}>
                   <TableHead>
                     <TableRow>
-                      <TableCell>Add-on</TableCell>
-                      <TableCell>Price</TableCell>
+                      <TableCell sx={{ width: '26%' }}>Add-on</TableCell>
+                      <TableCell sx={{ width: '12%' }}>Price</TableCell>
                       <TableCell>Notes</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
                     {pricingAddOns.map((row) => (
                       <TableRow key={row.name}>
-                        <TableCell>{row.name}</TableCell>
-                        <TableCell sx={{ fontWeight: 600, whiteSpace: 'nowrap' }}>{row.price}</TableCell>
-                        <TableCell sx={{ color: 'text.secondary' }}>{row.detail}</TableCell>
+                        <TableCell sx={{ verticalAlign: 'top', fontWeight: 600 }}>{row.name}</TableCell>
+                        <TableCell sx={{ fontWeight: 600, whiteSpace: 'nowrap', verticalAlign: 'top' }}>{row.price}</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', verticalAlign: 'top', whiteSpace: 'normal', lineHeight: 1.45 }}>
+                          {row.detail}
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>

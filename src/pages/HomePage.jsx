@@ -21,7 +21,7 @@ import StudioIntakeForm from '../components/forms/StudioIntakeForm'
 import LiveProjectCard from '../components/cards/LiveProjectCard'
 import HomeHeroTemplateMockup from '../components/home/HomeHeroTemplateMockup'
 import TemplatePreviewCard from '../components/templates/TemplatePreviewCard'
-import { gridSpacing, mobileSafeGridSx, sectionCardGridSx } from '../styles/pageLayout'
+import { capacityChipSx, gridSpacing, mobileSafeGridSx, sectionCardGridSx } from '../styles/pageLayout'
 import {
   brand,
   business,
@@ -304,7 +304,7 @@ function HomePage() {
                       {starterPackage.audience}
                     </Typography>
                   </Stack>
-                  <Chip label={capacityBadge} color="primary" variant="outlined" sx={{ fontWeight: 600 }} />
+                  <Chip label={capacityBadge} color="primary" variant="outlined" sx={capacityChipSx} />
                 </Stack>
                 <Typography variant="body2" color="text.secondary" sx={{ fontStyle: 'italic' }}>
                   {pricingFootnote}

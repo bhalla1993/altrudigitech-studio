@@ -29,6 +29,21 @@ export const mobileSafeGridSx = {
   maxWidth: '100%',
 }
 
+/** Capacity / scarcity chips — long labels wrap on narrow viewports. */
+export const capacityChipSx = {
+  fontWeight: 600,
+  width: 'fit-content',
+  maxWidth: '100%',
+  height: 'auto',
+  alignSelf: { xs: 'stretch', sm: 'flex-start' },
+  '& .MuiChip-label': {
+    whiteSpace: 'normal',
+    lineHeight: 1.35,
+    py: 0.75,
+    textAlign: 'left',
+  },
+}
+
 /** Section card rows — CSS grid avoids MUI Grid negative horizontal margins on mobile. */
 export function sectionCardGridSx(columnsMd, gap) {
   return {

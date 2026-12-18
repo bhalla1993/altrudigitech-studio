@@ -16,7 +16,7 @@ import {
 } from '@mui/material'
 import { useTheme } from '@mui/material/styles'
 import { useReducedMotion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link as RouterLink, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { pageGutterSx } from '../../styles/pageLayout'
 import { business, navItems } from '../../utils/siteData'
@@ -123,6 +123,7 @@ function AnimatedBrand({ reduceMotion }) {
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const pendingNavRef = useRef(null)
   const location = useLocation()
   const navigate = useNavigate()
   const { mode, toggleTheme } = useThemeMode()
@@ -130,21 +131,37 @@ function Header() {
 
   useEffect(() => {
     setOpen(false)
-
-    // Defensive cleanup for mobile browsers when modal transitions race route changes.
-    document.body.classList.remove('MuiModal-open')
-    document.body.style.removeProperty('overflow')
-    document.body.style.removeProperty('padding-right')
-    document.body.style.removeProperty('touch-action')
+    pendingNavRef.current = null
   }, [location.pathname])
 
-  const handleMobileNavigate = (path) => {
-    setOpen(false)
+  useEffect(() => {
+    if (open) return undefined
 
-    // Wait one frame so the drawer can start closing before navigating.
-    requestAnimationFrame(() => {
-      navigate(path)
+    // Defensive cleanup when the drawer is closed (avoids fighting an open modal).
+    const id = requestAnimationFrame(() => {
+      document.body.classList.remove('MuiModal-open')
+      document.body.style.removeProperty('overflow')
+      document.body.style.removeProperty('padding-right')
+      document.body.style.removeProperty('touch-action')
     })
+    return () => cancelAnimationFrame(id)
+  }, [open, location.pathname])
+
+  const handleMobileNavigate = (path) => {
+    const [pathname] = path.split('#')
+    if (pathname === location.pathname && !path.includes('#')) {
+      setOpen(false)
+      return
+    }
+    pendingNavRef.current = path
+    setOpen(false)
+  }
+
+  const handleDrawerExited = () => {
+    const target = pendingNavRef.current
+    if (!target) return
+    pendingNavRef.current = null
+    navigate(target)
   }
 
   return (
@@ -212,7 +229,11 @@ function Header() {
             >
               {mode === 'dark' ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
             </IconButton>
-            <IconButton onClick={() => setOpen(true)} aria-label="Open navigation menu">
+            <IconButton
+              onClick={() => setOpen((wasOpen) => !wasOpen)}
+              aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={open}
+            >
               <MenuIcon />
             </IconButton>
           </Stack>
@@ -222,8 +243,12 @@ function Header() {
       <Drawer
         anchor="right"
         open={open}
-        onClose={() => setOpen(false)}
-        ModalProps={{ keepMounted: false, disableScrollLock: true }}
+        onClose={() => {
+          pendingNavRef.current = null
+          setOpen(false)
+        }}
+        ModalProps={{ keepMounted: false }}
+        SlideProps={{ onExited: handleDrawerExited }}
       >
         <Box role="navigation" sx={{ width: 260, p: 3 }}>
           <List sx={{ p: 0 }}>
