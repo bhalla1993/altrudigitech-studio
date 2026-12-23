@@ -120,7 +120,7 @@ function TemplatesPage() {
               Templates for Creators, Resumes, and Local Business
             </Typography>
             <Typography color="text.secondary" sx={{ maxWidth: 860 }}>
-              Browse customizable templates for creators, trades, shops, and resumes. Each design is a starting point for our $99 Starter—we tailor content after intake and payment.
+              Browse customizable templates for creators, trades, shops, and resumes. Each design is a starting point for our $99 Starter Hub—we tailor content and connect your booking or quote link after intake and payment.
             </Typography>
 
             <TextField

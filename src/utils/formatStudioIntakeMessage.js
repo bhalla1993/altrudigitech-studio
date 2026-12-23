@@ -26,6 +26,9 @@ const CRM_COLUMNS = [
   'packages',
   'legal_confirmed',
   'notes',
+  'customer_action',
+  'booking_link_status',
+  'booking_tool_url',
 ]
 
 function cell(value) {
@@ -93,6 +96,9 @@ export function buildStudioIntakeRow({ intentLabel, fields }) {
     packages: fields.packages,
     legal_confirmed: fields.legalConfirmed ? 'yes' : '',
     notes: fields.notes,
+    customer_action: fields.customerAction,
+    booking_link_status: fields.bookingLinkStatus,
+    booking_tool_url: fields.bookingToolUrl,
   }
 }
 
@@ -143,6 +149,9 @@ export function buildStudioIntakeEmailSections({ intentId, intentLabel, fields }
         row('Services offered', fields.services),
         row('About the business', fields.about),
         row('Color / style', fields.colorStyle),
+        row('Primary customer action', fields.customerAction),
+        row('Booking / form setup', fields.bookingLinkStatus),
+        row('Existing booking or form URL', fields.bookingToolUrl),
         row('Notes', fields.notes),
       ]),
     })

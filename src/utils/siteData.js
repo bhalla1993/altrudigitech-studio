@@ -29,13 +29,13 @@ export const business = {
   heroHeadline:
     'Professional one-page sites for trades, home businesses, students, and creators—built in Ontario, live in days.',
   heroAudience: 'Local trades, shops, student portfolios, and creator pages across Ontario and Canada.',
-  heroOfferLine: `$99 one-time Starter — launch fast on ${brand.subdomainExample} (included), then add your own .ca when you are ready ($49 setup).`,
+  heroOfferLine: `$99 one-time Starter Hub — your brand, booking or quote link set up on ${brand.subdomainExample} (included), then add your own .ca when you are ready ($49 setup).`,
   studioBadge: 'Canadian-Owned · Ontario-Based Studio',
   hostingClarifier: `Studio subdomain hosting on ${brand.subdomainExample} is included with no monthly fee from us (CAD). Custom .ca or .com is a $49 CAD setup add-on; annual registrar fees are paid by you directly (often about $15–25 CAD/yr).`,
   homeProofLine: 'Built for local businesses in Ontario—serving clients across Canada.',
-  shortDescription: `$99 one-time single-page sites for local trades, small shops, and students—live on ${brand.subdomainExample} with transparent add-ons.`,
+  shortDescription: `$99 one-time branded hubs for local trades, small shops, and students—booking or quote tools connected on ${brand.subdomainExample}; transparent add-ons.`,
   defaultMetaDescription:
-    'Professional single-page websites for trades, shops, and students in Ontario and Canada—$99 one-time Starter, no monthly builder fees on your studio subdomain.',
+    'Branded one-link websites for Ontario trades, shops, and students—$99 Starter includes done-for-you booking or intake setup on free tools you own. No monthly site fees on your studio subdomain.',
   email: brand.helloEmail,
   /** Pin / contact card — remote studio, no street address */
   location: 'Based in Ontario, Canada',
@@ -61,7 +61,7 @@ export const pageSeo = {
   home: business.defaultMetaDescription,
   about: `${brand.legalName} builds $99 single-page sites for Ontario trades, shops, and students—serving clients across Canada on ${brand.domain}.`,
   services: `${brand.legalName} $99 Starter sites, domain and handover add-ons, and custom web apps for small businesses in Ontario and Canada.`,
-  pricing: `${brand.shortName} $99 Starter site one-time in CAD. Clear included / not-included scope; no monthly site fees from us on your studio subdomain.`,
+  pricing: `${brand.shortName} $99 Starter Hub one-time in CAD—included booking or quote link setup on your Square, Calendly, Cal.com, or Tally account. No monthly site fees on your studio subdomain.`,
   templates: `Browse trade, shop, and resume templates included in the ${brand.shortName} $99 Starter package.`,
   liveProjects: `Client sites and Studio Lab products from ${brand.legalName}, including SparkShots, LocalTopSpot, and template-based launches.`,
   portfolio: `Client work and live demos are on Live Projects—real sites built by ${brand.legalName}.`,
@@ -81,10 +81,15 @@ export const navItems = [
 
 export const serviceItems = [
   {
-    title: '$99 Starter Site',
+    title: '$99 Starter Hub',
     description:
-      'One scrolling page for your business or profile—Hero, Services, About, Contact—personalized from our templates.',
-    features: ['Studio subdomain hosting', 'One lead form', '1 pre-launch revision', '3 months of minor monthly updates'],
+      'One scrolling branded page—services, hours, map, trust—and we connect your booking or quote tool (Square, Calendly, Cal.com, Tally, or site contact form).',
+    features: [
+      'Studio subdomain hosting',
+      'One booking / quote / contact path set up for you',
+      '1 pre-launch revision',
+      '3 months of minor monthly updates',
+    ],
     image:
       'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1200',
   },
@@ -123,7 +128,7 @@ export const capacityBadge = 'Currently accepting 3 new Starter builds this week
 /** Home hero trust chips — outcomes first; payment/refund detail stays on Pricing */
 export const heroTrustItems = [
   '$99 one-time (CAD)',
-  'Mobile-first — one link for Google & Instagram',
+  'One link — Google, Instagram & booking',
   'Real demos & client launches below',
 ]
 
@@ -131,7 +136,7 @@ export const heroTrustItems = [
 export const homeLaunchProof = {
   title: 'Launched for real businesses',
   subtitle:
-    'These are live sites and products we built—not template filler. Your Starter uses the same trade templates, with your name, services, and contact form.',
+    'These are live sites and products we built—not template filler. Your Starter uses the same trade templates, with your name, services, and book-or-contact flow.',
   durhamNote:
     'Durham-area trades on our $99 Starter can qualify for a featured listing on localtopspot.ca so homeowners in your city know who to call.',
 }
@@ -147,11 +152,11 @@ export const studentPromoNote =
 export const launchProcessSteps = [
   {
     title: 'Intake & payment',
-    detail: 'Complete the online intake and confirm payment—we align on your template and content.',
+    detail: 'Complete intake and confirm payment—we align on template, content, and your booking or quote link (or help you pick a free tool).',
   },
   {
     title: 'We build',
-    detail: 'We personalize your chosen template with the details you provide.',
+    detail: 'We personalize your template and wire your book-now or get-a-quote button—tested on mobile.',
   },
   {
     title: 'Review & launch',
@@ -163,16 +168,18 @@ export const paymentRefundPolicy =
   'Payment is required before we start your build. One batched pre-launch revision round is included. Builds are non-refundable once work has begun; a full refund is available only if you cancel before we start building.'
 
 export const starterPackage = {
-  name: '$99 Starter Site',
+  name: '$99 Starter Hub',
   price: '$99',
   priceNote: 'one-time (CAD)',
-  audience: 'Local trades, small shops, and students who want one professional link—no monthly builder fees from us on your studio subdomain.',
+  audience:
+    'Local trades, small shops, and students who want one professional link—with booking or quote setup on tools you own. No monthly site fees from us on your studio subdomain.',
   features: [
-    'One mobile-friendly single scrolling page (Hero, Services, About, Contact)',
+    'One mobile-friendly branded scrolling page (Hero, Services, About, Contact)',
     'Template-based build with your name, colours, and text',
     `Live on ${brand.subdomainExample} — no monthly site hosting fee from AltruDigiTech`,
     'Stock images until you provide your own (with attribution where required)',
-    'One contact / lead form on your live site',
+    'One primary customer action wired for you—online booking, quote/intake form (Square, Calendly, Cal.com, Tally), or site contact form',
+    'Google Maps / hours / click-to-call so customers find you without DMs',
     'One batched pre-launch revision round',
     'Minor text updates in months 1–3 per Pricing (~15 min or ~50 words/month)',
   ],
@@ -182,14 +189,15 @@ export const starterIncluded = [
   'Single scrolling page (four sections)',
   'Mobile-first layout',
   'Studio subdomain hosting (no monthly fee from us)',
-  'One lead / contact form',
+  'One booking, quote, or contact path (your free tool account—we connect link or embed)',
   'One batched pre-launch revision',
   '3 months of included minor monthly tweaks (~15 min or ~50 words)',
 ]
 
 export const starterNotIncluded = [
   'Custom domain (add-on $49 CAD; registrar fees paid by you)',
-  'Multi-page sites, booking, or e-commerce',
+  'Multi-page sites or e-commerce checkout',
+  'Second booking tool, ongoing calendar management, or staff scheduling on your behalf',
   'Unlimited revisions or full rebrand',
   'Copywriting from scratch',
   'Code handover (add-on $129 CAD)',
@@ -200,6 +208,12 @@ export const starterNotIncluded = [
 export const starterHomeNotIncluded = starterNotIncluded.slice(0, 5)
 
 export const pricingAddOns = [
+  {
+    name: 'Guided booking / tool setup',
+    price: '$35',
+    detail:
+      'Optional 30-minute live screen-share (capped): we walk you through setting up services, hours, and calendar sync in Square, Cal.com, or Tally while you keep full account control. Website link/embed is still included in the $99 Starter.',
+  },
   {
     name: 'Custom domain setup',
     price: '$49',
@@ -214,7 +228,8 @@ export const pricingAddOns = [
   {
     name: 'Site expansion',
     price: 'From $199',
-    detail: 'Scoped quote after intake—multi-page layouts, galleries, richer quote forms, and similar upgrades.',
+    detail:
+      'Scoped quote after intake—multi-page layouts, galleries, custom multi-step quote flows beyond a single Tally/embed, and similar upgrades.',
   },
   {
     name: 'Micro-task',
@@ -262,6 +277,10 @@ export const pricingFaqs = [
   {
     q: 'Why single-page?',
     a: 'One fast, shareable link works well for contractors and students. Expansions start at $199 if you need more pages later.',
+  },
+  {
+    q: 'Do you set up Square, Calendly, or booking for me?',
+    a: 'Your $99 Starter includes connecting one booking or quote tool you already use (or a new free account you create)—link or mobile-friendly embed on your page. We do not charge monthly software fees. Optional Guided booking / tool setup (+$35, 30 minutes) is a live screen-share if you want help configuring services and hours yourself.',
   },
   {
     q: 'Do students pay a different price?',

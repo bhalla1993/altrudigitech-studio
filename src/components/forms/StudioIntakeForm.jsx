@@ -34,7 +34,9 @@ import {
   generalTopicOptions,
   intakeIntents,
   legalConfirmationLabel,
+  starterBookingLinkOptions,
   starterColorOptions,
+  starterCustomerActionOptions,
   starterPackageOptions,
   starterPaymentOptions,
   starterTemplateOptions,
@@ -70,6 +72,9 @@ const emptyFields = () => ({
   goals: '',
   timeline: '',
   budget: '',
+  customerAction: '',
+  bookingLinkStatus: '',
+  bookingToolUrl: '',
 })
 
 function loadTurnstileScript() {
@@ -195,6 +200,10 @@ export default function StudioIntakeForm({ id = 'intake' }) {
         }
       }
       if (branchStepIndex === 1) {
+        if (!fields.customerAction || !fields.bookingLinkStatus) {
+          setStepError('Select how customers should book or contact you, and your booking-tool status.')
+          return false
+        }
         if (!fields.city.trim() || !fields.template || !fields.services.trim() || !fields.colorStyle) {
           setStepError('City, template, services, and colour/style are required.')
           return false
@@ -412,6 +421,43 @@ export default function StudioIntakeForm({ id = 'intake' }) {
               value={fields.city}
               onChange={(e) => patchFields({ city: e.target.value })}
               size="small"
+            />
+            <FormControl size="small" required>
+              <InputLabel>Primary customer action</InputLabel>
+              <Select
+                label="Primary customer action"
+                value={fields.customerAction}
+                onChange={(e) => patchFields({ customerAction: e.target.value })}
+              >
+                {starterCustomerActionOptions.map((opt) => (
+                  <MenuItem key={opt} value={opt}>
+                    {opt}
+                  </MenuItem>
+                ))}
+              </Select>
+              <FormHelperText>Included in $99—we connect your free tool or site contact form.</FormHelperText>
+            </FormControl>
+            <FormControl size="small" required>
+              <InputLabel>Booking / form setup</InputLabel>
+              <Select
+                label="Booking / form setup"
+                value={fields.bookingLinkStatus}
+                onChange={(e) => patchFields({ bookingLinkStatus: e.target.value })}
+              >
+                {starterBookingLinkOptions.map((opt) => (
+                  <MenuItem key={opt} value={opt}>
+                    {opt}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <TextField
+              label="Booking or form link (if you have one now)"
+              value={fields.bookingToolUrl}
+              onChange={(e) => patchFields({ bookingToolUrl: e.target.value })}
+              size="small"
+              placeholder="https://…"
+              helperText="Optional—send after payment if you are still setting up."
             />
             <FormControl size="small" required>
               <InputLabel>Template choice</InputLabel>

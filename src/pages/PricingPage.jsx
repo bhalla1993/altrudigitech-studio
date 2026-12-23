@@ -53,8 +53,8 @@ function PricingPage() {
               Simple, Transparent Pricing
             </Typography>
             <Typography color="text.secondary" sx={{ maxWidth: 860 }}>
-              One flat Starter package for local trades, small shops, and students. Pay once for your site on{' '}
-              <strong>{brand.subdomainExample}</strong>—add upgrades only when you need them.
+              One flat Starter Hub for local trades, small shops, and students—branded page plus booking or quote setup on tools you own. Pay once on{' '}
+              <strong>{brand.subdomainExample}</strong>; add upgrades only when you need them.
             </Typography>
             <Chip label={capacityBadge} color="primary" variant="outlined" sx={capacityChipSx} />
             <Typography variant="body2" color="text.secondary" sx={{ fontStyle: 'italic' }}>

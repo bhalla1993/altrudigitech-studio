@@ -129,8 +129,8 @@ function AboutPage() {
                               </Typography>
                             </Stack>
                             <Typography color="text.secondary">
-                              Our $99 Starter is a single scrolling page—Hero, Services, About, Contact—hosted on{' '}
-                              {brand.subdomainExample} with ongoing free subdomain hosting.
+                              Our $99 Starter Hub is a single scrolling page—services, hours, map, and book-or-contact—hosted on{' '}
+                              {brand.subdomainExample} with ongoing free subdomain hosting. We connect your Square, Calendly, Cal.com, Tally, or contact form.
                             </Typography>
                           </Stack>
                         </Grid>
@@ -229,7 +229,7 @@ function AboutPage() {
                         <Typography variant="h5">What You Get</Typography>
                       </Stack>
                       <Typography color="text.secondary">
-                        Every Starter includes mobile layout, one lead form, stock imagery until you send photos, and a share-ready URL you can put on cards, email signatures, and Google Business Profile.
+                        Every Starter includes mobile layout, one wired booking or quote path (or contact form), stock imagery until you send photos, and a share-ready URL for Google, Instagram, and your Google Business Profile.
                       </Typography>
                     </Stack>
                   </CardContent>

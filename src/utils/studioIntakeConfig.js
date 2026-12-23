@@ -69,6 +69,7 @@ export const customBudgetOptions = [
 
 export const generalTopicOptions = [
   'Pricing & $99 Starter package',
+  'Booking / Square / Calendly / quote forms',
   'Templates — which design to pick',
   'Timeline — how fast can you launch?',
   'Domains & hosting (subdomain vs .ca)',
@@ -76,6 +77,21 @@ export const generalTopicOptions = [
   'Student pricing / STUDENT20',
   'Partnership or other',
   'Other',
+]
+
+/** Primary customer action on the Starter site */
+export const starterCustomerActionOptions = [
+  'Online appointments (barber, salon, tutor, cleaner)',
+  'Quote / intake form with photos (detailer, contractor, mechanic)',
+  'Contact form only (no booking yet)',
+  'Not sure — recommend for my business',
+]
+
+/** Booking tool readiness */
+export const starterBookingLinkOptions = [
+  'I already have a booking or form link (Square, Calendly, Cal.com, Tally, etc.)',
+  'I will create a free account and send my public link after payment',
+  'I want the optional $35 guided setup session (30 min screen-share)',
 ]
 
 export const starterTemplateOptions = [
@@ -120,6 +136,7 @@ export const starterPaymentOptions = [
 
 export const starterPackageOptions = [
   'Starter Site — $99 CAD (required)',
+  'Guided booking / tool setup — $35 CAD (optional 30 min screen-share)',
   'Custom domain setup — $49 CAD (add-on; discuss before billing)',
   'Code & Asset Handover — $129 CAD (optional; not needed for launch)',
   'LocalTopSpot featured listing — free bonus for eligible Ontario contractors (manual eligibility)',
