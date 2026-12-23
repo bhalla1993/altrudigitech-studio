@@ -8,6 +8,7 @@ import {
   CardContent,
   Chip,
   Grid,
+  Link,
   Stack,
   Table,
   TableBody,
@@ -31,7 +32,8 @@ import {
   pricingAddOnsFooter,
   pricingFaqs,
   pricingFootnote,
-  starterIncluded,
+  pricingPageIntro,
+  starterClientProvidesChecklist,
   starterNotIncluded,
   starterPackage,
   studentPromoNote,
@@ -53,8 +55,7 @@ function PricingPage() {
               Simple, Transparent Pricing
             </Typography>
             <Typography color="text.secondary" sx={{ maxWidth: 860 }}>
-              One flat Starter Hub for local trades, small shops, and students—branded page plus booking or quote setup on tools you own. Pay once on{' '}
-              <strong>{brand.subdomainExample}</strong>; add upgrades only when you need them.
+              {pricingPageIntro}
             </Typography>
             <Chip label={capacityBadge} color="primary" variant="outlined" sx={capacityChipSx} />
             <Typography variant="body2" color="text.secondary" sx={{ fontStyle: 'italic' }}>
@@ -137,12 +138,12 @@ function PricingPage() {
                 <Card sx={{ height: '100%' }}>
                   <CardContent>
                     <Typography variant="h6" gutterBottom>
-                      Included
+                      Not included (add-ons where noted)
                     </Typography>
                     <Stack spacing={0.6}>
-                      {starterIncluded.map((item) => (
+                      {starterNotIncluded.map((item) => (
                         <Stack key={item} direction="row" spacing={0.7} alignItems="flex-start">
-                          <CheckCircleOutlineIcon sx={{ color: 'primary.main', fontSize: 18, mt: 0.1 }} />
+                          <CancelOutlinedIcon sx={{ color: 'text.disabled', fontSize: 18, mt: 0.1 }} />
                           <Typography variant="body2" color="text.secondary">
                             {item}
                           </Typography>
@@ -154,16 +155,16 @@ function PricingPage() {
                 <Card sx={{ height: '100%' }}>
                   <CardContent>
                     <Typography variant="h6" gutterBottom>
-                      Not included
+                      What you provide (~5 minutes)
                     </Typography>
-                    <Stack spacing={0.6}>
-                      {starterNotIncluded.map((item) => (
-                        <Stack key={item} direction="row" spacing={0.7} alignItems="flex-start">
-                          <CancelOutlinedIcon sx={{ color: 'text.disabled', fontSize: 18, mt: 0.1 }} />
-                          <Typography variant="body2" color="text.secondary">
-                            {item}
-                          </Typography>
-                        </Stack>
+                    <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                      After intake and payment—we send a short checklist if you need it.
+                    </Typography>
+                    <Stack spacing={0.6} component="ul" sx={{ m: 0, pl: 2.2 }}>
+                      {starterClientProvidesChecklist.map((item) => (
+                        <Typography key={item} component="li" variant="body2" color="text.secondary">
+                          {item}
+                        </Typography>
                       ))}
                     </Stack>
                   </CardContent>
@@ -288,6 +289,17 @@ function PricingPage() {
                 <Typography color="text.secondary">
                   Dashboards, internal tools, CRM systems, and automation projects are quoted after a discovery call—not part of the
                   $99 Starter.
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  See our{' '}
+                  <Link component={RouterLink} to="/live-projects" underline="hover">
+                    Studio Lab &amp; live projects
+                  </Link>{' '}
+                  for software we have shipped—e.g.{' '}
+                  <Link href="https://localtopspot.ca" target="_blank" rel="noopener noreferrer" underline="hover">
+                    LocalTopSpot
+                  </Link>{' '}
+                  for Durham homeowners.
                 </Typography>
                 <Button component={RouterLink} to="/contact#intake" variant="contained" sx={{ alignSelf: 'flex-start' }}>
                   Request a Quote

@@ -167,6 +167,19 @@ export const launchProcessSteps = [
 export const paymentRefundPolicy =
   'Payment is required before we start your build. One batched pre-launch revision round is included. Builds are non-refundable once work has begun; a full refund is available only if you cancel before we start building.'
 
+/** Pricing page hero — hosting/subdomain details live in hostingClarifier + package card */
+export const pricingPageIntro =
+  'One flat Starter Hub for local trades, small shops, and students—branded page plus booking or quote setup on tools you own.'
+
+/** Pricing sidebar — what clients send after intake / payment */
+export const starterClientProvidesChecklist = [
+  'Business name, city, phone, and public contact email',
+  'Hours and 3–5 services (with prices if you list them)',
+  'Booking or form link—or note if you will create a free Square, Cal.com, or Tally account after payment',
+  'Logo or photos if you have them (stock is fine until you send assets)',
+  'Template choice from our gallery—or ask us to recommend one',
+]
+
 export const starterPackage = {
   name: '$99 Starter Hub',
   price: '$99',
@@ -174,14 +187,12 @@ export const starterPackage = {
   audience:
     'Local trades, small shops, and students who want one professional link—with booking or quote setup on tools you own. No monthly site fees from us on your studio subdomain.',
   features: [
-    'One mobile-friendly branded scrolling page (Hero, Services, About, Contact)',
-    'Template-based build with your name, colours, and text',
+    'Mobile-friendly branded one-page site (Hero, Services, About, Contact)',
+    'Template personalized with your name, colours, and services',
     `Live on ${brand.subdomainExample} — no monthly site hosting fee from AltruDigiTech`,
-    'Stock images until you provide your own (with attribution where required)',
-    'One primary customer action wired for you—online booking, quote/intake form (Square, Calendly, Cal.com, Tally), or site contact form',
-    'Google Maps / hours / click-to-call so customers find you without DMs',
-    'One batched pre-launch revision round',
-    'Minor text updates in months 1–3 per Pricing (~15 min or ~50 words/month)',
+    'One booking, quote, or contact path connected (Square, Calendly, Cal.com, Tally, or site form)',
+    'Google Maps, hours, and click-to-call',
+    'One pre-launch revision plus minor text updates in months 1–3 (~15 min or ~50 words/month)',
   ],
 }
 
@@ -212,7 +223,7 @@ export const pricingAddOns = [
     name: 'Guided booking / tool setup',
     price: '$35',
     detail:
-      'Optional 30-minute live screen-share (capped): we walk you through setting up services, hours, and calendar sync in Square, Cal.com, or Tally while you keep full account control. Website link/embed is still included in the $99 Starter.',
+      'Optional 30-minute live screen-share (capped): we walk you through setting up services, hours, and calendar sync in Square, Cal.com, or Tally while you keep full account control.',
   },
   {
     name: 'Custom domain setup',
