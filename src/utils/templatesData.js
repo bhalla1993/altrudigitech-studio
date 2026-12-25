@@ -24,6 +24,7 @@ import imgSnowRemoval from '../assets/images/snow-removal.png'
 import imgStudentResume from '../assets/images/student-resume.png'
 import imgStudentBackpackDemo from '../assets/images/student-backpack-demo.png'
 import imgKeepsakeArtistDemo from '../assets/images/keepsake-artist-demo.png'
+import imgSalonStudioDemo from '../assets/images/salon-studio-demo.png'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -259,6 +260,24 @@ export const templates = [
     popularity: 71,
     createdAt: '2026-04-16',
     recommended: false,
+  },
+  {
+    id: 'salon-studio-demo',
+    title: 'Salon & Nail Studio',
+    category: 'Business Templates',
+    filterCategory: 'Business',
+    tags: ['Business', 'Salon', 'Nails', 'Booking', 'Beauty'],
+    shortDescription:
+      'Editorial salon layout—service menu, mock online booking for Reels, team cards, gallery, and contact. Starter Hub wires your Square or Cal.com link.',
+    thumbnail: imgSalonStudioDemo,
+    thumbnailObjectPosition: 'center 42%',
+    demoUrl: `${BASE}templates/business/salon-studio-demo/`,
+    clientExampleSlug: 'salon-studio-demo',
+    clientExampleUrl: `${BASE}sites/salon-studio-demo/`,
+    type: 'spa-html',
+    popularity: 101,
+    createdAt: '2026-12-23',
+    recommended: true,
   },
   {
     id: 'home-bakery-demo',

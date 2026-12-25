@@ -23,6 +23,7 @@ const TEMPLATE_DEMO_PATHS = {
   'keepsake-artist-demo': 'templates/portfolio/keepsake-artist-demo',
   'financial-consultant-demo': 'templates/services/financial-consultant-demo',
   'indian-grocery-demo': 'templates/business/indian-grocery-demo',
+  'salon-studio-demo': 'templates/business/salon-studio-demo',
 }
 
 const MIME = {

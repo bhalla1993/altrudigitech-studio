@@ -36,6 +36,11 @@ const CLIENTS = [
     businessName: 'Local Pizzeria (template demo)',
   },
   {
+    slug: 'salon-studio-demo',
+    clientId: 'salon-studio-demo',
+    businessName: 'Salon & nail studio (template demo)',
+  },
+  {
     slug: 'shanaya',
     clientId: 'shanaya',
     businessName: 'Shanaya — creator links',

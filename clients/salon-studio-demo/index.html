@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-theme="atelier">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#eae5df" id="meta-theme-color" />
+  <meta name="description" content="Velvet Chair Studio — boutique hair, colour, nails, and brows in Toronto. Book a chair, view the menu, and visit the studio." />
+  <title>Velvet Chair Studio | Hair · Colour · Nails · Brows · Toronto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer onload="document.dispatchEvent(new Event('turnstile-loaded'))"></script>
+  <script src="assets/lead-form/lead-config.js"></script>
+  <style>
+    :root {
+      --ink-rgb: 26, 24, 22;
+      --accent-rgb: 146, 99, 90;
+      --glow-rgb: 255, 214, 188;
+      --ribbon-h: 0px;
+      --nav-h: 74px;
+      --scroll-offset: calc(var(--ribbon-h) + var(--nav-h));
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+      --pad: clamp(1.1rem, 3vw, 1.8rem);
+    }
+    /* Atelier — warm stone, charcoal, rose-bronze (default salon pro vibe) */
+    html[data-theme="atelier"] {
+      --mist: #eae5df;
+      --paper: #f4f0eb;
+      --paper-2: #d9d0c7;
+      --porcelain: #fffcfa;
+      --ink: #1a1816;
+      --ink-soft: #5a534c;
+      --copper: #92635a;
+      --copper-bright: #a8766c;
+      --slate: #252220;
+      --slate-mid: #36312e;
+      --champagne: #e8ddd2;
+      --steel: #736b63;
+      --wash: #f3ebe6;
+      --wash-2: #ebe0d8;
+      --line: rgba(var(--ink-rgb), 0.1);
+      --line-strong: rgba(var(--ink-rgb), 0.17);
+      --meta-theme: #eae5df;
+      --on-slate-rgb: 235, 228, 220;
+    }
+    /* Pearl — cool mist + copper + blue-slate (alternate) */
+    html[data-theme="pearl"] {
+      --ink-rgb: 20, 28, 40;
+      --accent-rgb: 181, 106, 56;
+      --glow-rgb: 255, 206, 150;
+      --mist: #e8edf3;
+      --paper: #f5f7fa;
+      --paper-2: #dce2eb;
+      --porcelain: #ffffff;
+      --ink: #141c28;
+      --ink-soft: #4a5868;
+      --copper: #b56a38;
+      --copper-bright: #cc7f4d;
+      --slate: #243041;
+      --slate-mid: #354558;
+      --champagne: #e4dcd0;
+      --steel: #5a6f86;
+      --wash: #f7f3ee;
+      --wash-2: #eef2f8;
+      --line: rgba(var(--ink-rgb), 0.11);
+      --line-strong: rgba(var(--ink-rgb), 0.2);
+      --meta-theme: #e8edf3;
+      --on-slate-rgb: 232, 237, 243;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--scroll-offset); }
+    body {
+      font-family: Outfit, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 8% 5%, rgba(var(--accent-rgb), 0.1), transparent 34%),
+        radial-gradient(circle at 94% 12%, rgba(var(--ink-rgb), 0.06), transparent 30%),
+        var(--mist);
+      color: var(--ink-soft);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--copper); text-decoration: none; }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--copper-bright); outline-offset: 3px; }
+    h1, h2, h3, .logo strong {
+      font-family: "Libre Caslon Display", Georgia, serif;
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    h1 { font-size: clamp(3.4rem, 9vw, 7.2rem); font-weight: 500; }
+    h2 { font-size: clamp(2.15rem, 4.8vw, 3.7rem); }
+    h3 { font-size: 1.45rem; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
+    section { padding: clamp(3.6rem, 8vw, 6.2rem) 0; }
+    .kicker {
+      font-family: Outfit, sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 0.7rem;
+    }
+    .lead { color: var(--ink-soft); font-size: 1.05rem; max-width: 36rem; }
+    .section-head { margin-bottom: 2.1rem; }
+    .section-head .lead { margin-top: 0.8rem; }
+
+    .chrome { position: sticky; top: 0; z-index: 1200; }
+    header {
+      position: relative;
+      height: var(--nav-h);
+      background: color-mix(in srgb, var(--mist) 92%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1180px; height: 100%; margin: 0 auto; padding: 0 var(--pad);
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo { color: var(--ink); display: flex; flex-direction: column; line-height: 1; }
+    .logo:hover { color: var(--ink); }
+    .logo strong { font-family: Outfit, sans-serif; font-size: 1.7rem; font-weight: 400; letter-spacing: 0.04em; }
+    .logo small { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); margin-top: 0.2rem; }
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; list-style: none; font-size: 0.84rem; font-weight: 600; }
+    .nav-links a { color: var(--ink); }
+    .nav-links a:hover, .nav-links a.is-on { color: var(--copper); }
+    .nav-cta {
+      background: var(--copper); color: #fff !important;
+      padding: 0.58rem 1.05rem; border-radius: 999px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .nav-cta:hover { background: var(--ink); color: #fff !important; }
+    .nav-toggle {
+      display: none; width: 44px; height: 44px; border: 1px solid var(--line-strong);
+      border-radius: 999px; background: var(--porcelain); cursor: pointer; position: relative;
+    }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+      display: block; width: 16px; height: 1.5px; background: var(--ink);
+      position: absolute; left: 13px; transition: transform 0.2s;
+    }
+    .nav-toggle span { top: 21px; }
+    .nav-toggle span::before, .nav-toggle span::after { content: ""; left: 0; }
+    .nav-toggle span::before { top: -5px; }
+    .nav-toggle span::after { top: 5px; }
+    body.nav-open .nav-toggle span { background: transparent; }
+    body.nav-open .nav-toggle span::before { top: 0; transform: rotate(45deg); }
+    body.nav-open .nav-toggle span::after { top: 0; transform: rotate(-45deg); }
+
+    .hero { padding: 1.4rem 0 0; overflow-x: clip; }
+    .hero-grid {
+      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: clamp(1.4rem, 4vw, 3rem);
+      align-items: end; min-height: min(78vh, 760px);
+    }
+    .hero-copy { padding: 1.5rem 0 2.4rem; }
+    .hero-copy h1 em {
+      display: block; font-style: italic; font-weight: 500; color: var(--copper);
+      font-size: 0.72em; letter-spacing: -0.02em;
+    }
+    .hero-copy .lead { margin: 1.1rem 0 1.5rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.9rem 1.35rem; border-radius: 999px; font: inherit; font-weight: 700;
+      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--copper); color: #fff; }
+    .btn-primary:hover { background: var(--slate); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+    .btn-ghost:hover { border-color: var(--copper); color: var(--copper); }
+    .hero-stage { position: relative; min-height: 34rem; }
+    .arch {
+      overflow: hidden; background: var(--paper-2);
+      border-radius: 999px 999px 18px 18px;
+    }
+    .arch img { width: 100%; height: 100%; object-fit: cover; }
+    .mirror {
+      position: absolute; right: 0; top: 0; width: min(78%, 420px); height: 92%; z-index: 1;
+      translate: 0 var(--py, 0px);
+    }
+    .arch-main {
+      position: relative; width: 100%; height: 100%;
+      box-shadow: 0 34px 80px rgba(var(--ink-rgb), 0.22);
+    }
+    .arch-main .slide {
+      position: absolute; inset: 0; opacity: 0;
+      transform: scale(1.14) translate(1.5%, 1%);
+      transition: opacity 1.3s var(--ease);
+    }
+    .arch-main .slide.is-on, .arch-main .slide.is-leaving { animation: kenburns 7.5s linear forwards; }
+    .arch-main .slide.is-on { opacity: 1; }
+    .arch-main::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(var(--ink-rgb), 0) 55%, rgba(var(--ink-rgb), 0.38) 100%);
+    }
+    @keyframes kenburns {
+      from { transform: scale(1.14) translate(1.5%, 1%); }
+      to { transform: scale(1) translate(0, 0); }
+    }
+    .arch-trace {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      overflow: visible; pointer-events: none; z-index: 2;
+    }
+    .arch-trace path { fill: none; stroke-linecap: round; }
+    .arch-trace .trace-line {
+      stroke: var(--copper); stroke-width: 2;
+      stroke-dasharray: 100; stroke-dashoffset: 100;
+      animation: trace-draw 2.2s var(--ease) 0.5s forwards;
+    }
+    .arch-trace .trace-spark {
+      stroke: #ffd9b8; stroke-width: 4;
+      stroke-dasharray: 7 93; stroke-dashoffset: 100;
+      filter: drop-shadow(0 0 6px rgba(255, 190, 140, 0.95));
+      opacity: 0;
+      animation: trace-spark 5s linear 2.6s infinite;
+    }
+    @keyframes trace-draw { to { stroke-dashoffset: 0; } }
+    @keyframes trace-spark {
+      0% { stroke-dashoffset: 100; opacity: 0; }
+      8% { opacity: 1; }
+      92% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .bulbs { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+    .bulb {
+      position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #fffaf0 0 30%, #f4d4ae 65%, #d9a777 100%);
+      box-shadow: 0 0 0 1.5px rgba(var(--accent-rgb), 0.55), 0 0 14px 4px rgba(255, 206, 150, 0.55);
+      transform: scale(0);
+      animation:
+        bulb-in 0.45s var(--ease) calc(0.9s + var(--i) * 55ms) forwards,
+        bulb-chase 2.6s ease-in-out calc(1.8s + var(--i) * 0.16s) infinite;
+    }
+    @keyframes bulb-in { to { transform: scale(1); } }
+    @keyframes bulb-chase {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 1.5px rgba(var(--accent-rgb), 0.55), 0 0 14px 4px rgba(255, 206, 150, 0.55); }
+      50% { opacity: 0.55; box-shadow: 0 0 0 1.5px rgba(var(--accent-rgb), 0.35), 0 0 4px 1px rgba(255, 206, 150, 0.25); }
+    }
+    .stage-bokeh { position: absolute; inset: -8% -6%; pointer-events: none; z-index: 0; }
+    .stage-bokeh span {
+      position: absolute; border-radius: 50%; filter: blur(var(--b, 18px)); opacity: 0.7;
+      background: radial-gradient(circle, var(--c, rgba(255, 214, 170, 0.9)), transparent 70%);
+      animation: bokeh-drift var(--t, 14s) ease-in-out infinite alternate;
+    }
+    .stage-bokeh span:nth-child(1) { width: 260px; height: 260px; right: 8%; top: 6%; --c: rgba(var(--accent-rgb), 0.42); --b: 30px; --t: 16s; }
+    .stage-bokeh span:nth-child(2) { width: 120px; height: 120px; right: 52%; top: 12%; --t: 11s; }
+    .stage-bokeh span:nth-child(3) { width: 180px; height: 180px; right: -4%; top: 58%; --c: rgba(255, 232, 205, 0.95); --t: 13s; }
+    .stage-bokeh span:nth-child(4) { width: 70px; height: 70px; right: 40%; top: 70%; --b: 10px; --t: 9s; }
+    .stage-bokeh span:nth-child(5) { width: 150px; height: 150px; right: 70%; top: 40%; --c: rgba(var(--ink-rgb), 0.08); --b: 26px; --t: 17s; }
+    .stage-bokeh span:nth-child(6) { width: 48px; height: 48px; right: 24%; top: -2%; --b: 6px; --t: 8s; }
+    @keyframes bokeh-drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-18px, 24px, 0) scale(1.15); }
+    }
+    .arch-side {
+      position: absolute; left: 0; bottom: 1.4rem; width: min(46%, 230px); height: 58%; z-index: 4;
+      border: 8px solid var(--paper); box-shadow: 0 22px 46px rgba(var(--ink-rgb), 0.18);
+      translate: 0 var(--py2, 0px);
+      opacity: 0; animation: rise-in 1s var(--ease) 0.7s forwards;
+    }
+    .arch-side img { animation: kenburns 12s ease-in-out infinite alternate; }
+    .hero-chip {
+      position: absolute; right: 1rem; bottom: 1.2rem; z-index: 5;
+      background: rgba(255, 255, 255, 0.94); color: var(--ink);
+      backdrop-filter: blur(10px);
+      padding: 0.8rem 1rem 0.9rem; border-radius: 18px; min-width: 12.5rem;
+      box-shadow: 0 18px 38px rgba(var(--ink-rgb), 0.18);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      opacity: 0; animation: rise-in 0.9s var(--ease) 1.2s forwards;
+    }
+    .hero-chip strong {
+      display: block; font-family: "Libre Caslon Display", serif; font-size: 1.45rem; font-weight: 500;
+      letter-spacing: -0.01em; text-transform: none; color: var(--copper); margin-top: 0.15rem;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+    .hero-chip strong.is-swap { opacity: 0; transform: translateY(6px); }
+    .chip-bar { display: block; height: 3px; margin-top: 0.6rem; border-radius: 3px; background: var(--paper-2); overflow: hidden; }
+    .chip-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--copper), var(--copper-bright)); }
+    .chip-bar i.is-run { animation: chip-fill var(--slide-ms, 5200ms) linear forwards; }
+    @keyframes chip-fill { to { width: 100%; } }
+    .hero-live {
+      position: absolute; left: 0; top: 1.2rem; z-index: 5;
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: var(--slate); color: #f5f7fa;
+      padding: 0.6rem 0.95rem; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+      box-shadow: 0 14px 30px rgba(var(--ink-rgb), 0.25);
+      opacity: 0; animation: rise-in 0.9s var(--ease) 1.45s forwards;
+    }
+    .hero-live b { color: var(--copper-bright); font-weight: 700; }
+    .live-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #6fd39a; }
+    .live-dot::after {
+      content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #6fd39a;
+      animation: live-ping 1.8s ease-out infinite;
+    }
+    @keyframes live-ping { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+    .hero-title .ht-line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+    .hero-title .ht-word {
+      display: inline-block; transform: translateY(108%);
+      animation: word-up 0.95s var(--ease) calc(0.12s + var(--i) * 0.09s) forwards;
+    }
+    @keyframes word-up { to { transform: translateY(0); } }
+    .hero-in { opacity: 0; animation: fade-up 0.85s var(--ease) calc(0.15s + var(--i) * 0.1s) forwards; }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .hero-rail {
+      margin-top: 1.4rem;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: var(--porcelain);
+      border-top: 3px solid var(--copper);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 18px 40px rgba(var(--ink-rgb), 0.06);
+    }
+    .hero-rail div {
+      padding: 1.15rem var(--pad);
+      border-right: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--porcelain) 0%, var(--paper) 100%);
+    }
+    .hero-rail div:nth-child(2) { background: linear-gradient(180deg, var(--porcelain) 0%, var(--mist) 100%); }
+    .hero-rail div:last-child { border-right: 0; }
+    .hero-rail strong {
+      display: block; font-family: "Libre Caslon Display", serif; font-size: 1.35rem;
+      color: var(--ink); font-weight: 500;
+    }
+    .hero-rail span {
+      display: block; margin-top: 0.2rem;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel);
+    }
+
+    .marquee {
+      overflow: hidden;
+      background: linear-gradient(90deg, var(--slate), var(--slate-mid));
+      color: #f5f7fa;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(var(--accent-rgb), 0.35);
+    }
+    .marquee-track {
+      display: flex; align-items: center; width: max-content;
+      animation: scroll 34s linear infinite;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track span {
+      display: inline-flex; align-items: center; gap: 2rem; padding-right: 2rem;
+      font-family: "Libre Caslon Display", serif; font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+      letter-spacing: 0.01em; white-space: nowrap;
+      background: linear-gradient(100deg, var(--porcelain) 0 42%, var(--champagne) 50%, var(--porcelain) 58% 100%);
+      background-size: 260% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: shimmer 7s linear infinite;
+    }
+    .marquee-track span::after {
+      content: ""; display: inline-block; width: 26px; height: 26px; flex: none;
+      background: var(--icon) center / contain no-repeat;
+    }
+    .marquee-track span:nth-child(4n+1) { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cc7f4d' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M8.2 8.2 20 20M8.2 15.8 20 4'/%3E%3C/svg%3E"); }
+    .marquee-track span:nth-child(4n+2) { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cc7f4d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='4' rx='1.5'/%3E%3Cpath d='M5.5 9v9M9 9v9M12.5 9v9M16 9v9M19 9v6'/%3E%3C/svg%3E"); }
+    .marquee-track span:nth-child(4n+3) { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cc7f4d' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z'/%3E%3Cpath d='M9.5 15a2.5 2.5 0 0 0 2.5 2.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+    .marquee-track span:nth-child(4n) { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cc7f4d' stroke-width='1.6' stroke-linejoin='round'%3E%3Crect x='9.5' y='2.5' width='5' height='6' rx='1'/%3E%3Crect x='6.5' y='8.5' width='11' height='13' rx='3'/%3E%3Cpath d='M9.5 13h5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+    @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -160% 0; } }
+
+    .btn { position: relative; overflow: hidden; transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease); }
+    .btn-primary { box-shadow: 0 10px 22px rgba(var(--accent-rgb), 0.24); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(36, 48, 65, 0.28); }
+    .btn-primary::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-18deg); transition: left 0.7s var(--ease);
+    }
+    .btn-primary:hover::after { left: 130%; }
+    .btn-ghost:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(0.97); }
+    .nav-cta { transition: background 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+    .nav-cta:hover { box-shadow: 0 8px 20px rgba(36, 48, 65, 0.28); }
+    .nav-links a:not(.nav-cta) { position: relative; }
+    .nav-links a:not(.nav-cta)::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1.5px;
+      background: var(--copper); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease);
+    }
+    .nav-links a:not(.nav-cta):hover::after, .nav-links a.is-on::after { transform: scaleX(1); }
+
+    .intro { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(1.4rem, 4vw, 3.2rem); align-items: center; }
+    .intro-media { position: relative; }
+    .intro-media .arch { aspect-ratio: 4/5; }
+    .intro-stamp {
+      position: absolute; right: -0.6rem; bottom: 1.4rem;
+      width: 7.2rem; height: 7.2rem; border-radius: 50%;
+      background: var(--copper); color: #fff;
+      display: grid; place-items: center; text-align: center;
+      font-family: Outfit, sans-serif; letter-spacing: 0.08em; text-transform: uppercase;
+      font-size: 0.78rem; line-height: 1.25; padding: 0.8rem;
+    }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 1.8rem; }
+    .stat-row div { background: var(--porcelain); border: 1px solid var(--line); border-radius: 18px; padding: 0.9rem; }
+    .stat-row strong { display: block; font-family: "Libre Caslon Display", serif; font-size: 1.8rem; color: var(--copper); font-weight: 500; }
+    .stat-row span { font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+
+    .lookbook { display: grid; gap: 1.1rem; }
+    .look {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1.4rem; align-items: center;
+      background: var(--porcelain); border: 1px solid var(--line); border-radius: 28px; padding: 1rem;
+    }
+    .look:nth-child(even) { grid-template-columns: 1.1fr 0.9fr; }
+    .look:nth-child(even) .look-photo { order: 2; }
+    .look-photo { border-radius: 22px; overflow: hidden; aspect-ratio: 5/4; }
+    .look-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .look-copy { padding: 0.6rem 0.8rem 0.8rem; }
+    .look-num { font-family: Outfit, sans-serif; color: var(--copper); letter-spacing: 0.16em; font-size: 0.95rem; }
+    .look-copy p { margin-top: 0.55rem; }
+    .look-copy .from { margin-top: 0.9rem; font-weight: 700; color: var(--steel); }
+
+    .menu-shell {
+      background: var(--porcelain); border: 1px solid var(--line); border-radius: 28px; padding: 1.2rem;
+    }
+    .menu-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.6rem; }
+    .menu-tab {
+      background: var(--paper); border: 1px solid var(--line); color: var(--ink);
+      padding: 0.55rem 0.95rem; border-radius: 999px; font: inherit; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    }
+    .menu-tab.is-on, .menu-tab:hover { background: var(--copper); border-color: var(--copper); color: #fff; }
+    .menu-panel { display: none; }
+    .menu-panel.is-on { display: block; }
+    .menu-item {
+      display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: baseline;
+      padding: 1.05rem 0.2rem; border-bottom: 1px dashed var(--line-strong);
+    }
+    .menu-item h3 { font-size: 1.45rem; }
+    .menu-item p { color: var(--ink-soft); font-size: 0.9rem; margin-top: 0.2rem; }
+    .menu-price { font-family: "Libre Caslon Display", serif; font-size: 1.4rem; color: var(--copper); white-space: nowrap; }
+    .menu-note { margin-top: 1rem; font-size: 0.85rem; }
+
+    .book-section { background: linear-gradient(165deg, var(--slate) 0%, #1a2433 100%); color: #dce6f0; }
+    .book-section h2, .book-section h3 { color: #fff; }
+    .book-section .kicker { color: var(--copper-bright); }
+    .book-section .lead, .book-section li { color: rgba(220, 230, 240, 0.88); }
+    .book-layout { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 1.6rem; align-items: start; }
+    .book-aside .arch { aspect-ratio: 4/5; margin-bottom: 1.1rem; }
+    .book-aside ul { margin: 0.8rem 0 0 1.1rem; }
+    .book-aside li { margin-bottom: 0.4rem; }
+    .book-panel {
+      background: var(--porcelain); color: var(--ink); border-radius: 28px; padding: 1.35rem;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.18);
+      position: relative;
+    }
+    .book-panel::before, .book-panel::after {
+      content: ""; position: absolute; top: 46%; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--slate);
+    }
+    .book-panel::before { left: -9px; }
+    .book-panel::after { right: -9px; }
+    .book-steps { display: flex; gap: 0.4rem; margin-bottom: 0.7rem; flex-wrap: wrap; }
+    .book-step {
+      font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.4rem 0.65rem; border-radius: 999px; background: var(--paper); color: var(--ink-soft);
+      transition: background 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .book-step.is-active { background: var(--copper); color: #fff; box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.35); animation: step-pop 0.45s var(--ease); }
+    .book-step.is-done { background: var(--champagne); color: var(--ink); }
+    .book-step.is-done::before { content: "✓ "; color: var(--copper); }
+    @keyframes step-pop { 0% { transform: scale(0.9); } 60% { transform: scale(1.07); } 100% { transform: scale(1); } }
+    .book-progress { height: 4px; border-radius: 4px; background: var(--paper-2); margin-bottom: 1rem; overflow: hidden; }
+    .book-progress i {
+      display: block; height: 100%; width: calc(var(--p, 0.333) * 100%);
+      background: linear-gradient(90deg, var(--copper), var(--copper-bright));
+      transition: width 0.6s var(--ease);
+    }
+    .mock-label {
+      font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 1rem; padding: 0.65rem 0.8rem;
+      border-radius: 12px; background: var(--champagne);
+    }
+    .book-pane { display: none; }
+    .book-pane.is-on { display: block; animation: pane-in 0.5s var(--ease); }
+    .book-panel[data-dir="back"] .book-pane.is-on { animation-name: pane-in-back; }
+    @keyframes pane-in { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+    @keyframes pane-in-back { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+    .mock-services, .mock-artists { display: grid; gap: 0.5rem; margin-bottom: 1.1rem; }
+    .mock-opt, .mock-artist {
+      position: relative;
+      text-align: left; width: 100%; padding: 0.85rem 3rem 0.85rem 1rem; border-radius: 16px;
+      border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; font: inherit;
+      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease), transform 0.2s var(--ease);
+    }
+    .mock-opt::after, .mock-artist::after {
+      content: ""; position: absolute; right: 1rem; top: 50%; width: 22px; height: 22px; margin-top: -11px;
+      border-radius: 50%; border: 1.5px solid var(--line-strong); background: #fff center / 12px no-repeat;
+      transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.3s var(--ease);
+    }
+    .mock-opt:hover, .mock-artist:hover { border-color: var(--copper); transform: translateX(3px); }
+    .mock-opt:active, .mock-artist:active, .mock-day:active, .mock-slot:active { transform: scale(0.98); }
+    .mock-opt.is-selected, .mock-artist.is-selected {
+      border-color: var(--copper); background: var(--wash);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.16), 0 10px 22px rgba(var(--accent-rgb), 0.14);
+    }
+    .mock-opt.is-selected::after, .mock-artist.is-selected::after {
+      border-color: var(--copper); transform: scale(1.08);
+      background-color: var(--copper);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2 5 8.5l4.5-5'/%3E%3C/svg%3E");
+    }
+    .mock-opt strong, .mock-artist strong { display: block; font-size: 0.95rem; }
+    .mock-opt span, .mock-artist span { font-size: 0.8rem; color: var(--ink-soft); }
+    .field-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--copper); margin: 0.8rem 0 0.45rem; }
+    .mock-days, .mock-slots { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .mock-day, .mock-slot {
+      padding: 0.55rem 0.85rem; border-radius: 999px; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.2s var(--ease);
+    }
+    .mock-day:hover, .mock-slot:hover { border-color: var(--copper); }
+    .mock-day.is-selected, .mock-slot.is-selected {
+      background: var(--slate); color: #fff; border-color: var(--slate);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.28);
+    }
+    .book-nav { display: flex; gap: 0.6rem; margin-top: 1.15rem; }
+    .book-nav .btn { flex: 1; }
+    .summary {
+      position: relative; border-radius: 18px; padding: 1rem 1.1rem; margin-bottom: 1rem;
+      background: linear-gradient(160deg, var(--wash), var(--wash-2)); border: 1px solid rgba(var(--accent-rgb), 0.25);
+    }
+    .summary p {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+      padding: 0.6rem 0; border-bottom: 1px dashed var(--line-strong); font-size: 0.95rem;
+    }
+    .summary p:last-child { border-bottom: 0; }
+    .summary span { color: var(--ink-soft); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .summary strong { font-family: "Libre Caslon Display", serif; font-size: 1.25rem; font-weight: 500; color: var(--ink); text-align: right; }
+    .mock-toast {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    .book-success { position: relative; text-align: center; padding: 0.4rem 0 0.2rem; }
+    .success-check { width: 76px; height: 76px; margin: 0.2rem auto 0.7rem; display: block; }
+    .success-check circle {
+      fill: rgba(var(--accent-rgb), 0.1); stroke: var(--copper); stroke-width: 3;
+      stroke-dasharray: 190; stroke-dashoffset: 190;
+      transform: rotate(-90deg); transform-origin: center;
+    }
+    .success-check path {
+      fill: none; stroke: var(--copper); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 48; stroke-dashoffset: 48;
+    }
+    .book-success.is-on .success-check circle { animation: draw-ring 0.7s var(--ease) 0.1s forwards; }
+    .book-success.is-on .success-check path { animation: draw-tick 0.45s var(--ease) 0.7s forwards; }
+    .book-success.is-on .success-check { animation: check-pop 0.5s var(--ease) 1s; }
+    @keyframes draw-ring { to { stroke-dashoffset: 0; } }
+    @keyframes draw-tick { to { stroke-dashoffset: 0; } }
+    @keyframes check-pop { 50% { transform: scale(1.1); } }
+    .success-title { font-size: clamp(2.2rem, 5vw, 2.9rem); color: var(--ink) !important; outline: none; }
+    .success-sub { margin-top: 0.35rem; color: var(--ink-soft); }
+    .success-sub strong { color: var(--copper); font-weight: 700; }
+    .success-ticket {
+      position: relative; overflow: hidden; text-align: left;
+      margin: 1.1rem auto 0; max-width: 26rem; border-radius: 18px;
+      background: var(--slate); color: rgb(var(--on-slate-rgb)); padding: 1rem 1.15rem 0.9rem;
+      box-shadow: 0 18px 36px rgba(var(--ink-rgb), 0.28);
+    }
+    .book-success.is-on .success-ticket { animation: fade-up 0.6s var(--ease) 0.55s both; }
+    .success-ticket::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: skewX(-18deg);
+    }
+    .book-success.is-on .success-ticket::after { animation: ticket-shine 1.4s var(--ease) 1.2s forwards; }
+    @keyframes ticket-shine { to { left: 140%; } }
+    .st-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(var(--on-slate-rgb), 0.12); }
+    .st-row span, .st-foot span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(var(--on-slate-rgb), 0.6); }
+    .st-row strong { font-weight: 600; color: #fff; text-align: right; }
+    .st-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      margin-top: 0.6rem; padding-top: 0.7rem; border-top: 2px dashed rgba(var(--on-slate-rgb), 0.25);
+    }
+    .st-foot strong { font-family: "Libre Caslon Display", serif; font-size: 1.35rem; font-weight: 500; letter-spacing: 0.04em; color: var(--copper-bright); }
+    .success-note { margin: 0.9rem auto 0; max-width: 26rem; font-size: 0.76rem; color: var(--ink-soft); }
+    .confetti { position: absolute; inset: -1.35rem; overflow: hidden; pointer-events: none; border-radius: 28px; z-index: 2; }
+    .confetti i {
+      position: absolute; top: -12px; left: var(--x); width: var(--w, 8px); height: calc(var(--w, 8px) * 1.6);
+      background: var(--c); border-radius: 2px; opacity: 0;
+      animation: confetti-fall var(--t, 1.8s) cubic-bezier(0.25, 0.6, 0.4, 1) var(--d, 0s) forwards;
+    }
+    @keyframes confetti-fall {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+      100% { opacity: 0; transform: translate3d(var(--dx, 0px), 520px, 0) rotate(var(--r, 540deg)); }
+    }
+
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .team-card { text-align: center; }
+    .team-card .arch { aspect-ratio: 3/4; margin-bottom: 0.9rem; }
+    .team-card .role { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--copper); }
+    .team-card p { font-size: 0.9rem; margin-top: 0.4rem; }
+
+    .gallery {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.7rem;
+    }
+    .gallery button {
+      border: 0; padding: 0; background: var(--paper-2); cursor: pointer; overflow: hidden;
+      border-radius: 22px;
+    }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s var(--ease); }
+    .gallery button:hover img { transform: scale(1.04); }
+    .g-a { grid-column: span 5; aspect-ratio: 4/5; border-radius: 999px 999px 22px 22px; }
+    .g-b { grid-column: span 7; aspect-ratio: 16/11; }
+    .g-c, .g-d, .g-e { grid-column: span 4; aspect-ratio: 1; }
+    .g-f, .g-g { grid-column: span 6; aspect-ratio: 5/4; }
+    .gallery-note { margin-top: 0.9rem; font-size: 0.78rem; }
+
+    .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+    .quote {
+      background: var(--porcelain); border-radius: 24px; padding: 1.3rem 1.2rem;
+      border-top: 4px solid var(--copper);
+    }
+    .quote p { font-family: "Libre Caslon Display", serif; font-size: 1.28rem; font-style: italic; color: var(--ink); line-height: 1.3; }
+    .quote footer { margin-top: 0.9rem; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--copper); font-weight: 700; }
+
+    .visit-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+    .visit-step { background: var(--porcelain); border-radius: 22px; padding: 1.15rem; }
+    .visit-step span { font-family: Outfit, sans-serif; font-size: 1.5rem; color: var(--copper); }
+    .visit-step h3 { margin: 0.35rem 0 0.4rem; }
+    .visit-step p { font-size: 0.92rem; }
+
+    .visit-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1.4rem; align-items: start; }
+    .hours-card, .map-frame, .contact-card {
+      background: var(--porcelain); border: 1px solid var(--line); border-radius: 24px; padding: 1.2rem;
+    }
+    .hours-table { width: 100%; font-size: 0.95rem; border-collapse: collapse; }
+    .hours-table td { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+    .hours-table td:last-child { text-align: right; color: var(--ink); font-weight: 600; }
+    .map-frame { padding: 0; overflow: hidden; min-height: 280px; }
+    .map-frame iframe { width: 100%; height: 320px; border: 0; }
+
+    .contact-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1rem; }
+    form[data-altru-lead] label { display: block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 0.8rem 0 0.3rem; color: var(--copper); }
+    form[data-altru-lead] input, form[data-altru-lead] textarea {
+      width: 100%; padding: 0.75rem 0.8rem; border-radius: 12px; border: 1px solid var(--line);
+      font: inherit; background: #fff; color: var(--ink);
+    }
+    form[data-altru-lead] textarea { min-height: 120px; resize: vertical; }
+    .contact-side p { margin-top: 0.7rem; }
+    .contact-side img { margin-top: 1.1rem; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 16px; }
+
+    .sticky-book {
+      display: none; position: fixed; bottom: calc(0.75rem + var(--safe-bottom)); left: 1rem; right: 1rem;
+      z-index: 1100; justify-content: center;
+      opacity: 0; pointer-events: none; transform: translateY(12px);
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+    body.past-hero .sticky-book { opacity: 1; pointer-events: auto; transform: none; }
+    body.in-book .sticky-book,
+    body.in-contact .sticky-book { opacity: 0; pointer-events: none; transform: translateY(12px); }
+    .sticky-book a {
+      flex: 1; max-width: 420px; text-align: center; padding: 0.95rem 1.25rem;
+      background: var(--copper); color: #fff; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; font-size: 0.78rem; border-radius: 999px;
+      box-shadow: 0 16px 36px rgba(36, 48, 65, 0.35);
+    }
+    .studio-bar {
+      padding: clamp(2.4rem, 5vw, 3.2rem) 0 calc(1.35rem + var(--safe-bottom));
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+      font-size: 0.88rem; color: var(--ink-soft);
+    }
+    .studio-bar .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
+    .studio-bar-grid {
+      display: grid; grid-template-columns: 1.15fr 0.9fr 0.85fr 1fr; gap: clamp(1.2rem, 3vw, 2.2rem);
+      align-items: start; text-align: left;
+    }
+    .studio-bar-brand strong {
+      display: block; font-family: "Libre Caslon Display", serif;
+      font-size: 1.55rem; font-weight: 500; color: var(--ink); letter-spacing: -0.02em;
+    }
+    .studio-bar-brand span {
+      display: block; margin-top: 0.35rem; font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--steel);
+    }
+    .studio-bar-brand p { margin-top: 0.85rem; font-size: 0.86rem; line-height: 1.55; max-width: 16rem; }
+    .studio-bar-brand a { font-weight: 600; color: var(--ink); }
+    .studio-bar h3 {
+      font-family: Outfit, sans-serif; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--copper); margin-bottom: 0.75rem;
+    }
+    .studio-bar-links { list-style: none; display: grid; gap: 0.45rem; font-size: 0.86rem; font-weight: 500; }
+    .studio-bar-links a { color: var(--ink-soft); }
+    .studio-bar-links a:hover { color: var(--copper); }
+    .studio-bar-hours { font-size: 0.86rem; }
+    .studio-bar-hours p { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.28rem 0; border-bottom: 1px solid var(--line); }
+    .studio-bar-hours p:last-child { border-bottom: 0; }
+    .studio-bar-hours span:last-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+    .studio-social { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.35rem; }
+    .studio-social a {
+      display: grid; place-items: center; width: 2.65rem; height: 2.65rem; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: var(--porcelain); color: var(--slate);
+      transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+    .studio-social a:hover { background: var(--copper); border-color: var(--copper); color: #fff; transform: translateY(-2px); }
+    .studio-social svg { width: 1.15rem; height: 1.15rem; display: block; }
+    .studio-bar-note { margin-top: 0.65rem; font-size: 0.78rem; line-height: 1.45; max-width: 14rem; }
+    .studio-bar-bottom {
+      margin-top: clamp(1.6rem, 3vw, 2.2rem); padding-top: 1.1rem; border-top: 1px solid var(--line);
+      text-align: center; font-size: 0.72rem; color: var(--ink-soft); line-height: 1.65;
+    }
+    .studio-bar-bottom a { color: var(--ink); font-weight: 600; }
+    .theme-switch {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem;
+      margin-top: 0.75rem; font-size: 0.72rem; color: var(--ink-soft);
+    }
+    .theme-switch button {
+      font: inherit; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.4rem 0.75rem; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--porcelain); color: var(--ink-soft); cursor: pointer;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .theme-switch button:hover { border-color: var(--copper); color: var(--copper); }
+    .theme-switch button.is-on { background: var(--copper); border-color: var(--copper); color: #fff; }
+    @media (max-width: 960px) {
+      .studio-bar-grid { grid-template-columns: 1fr 1fr; }
+      .studio-bar-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 520px) {
+      .studio-bar-grid { grid-template-columns: 1fr; }
+    }
+
+    .lightbox {
+      border: 0; padding: 0; background: transparent; max-width: min(92vw, 980px); width: 100%;
+    }
+    .lightbox::backdrop { background: rgba(var(--ink-rgb), 0.86); }
+    .lightbox img { width: 100%; max-height: 82vh; object-fit: contain; background: #111; border-radius: 12px; }
+    .lightbox-bar { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0 0; color: #fff; font-size: 0.85rem; }
+    .lightbox-bar button { background: none; border: 0; color: #fff; font: inherit; cursor: pointer; }
+
+    .menu-tab { transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.2s var(--ease); }
+    .menu-tab.is-on { box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.3); }
+    .menu-tab:active { transform: scale(0.96); }
+    .menu-panel.is-on .menu-item { animation: fade-up 0.5s var(--ease) both; }
+    .menu-panel.is-on .menu-item:nth-child(2) { animation-delay: 0.05s; }
+    .menu-panel.is-on .menu-item:nth-child(3) { animation-delay: 0.1s; }
+    .menu-panel.is-on .menu-item:nth-child(4) { animation-delay: 0.15s; }
+    .menu-panel.is-on .menu-item:nth-child(5) { animation-delay: 0.2s; }
+    .menu-item { transition: background 0.25s var(--ease), padding 0.25s var(--ease); border-radius: 10px; }
+    .menu-item:hover { background: var(--wash); padding-left: 0.8rem; padding-right: 0.8rem; }
+
+    .intro-stamp { box-shadow: 0 14px 30px rgba(var(--accent-rgb), 0.35); }
+    .intro-stamp::before {
+      content: ""; position: absolute; inset: -9px; border-radius: 50%;
+      border: 1.5px dashed rgba(var(--accent-rgb), 0.7);
+      animation: spin 18s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .intro-media .arch img, .look-photo img, .team-card .arch img { transition: transform 0.9s var(--ease); }
+    .intro-media:hover .arch img, .look:hover .look-photo img, .team-card:hover .arch img { transform: scale(1.05); }
+    .team-card .arch { box-shadow: 0 18px 38px rgba(var(--ink-rgb), 0.12); transition: box-shadow 0.4s var(--ease); }
+    .team-card:hover .arch { box-shadow: 0 24px 46px rgba(var(--accent-rgb), 0.22); }
+    .gallery button { position: relative; }
+    .gallery button::after {
+      content: attr(data-caption); position: absolute; left: 0.8rem; bottom: 0.8rem;
+      padding: 0.4rem 0.75rem; border-radius: 999px; background: rgba(36, 48, 65, 0.85); color: #fff;
+      font: 600 0.72rem/1.2 Outfit, sans-serif; letter-spacing: 0.06em;
+      opacity: 0; transform: translateY(8px); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+    .gallery button:hover::after, .gallery button:focus-visible::after { opacity: 1; transform: none; }
+    .quote { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+    .quote:hover { transform: translateY(-4px); box-shadow: 0 18px 34px rgba(var(--ink-rgb), 0.1); }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.75s var(--ease) var(--d, 0s), transform 0.75s var(--ease) var(--d, 0s);
+    }
+    .look.reveal { transform: translateX(-40px); }
+    .look.reveal:nth-child(even) { transform: translateX(40px); }
+    .gallery button.reveal { transform: translateY(24px) scale(0.96); }
+    .reveal.is-in { opacity: 1; transform: none; }
+    .look.reveal .look-photo { clip-path: inset(0 0 100% 0 round 22px); transition: clip-path 1s var(--ease) calc(var(--d, 0s) + 0.15s); }
+    .look.reveal.is-in .look-photo { clip-path: inset(0 0 0 0 round 22px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important; animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important; transition-delay: 0s !important;
+      }
+      .marquee-track, .marquee-track span, .stage-bokeh span, .arch-side img, .intro-stamp::before, .trace-spark { animation: none !important; }
+      .arch-main .slide.is-on { transform: none; }
+      .mirror, .arch-side { translate: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .intro, .look, .look:nth-child(even), .book-layout, .visit-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .look:nth-child(even) .look-photo { order: 0; }
+      .hero-grid { min-height: auto; }
+      .hero-stage {
+        min-height: 30rem;
+        margin-top: 0.4rem;
+        padding-bottom: clamp(2.5rem, 8vw, 4rem);
+      }
+      .arch-side {
+        width: min(42%, 11.25rem);
+        height: 52%;
+        bottom: calc(1.4rem + clamp(0.75rem, 3vw, 1.5rem));
+      }
+      .hero > .hero-rail {
+        margin-top: clamp(1.75rem, 5.5vw, 2.75rem);
+        position: relative;
+        z-index: 5;
+      }
+      .mirror { width: 74%; height: 88%; right: 4%; }
+      .hero-live { top: auto; bottom: calc(58% + 2.4rem); font-size: 0.66rem; padding: 0.5rem 0.8rem; }
+      .hero-chip { right: 0; min-width: 11rem; }
+      .look.reveal, .look.reveal:nth-child(even) { transform: translateY(30px); }
+      .hero-rail { grid-template-columns: 1fr; }
+      .hero-rail div { border-right: 0; border-bottom: 1px solid var(--line); }
+      .hero-rail div:last-child { border-bottom: 0; }
+      .rituals, .team-grid, .quotes, .visit-steps, .stat-row { grid-template-columns: 1fr; }
+      .nav-links {
+        display: none; position: absolute; top: 100%;
+        left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--paper); padding: 0.4rem 1.15rem 1.15rem; border-bottom: 1px solid var(--line);
+      }
+      .nav-links li { border-bottom: 1px solid var(--line); }
+      .nav-links a { display: block; padding: 0.85rem 0; }
+      .nav-cta { margin-top: 0.75rem; text-align: center; }
+      body.nav-open .nav-links { display: flex; }
+      .nav-toggle { display: block; }
+      .sticky-book { display: flex; }
+      body { padding-bottom: calc(5rem + var(--safe-bottom)); }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .g-a, .g-b, .g-c, .g-d, .g-e, .g-f, .g-g { grid-column: span 1; aspect-ratio: 4/5; border-radius: 22px; }
+      .g-b, .g-f, .g-g { grid-column: span 2; aspect-ratio: 16/10; }
+      .intro-stamp { right: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="chrome">
+    <header>
+      <div class="nav-inner">
+        <a href="#top" class="logo">
+          <strong>Velvet Chair</strong>
+          <small>Toronto · Hair · Nails · Brows</small>
+        </a>
+        <nav>
+          <ul class="nav-links" id="nav-menu">
+            <li><a href="#studio" data-spy="studio">Studio</a></li>
+            <li><a href="#menu" data-spy="menu">Menu</a></li>
+            <li><a href="#book" data-spy="book">Book</a></li>
+            <li><a href="#artists" data-spy="artists">Artists</a></li>
+            <li><a href="#visit" data-spy="visit">Visit</a></li>
+            <li><a href="#contact" data-spy="contact">Contact</a></li>
+            <li><a class="nav-cta" href="#book">Reserve a chair</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker hero-in" style="--i:0">Four chairs · Toronto</p>
+          <h1 class="hero-title">
+            <span class="ht-line"><span class="ht-word" style="--i:1">Velvet</span> <span class="ht-word" style="--i:2">Chair</span></span>
+            <em class="ht-line"><span class="ht-word" style="--i:3">at</span> <span class="ht-word" style="--i:4">the</span> <span class="ht-word" style="--i:5">mirror.</span></em>
+          </h1>
+          <p class="lead hero-in" style="--i:6">Hair, colour, nails, and brows in a bright King Street East studio. Consultations take their time. The chair stays held. You leave finished.</p>
+          <div class="btn-row hero-in" style="--i:7">
+            <a class="btn btn-primary" href="#book">Reserve a chair</a>
+            <a class="btn btn-ghost" href="#menu">View the menu</a>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <div class="stage-bokeh" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="mirror" data-mirror>
+            <figure class="arch arch-main" data-slides>
+              <img
+                class="slide is-on"
+                src="https://images.pexels.com/photos/3992875/pexels-photo-3992875.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                alt="Stylist finishing a cut in the Velvet Chair studio"
+                data-caption="Cut and finish"
+                width="900"
+                height="1200"
+                loading="eager"
+              />
+              <img
+                class="slide"
+                src="https://images.pexels.com/photos/3993467/pexels-photo-3993467.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                alt="Round-brush blowout at the mirror"
+                data-caption="Blowout and gloss"
+                width="900"
+                height="1200"
+                loading="eager"
+              />
+              <img
+                class="slide"
+                src="https://images.pexels.com/photos/33580445/pexels-photo-33580445.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                alt="Brow artist mapping a guest's brows"
+                data-caption="Brow mapping"
+                width="900"
+                height="1200"
+                loading="lazy"
+              />
+            </figure>
+            <svg class="arch-trace" aria-hidden="true" focusable="false"><path class="trace-line" pathLength="100" /><path class="trace-spark" pathLength="100" /></svg>
+            <div class="bulbs" aria-hidden="true"></div>
+          </div>
+          <p class="hero-live"><span class="live-dot" aria-hidden="true"></span>Next opening <b>Today · 2:30</b></p>
+          <figure class="arch arch-side">
+            <img
+              src="https://images.pexels.com/photos/3997386/pexels-photo-3997386.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Fresh red gel manicure"
+              width="500"
+              height="700"
+              loading="eager"
+            />
+          </figure>
+          <div class="hero-chip">Now at the chair<strong data-slide-caption>Cut and finish</strong><span class="chip-bar" aria-hidden="true"><i></i></span></div>
+        </div>
+      </div>
+      <div class="hero-rail" aria-label="Studio at a glance">
+        <div><strong>Tue–Sat</strong><span>By appointment</span></div>
+        <div><strong>From $38</strong><span>Brows to balayage</span></div>
+        <div><strong>King Street</strong><span>Above the florist</span></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Balayage</span><span>Silk press</span><span>Gel manicure</span><span>Brow lamination</span><span>Gloss and tone</span><span>Spa pedicure</span><span>Bridal styling</span>
+        <span>Balayage</span><span>Silk press</span><span>Gel manicure</span><span>Brow lamination</span><span>Gloss and tone</span><span>Spa pedicure</span><span>Bridal styling</span>
+      </div>
+    </div>
+
+    <section id="studio">
+      <div class="wrap intro">
+        <div class="intro-copy">
+          <p class="kicker">The studio</p>
+          <h2>A small room with a long appointment book.</h2>
+          <p class="lead">Velvet Chair is a four-chair studio on King Street East. We keep the floor calm so colour can settle, nails can cure, and brows can be mapped without a rush.</p>
+          <p style="margin-top:1rem">Every visit starts with a conversation: hair history, nail goals, how you actually wear the finish on a Tuesday. Then the chair is yours.</p>
+          <div class="stat-row">
+            <div><strong>4</strong><span>Chairs on the floor</span></div>
+            <div><strong>75 min</strong><span>Typical cut and finish</span></div>
+            <div><strong>48 hr</strong><span>Colour consult window</span></div>
+          </div>
+        </div>
+        <figure class="intro-media">
+          <div class="arch">
+            <img
+              src="https://images.pexels.com/photos/3992872/pexels-photo-3992872.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Stylist preparing a guest at the chair"
+              width="900"
+              height="1125"
+              loading="lazy"
+            />
+          </div>
+          <div class="intro-stamp">Est. on King Street</div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="rituals">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Signature work</p>
+          <h2>Three rooms of craft.</h2>
+          <p class="lead">Hair at the chair, nails at the lamp, brows and skin in a quieter corner.</p>
+        </div>
+        <div class="lookbook">
+          <article class="look">
+            <div class="look-photo">
+              <img src="https://images.pexels.com/photos/3993467/pexels-photo-3993467.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Round-brush blowout in progress" width="800" height="640" loading="lazy" />
+            </div>
+            <div class="look-copy">
+              <p class="look-num">01 · Hair and colour</p>
+              <h3>Cut, gloss, balayage</h3>
+              <p>Precision cutting and lived-in colour with a finish that holds through the week.</p>
+              <p class="from">From $68</p>
+            </div>
+          </article>
+          <article class="look">
+            <div class="look-photo">
+              <img src="https://images.pexels.com/photos/3997386/pexels-photo-3997386.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Fresh red gel manicure" width="800" height="640" loading="lazy" />
+            </div>
+            <div class="look-copy">
+              <p class="look-num">02 · Nails</p>
+              <h3>Gel, art, spa pedi</h3>
+              <p>Clean prep, lasting gel, and spa pedicures with a slow massage finish.</p>
+              <p class="from">From $52</p>
+            </div>
+          </article>
+          <article class="look">
+            <div class="look-photo">
+              <img src="https://images.pexels.com/photos/33580445/pexels-photo-33580445.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Brow artist mapping a guest's brows" width="800" height="640" loading="lazy" />
+            </div>
+            <div class="look-copy">
+              <p class="look-num">03 · Brows and skin</p>
+              <h3>Map, tint, laminate</h3>
+              <p>Brow mapping, tint, lamination, and an express facial for event weeks.</p>
+              <p class="from">From $38</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">The menu</p>
+          <h2>Prices you can read in one glance.</h2>
+          <p class="lead">Times include consultation. Colour quotes are confirmed at the chair.</p>
+        </div>
+        <div class="menu-shell">
+          <div class="menu-tabs" role="tablist" aria-label="Service categories">
+            <button type="button" class="menu-tab is-on" role="tab" aria-selected="true" data-menu="hair">Hair</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-menu="colour">Colour</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-menu="nails">Nails</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-menu="brows">Brows and skin</button>
+          </div>
+
+          <div class="menu-panel is-on" data-panel="hair" role="tabpanel">
+            <div class="menu-list">
+              <article class="menu-item"><div><h3>Cut and finish</h3><p>Consultation, wash, precision cut, blowout. 75 min.</p></div><div class="menu-price">from $68</div></article>
+              <article class="menu-item"><div><h3>Silk press</h3><p>Cleanse, press, and a finish that stays polished. 90 min.</p></div><div class="menu-price">from $85</div></article>
+              <article class="menu-item"><div><h3>Blowout</h3><p>Wash and round-brush finish. 45 min.</p></div><div class="menu-price">$48</div></article>
+              <article class="menu-item"><div><h3>Bridal trial</h3><p>Shape, pin, and a photo-ready set. 90 min.</p></div><div class="menu-price">from $120</div></article>
+              <article class="menu-item"><div><h3>Deep conditioning</h3><p>Add to any cut or colour service.</p></div><div class="menu-price">$25</div></article>
+            </div>
+          </div>
+          <div class="menu-panel" data-panel="colour" role="tabpanel">
+            <div class="menu-list">
+              <article class="menu-item"><div><h3>Gloss and tone</h3><p>Refresh, shine, and tone correction. 60–75 min.</p></div><div class="menu-price">from $95</div></article>
+              <article class="menu-item"><div><h3>Full colour</h3><p>Root to end with gloss. 2 hrs.</p></div><div class="menu-price">from $140</div></article>
+              <article class="menu-item"><div><h3>Balayage</h3><p>Hand-painted lightening, gloss, and finish. 2.5–3 hrs.</p></div><div class="menu-price">from $165</div></article>
+              <article class="menu-item"><div><h3>Colour correction</h3><p>Quoted after a 20-minute consult.</p></div><div class="menu-price">from $220</div></article>
+            </div>
+          </div>
+          <div class="menu-panel" data-panel="nails" role="tabpanel">
+            <div class="menu-list">
+              <article class="menu-item"><div><h3>Gel manicure</h3><p>Prep, gel colour, cuticle care. 50 min.</p></div><div class="menu-price">$52</div></article>
+              <article class="menu-item"><div><h3>Spa pedicure</h3><p>Soak, exfoliation, massage, polish. 60 min.</p></div><div class="menu-price">$58</div></article>
+              <article class="menu-item"><div><h3>Gel pedicure</h3><p>Spa pedicure with gel finish. 70 min.</p></div><div class="menu-price">$68</div></article>
+              <article class="menu-item"><div><h3>Nail art</h3><p>Per nail or a full set, quoted at the table.</p></div><div class="menu-price">from $12</div></article>
+            </div>
+          </div>
+          <div class="menu-panel" data-panel="brows" role="tabpanel">
+            <div class="menu-list">
+              <article class="menu-item"><div><h3>Brow shape and tint</h3><p>Mapping, shape, and a custom tint. 30 min.</p></div><div class="menu-price">$38</div></article>
+              <article class="menu-item"><div><h3>Brow lamination</h3><p>Lift, set, and tint. 50 min.</p></div><div class="menu-price">$72</div></article>
+              <article class="menu-item"><div><h3>Express facial</h3><p>Cleanse, massage, mask, and finish. 45 min.</p></div><div class="menu-price">$88</div></article>
+              <article class="menu-item"><div><h3>Lash tint</h3><p>Soft definition with aftercare notes. 25 min.</p></div><div class="menu-price">$32</div></article>
+            </div>
+          </div>
+          <p class="menu-note">HST extra. A card is held for late arrivals after 15 minutes. Bridal parties are booked as a block.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="book" class="book-section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Appointments</p>
+          <h2>Hold a time that stays held.</h2>
+          <p class="lead">Choose a service, an artist, and a chair time. Confirmation lands before you leave the page.</p>
+        </div>
+        <div class="book-layout">
+          <aside class="book-aside">
+            <div class="arch">
+              <img src="https://images.pexels.com/photos/3993309/pexels-photo-3993309.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Contemporary styling chairs and mirrors in a bright salon" width="800" height="1000" loading="lazy" />
+            </div>
+            <h3>Before you sit down</h3>
+            <ul>
+              <li>Arrive five minutes early for colour and bridal.</li>
+              <li>Bring inspiration if you have it. We still map to your hair.</li>
+              <li>Need a party of three or more? Write the studio instead.</li>
+            </ul>
+          </aside>
+          <div class="book-panel" data-mock-booking>
+            <div class="book-steps">
+              <span class="book-step is-active" data-step-label="1">1 · Service</span>
+              <span class="book-step" data-step-label="2">2 · Artist and time</span>
+              <span class="book-step" data-step-label="3">3 · Confirm</span>
+            </div>
+            <div class="book-progress" aria-hidden="true"><i></i></div>
+            <p class="mock-label" role="note">Demo scheduler for this template. A live studio opens Square or Cal.com from this same button.</p>
+
+            <div class="book-pane is-on" data-pane="1">
+              <div class="mock-services" role="listbox" aria-label="Choose a service">
+                <button type="button" class="mock-opt is-selected" data-service="Gel manicure" data-meta="50 min · $52">
+                  <strong>Gel manicure</strong><span>50 minutes · $52</span>
+                </button>
+                <button type="button" class="mock-opt" data-service="Cut and finish" data-meta="75 min · from $68">
+                  <strong>Cut and finish</strong><span>75 minutes · from $68</span>
+                </button>
+                <button type="button" class="mock-opt" data-service="Balayage" data-meta="3 hrs · from $165">
+                  <strong>Balayage</strong><span>3 hours · from $165</span>
+                </button>
+                <button type="button" class="mock-opt" data-service="Brow shape and tint" data-meta="30 min · $38">
+                  <strong>Brow shape and tint</strong><span>30 minutes · $38</span>
+                </button>
+              </div>
+              <div class="book-nav">
+                <button type="button" class="btn btn-primary" data-book-next>Continue</button>
+              </div>
+            </div>
+
+            <div class="book-pane" data-pane="2">
+              <p class="field-label">Artist</p>
+              <div class="mock-artists">
+                <button type="button" class="mock-artist is-selected" data-artist="Mara Ellison">
+                  <strong>Mara Ellison</strong><span>Lead stylist · cuts and colour</span>
+                </button>
+                <button type="button" class="mock-artist" data-artist="Lena Okonkwo">
+                  <strong>Lena Okonkwo</strong><span>Nail artist · gel and spa pedi</span>
+                </button>
+                <button type="button" class="mock-artist" data-artist="Priya Shah">
+                  <strong>Priya Shah</strong><span>Brows, tint, express facial</span>
+                </button>
+              </div>
+              <p class="field-label">Day</p>
+              <div class="mock-days">
+                <button type="button" class="mock-day is-selected" data-day="Thursday 26">Thu 26</button>
+                <button type="button" class="mock-day" data-day="Friday 27">Fri 27</button>
+                <button type="button" class="mock-day" data-day="Saturday 28">Sat 28</button>
+              </div>
+              <p class="field-label">Time</p>
+              <div class="mock-slots">
+                <button type="button" class="mock-slot">10:00</button>
+                <button type="button" class="mock-slot is-selected">2:30</button>
+                <button type="button" class="mock-slot">4:15</button>
+                <button type="button" class="mock-slot">5:45</button>
+              </div>
+              <div class="book-nav">
+                <button type="button" class="btn btn-ghost" data-book-back>Back</button>
+                <button type="button" class="btn btn-primary" data-book-next>Review</button>
+              </div>
+            </div>
+
+            <div class="book-pane" data-pane="3">
+              <div class="summary" id="book-summary">
+                <p><span>Service</span><strong data-sum-service>Gel manicure</strong></p>
+                <p><span>Artist</span><strong data-sum-artist>Mara Ellison</strong></p>
+                <p><span>When</span><strong data-sum-when>Thursday 26 · 2:30</strong></p>
+              </div>
+              <div class="book-nav">
+                <button type="button" class="btn btn-ghost" data-book-back>Back</button>
+                <button type="button" class="btn btn-primary" id="mock-confirm">Confirm this chair</button>
+              </div>
+            </div>
+
+            <div class="book-pane book-success" data-pane="4">
+              <div class="confetti" aria-hidden="true"></div>
+              <svg class="success-check" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29" /><path d="M19 33.5 28 42 46 23" /></svg>
+              <h3 class="success-title" tabindex="-1">Chair held.</h3>
+              <p class="success-sub">See you <strong data-ok-when>Thursday 26 · 2:30</strong></p>
+              <div class="success-ticket">
+                <div class="st-row"><span>Service</span><strong data-ok-service>Gel manicure</strong></div>
+                <div class="st-row"><span>Artist</span><strong data-ok-artist>Mara Ellison</strong></div>
+                <div class="st-row"><span>Studio</span><strong>214 King St E, Toronto</strong></div>
+                <div class="st-foot"><span>Hold code</span><strong data-ok-code>VC-2614</strong></div>
+              </div>
+              <p class="success-note">Demo hold for this template. On a live site this step confirms in the studio’s own Square or Cal.com calendar.</p>
+              <div class="book-nav">
+                <button type="button" class="btn btn-ghost" data-book-reset>Book another chair</button>
+              </div>
+            </div>
+            <p class="mock-toast" id="mock-toast" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="artists">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">The artists</p>
+          <h2>Book the chair, or book the person.</h2>
+          <p class="lead">Each artist keeps a short book. Request by name when you reserve.</p>
+        </div>
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="arch">
+              <img src="https://images.pexels.com/photos/3993305/pexels-photo-3993305.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mara Ellison, lead stylist" width="700" height="930" loading="lazy" />
+            </div>
+            <p class="role">Lead stylist</p>
+            <h3>Mara Ellison</h3>
+            <p>Cuts, lived-in colour, silk press. Twelve years on the floor. Known for a quiet consult and a finish that lasts.</p>
+          </article>
+          <article class="team-card">
+            <div class="arch">
+              <img src="https://images.pexels.com/photos/3997376/pexels-photo-3997376.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Lena Okonkwo, nail artist" width="700" height="930" loading="lazy" />
+            </div>
+            <p class="role">Nail artist</p>
+            <h3>Lena Okonkwo</h3>
+            <p>Gel, fine art, spa pedicures. Precise prep, clean lines, and colour that still looks fresh on day twelve.</p>
+          </article>
+          <article class="team-card">
+            <div class="arch">
+              <img src="https://images.pexels.com/photos/31261686/pexels-photo-31261686.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Priya Shah mapping brows for a guest" width="700" height="930" loading="lazy" />
+            </div>
+            <p class="role">Brows and skin</p>
+            <h3>Priya Shah</h3>
+            <p>Mapping, tint, lamination, express facials. Soft structure, never a stamped shape.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Recent work</p>
+          <h2>From the chair this month.</h2>
+        </div>
+        <div class="gallery">
+          <button type="button" class="g-a" data-full="https://images.pexels.com/photos/3993320/pexels-photo-3993320.jpeg?auto=compress&cs=tinysrgb&w=1400" data-caption="Cut in progress">
+            <img src="https://images.pexels.com/photos/3993320/pexels-photo-3993320.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Stylist cutting a guest's hair" width="700" height="875" loading="lazy" />
+          </button>
+          <button type="button" class="g-b" data-full="https://images.pexels.com/photos/3993465/pexels-photo-3993465.jpeg?auto=compress&cs=tinysrgb&w=1400" data-caption="Soft waves after the chair">
+            <img src="https://images.pexels.com/photos/3993465/pexels-photo-3993465.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Guest with finished waves" width="1100" height="760" loading="lazy" />
+          </button>
+          <button type="button" class="g-c" data-full="https://images.pexels.com/photos/3997381/pexels-photo-3997381.jpeg?auto=compress&cs=tinysrgb&w=1400" data-caption="Classic red gel">
+            <img src="https://images.pexels.com/photos/3997381/pexels-photo-3997381.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Red gel manicure" width="600" height="600" loading="lazy" />
+          </button>
+          <button type="button" class="g-d" data-full="https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=1400" data-caption="Wash and scalp ritual">
+            <img src="https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hair wash at the basin" width="600" height="600" loading="lazy" />
+          </button>
+          <button type="button" class="g-e" data-full="https://images.pexels.com/photos/6135615/pexels-photo-6135615.jpeg?auto=compress&cs=tinysrgb&w=1400" data-caption="Brow mapping">
+            <img src="https://images.pexels.com/photos/6135615/pexels-photo-6135615.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Brow threading and mapping" width="600" height="600" loading="lazy" />
+          </button>
+          <button type="button" class="g-f" data-full="https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=1400" data-caption="Bridal set">
+            <img src="https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Bridal curls being finished" width="900" height="720" loading="lazy" />
+          </button>
+          <button type="button" class="g-g" data-full="https://images.pexels.com/photos/3997995/pexels-photo-3997995.jpeg?auto=compress&cs=tinysrgb&w=1400" data-caption="Express facial">
+            <img src="https://images.pexels.com/photos/3997995/pexels-photo-3997995.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Facial massage in candlelight" width="900" height="720" loading="lazy" />
+          </button>
+        </div>
+        <p class="gallery-note">Studio photography via Pexels. A live site swaps in the salon’s own Instagram.</p>
+      </div>
+    </section>
+
+    <section id="notes">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Guest notes</p>
+          <h2>What people say on the way out.</h2>
+        </div>
+        <div class="quotes">
+          <blockquote class="quote">
+            <p>“Mara took the full hour on the consult. The cut still sits a week later.”</p>
+            <footer>Hannah · Leslieville</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>“Gel that actually lasts. Lena is precise, and the studio is quiet.”</p>
+            <footer>Noor · Liberty Village</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>“Brows mapped, never guessed. I booked the next tint before I left.”</p>
+            <footer>Claire · Toronto</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="first-visit">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">First visit</p>
+          <h2>How a chair is held.</h2>
+        </div>
+        <div class="visit-steps">
+          <article class="visit-step">
+            <span>01</span>
+            <h3>Arrive and settle</h3>
+            <p>Coat, water, and a short consult. Colour guests come with dry hair unless we asked otherwise.</p>
+          </article>
+          <article class="visit-step">
+            <span>02</span>
+            <h3>The work</h3>
+            <p>Your artist keeps the time. We do not stack chairs. If colour needs longer, we say so at the start.</p>
+          </article>
+          <article class="visit-step">
+            <span>03</span>
+            <h3>Aftercare</h3>
+            <p>You leave with notes for wash day, cuticle oil, or brow care, and a suggested return window.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Visit</p>
+          <h2>King Street East, Toronto.</h2>
+          <p class="lead">Street parking after 6. The studio is above the florist, second door.</p>
+        </div>
+        <div class="visit-grid">
+          <div class="hours-card">
+            <p style="margin-bottom:1rem;color:var(--ink)"><strong>Velvet Chair Studio</strong><br />214 King Street East, Toronto, ON</p>
+            <table class="hours-table" aria-label="Hours">
+              <tr><td>Tuesday – Friday</td><td>10:00 AM – 7:00 PM</td></tr>
+              <tr><td>Saturday</td><td>9:00 AM – 5:00 PM</td></tr>
+              <tr><td>Sunday – Monday</td><td>Closed</td></tr>
+            </table>
+            <p style="margin-top:1.1rem"><a href="tel:+19055550142">(905) 555-0142</a></p>
+            <p style="margin-top:0.35rem"><a href="mailto:hello@velvetchair.example">hello@velvetchair.example</a></p>
+          </div>
+          <div class="map-frame">
+            <iframe
+              title="Map of Velvet Chair Studio in Toronto"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=King+Street+East,+Toronto,+Ontario&amp;hl=en&amp;z=14&amp;output=embed"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Write the studio</p>
+          <h2>Bridal, corrections, first visits.</h2>
+          <p class="lead">Tell us what you need. We reply the same day the floor is open.</p>
+        </div>
+        <div class="contact-grid">
+          <form class="contact-card" data-altru-lead data-turnstile-theme="light" method="post" action="#">
+            <label for="lead-name">Name</label>
+            <input id="lead-name" name="name" type="text" autocomplete="name" required />
+            <label for="lead-email">Email</label>
+            <input id="lead-email" name="email" type="email" autocomplete="email" required />
+            <label for="lead-message">Message</label>
+            <textarea id="lead-message" name="message" placeholder="Bridal party, colour correction, or a first visit…"></textarea>
+            <div data-turnstile style="margin-top:1rem"></div>
+            <button type="submit" class="btn btn-primary" style="margin-top:1rem;width:100%">Send message</button>
+            <p data-altru-lead-status hidden role="status" style="margin-top:0.75rem;font-size:0.88rem"></p>
+          </form>
+          <div class="contact-side contact-card">
+            <h3>Prefer to talk</h3>
+            <p>Call the desk Tuesday to Saturday. For groups of three or more, include the date and the services in your note.</p>
+            <p><a href="tel:+19055550142">(905) 555-0142</a></p>
+            <p>Gift cards are held at the desk. Ask when you write.</p>
+            <img src="https://images.pexels.com/photos/3992870/pexels-photo-3992870.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Shears and brushes on the styling station" width="800" height="600" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-book">
+    <a href="#book">Reserve a chair</a>
+  </div>
+
+  <footer class="studio-bar">
+    <div class="wrap">
+      <div class="studio-bar-grid">
+        <div class="studio-bar-brand">
+          <strong>Velvet Chair</strong>
+          <span>Toronto · Hair · Nails · Brows</span>
+          <p>214 King Street East, Toronto, ON<br />(above the florist)</p>
+          <p><a href="tel:+19055550142">(905) 555-0142</a><br /><a href="mailto:hello@velvetchair.example">hello@velvetchair.example</a></p>
+        </div>
+        <div>
+          <h3>On this page</h3>
+          <ul class="studio-bar-links">
+            <li><a href="#studio">The studio</a></li>
+            <li><a href="#menu">Service menu</a></li>
+            <li><a href="#book">Reserve a chair</a></li>
+            <li><a href="#artists">Artists</a></li>
+            <li><a href="#visit">Hours &amp; map</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Hours</h3>
+          <div class="studio-bar-hours">
+            <p><span>Tue – Fri</span><span>10 – 7</span></p>
+            <p><span>Saturday</span><span>9 – 5</span></p>
+            <p><span>Sun – Mon</span><span>Closed</span></p>
+          </div>
+        </div>
+        <div>
+          <h3>Follow the chair</h3>
+          <nav class="studio-social" aria-label="Social media">
+            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+                <circle cx="12" cy="12" r="3.8" />
+                <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14.2 8.6h2.3V5.4h-2.3c-2.5 0-4.2 1.6-4.2 4.3v1.8H8.2v3.3h1.8V22h3.5v-7.2h2.4l.5-3.3h-2.9V9.9c0-.8.4-1.3 1.7-1.3z" />
+              </svg>
+            </a>
+            <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.5 5.2c1 1.1 2.3 1.9 3.8 2v3.4c-1.4.05-2.7-.35-3.8-1.1v6.6c0 3.4-2.8 6.2-6.2 6.2S4.1 19.5 4.1 16.1s2.8-6.2 6.2-6.2c.35 0 .7.03 1.03.1v3.55a2.65 2.65 0 0 0-1.03-.2 2.75 2.75 0 1 0 2.75 2.75V5.2h2.41z" />
+              </svg>
+            </a>
+            <a href="https://pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a9.8 9.8 0 0 0-3.4 19.1c-.05-.8-.1-2 .02-2.86.11-.78.72-3.32.72-3.32s-.18-.36-.18-.9c0-.84.49-1.47 1.1-1.47.52 0 .77.39.77.86 0 .52-.33 1.3-.5 2.02-.14.6.3 1.1.89 1.1 1.07 0 1.89-1.13 1.89-2.76 0-1.44-1.03-2.45-2.51-2.45-1.71 0-2.71 1.28-2.71 2.6 0 .51.2 1.06.44 1.36.05.06.05.12.04.18l-.17.66c-.05.22-.18.27-.41.16-1.54-.72-2.5-2.98-2.5-4.8 0-3.9 2.83-7.48 8.17-7.48 4.29 0 7.63 3.06 7.63 7.15 0 4.26-2.69 7.69-6.43 7.69-1.26 0-2.44-.65-2.85-1.42l-.78 2.97a11.5 11.5 0 0 0 3.37.5c6.6 0 11-4.4 11-10.2C21.8 6.1 17.4 2 12 2z" />
+              </svg>
+            </a>
+          </nav>
+          <p class="studio-bar-note">Replace these links with the salon’s real Instagram and booking profile on launch.</p>
+        </div>
+      </div>
+      <p class="studio-bar-bottom">
+        Velvet Chair Studio · fictional template demo · Built by <a href="https://altrudigitech.com">AltruDigiTech</a> ·
+        Photography <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a>
+      </p>
+      <p class="theme-switch" role="group" aria-label="Colour scheme preview">
+        <span>Scheme:</span>
+        <button type="button" class="is-on" data-theme-pick="atelier">Atelier</button>
+        <button type="button" data-theme-pick="pearl">Pearl</button>
+      </p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <img data-lb-img alt="" />
+    <div class="lightbox-bar">
+      <span data-lb-cap></span>
+      <button type="button" data-lb-close>Close</button>
+    </div>
+  </dialog>
+
+  <script src="assets/lead-form/altru-lead.js"></script>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      var menu = document.getElementById('nav-menu');
+      function setMenu(open) {
+        document.body.classList.toggle('nav-open', open);
+        if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      if (toggle && menu) {
+        toggle.addEventListener('click', function () {
+          setMenu(!document.body.classList.contains('nav-open'));
+        });
+        menu.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () { setMenu(false); });
+        });
+      }
+
+      document.querySelectorAll('.menu-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var id = tab.getAttribute('data-menu');
+          document.querySelectorAll('.menu-tab').forEach(function (t) {
+            t.classList.toggle('is-on', t === tab);
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          document.querySelectorAll('.menu-panel').forEach(function (p) {
+            p.classList.toggle('is-on', p.getAttribute('data-panel') === id);
+          });
+        });
+      });
+
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var mirror = document.querySelector('[data-mirror]');
+      function layoutMirror() {
+        if (!mirror) return;
+        var w = mirror.clientWidth;
+        var h = mirror.clientHeight;
+        if (!w || !h) return;
+        var r = w / 2;
+        var svg = mirror.querySelector('.arch-trace');
+        var d = 'M 0 ' + h + ' L 0 ' + r + ' A ' + r + ' ' + r + ' 0 0 1 ' + w + ' ' + r + ' L ' + w + ' ' + h;
+        svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+        svg.querySelectorAll('path').forEach(function (p) { p.setAttribute('d', d); });
+
+        var holder = mirror.querySelector('.bulbs');
+        var gap = 16;
+        var R = r + gap;
+        var side = Math.max(0, h * 0.72 - r);
+        var arc = Math.PI * R;
+        var total = arc + side * 2;
+        var count = Math.max(12, Math.round(total / (w < 300 ? 34 : 40)));
+        var html = '';
+        for (var i = 0; i < count; i++) {
+          var s = (i / (count - 1)) * total;
+          var x, y;
+          if (s < side) {
+            x = -gap; y = r + side - s;
+          } else if (s < side + arc) {
+            var a = Math.PI + ((s - side) / arc) * Math.PI;
+            x = r + R * Math.cos(a); y = r + R * Math.sin(a);
+          } else {
+            x = w + gap; y = r + (s - side - arc);
+          }
+          html += '<span class="bulb" style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--i:' + i + '"></span>';
+        }
+        holder.innerHTML = html;
+      }
+      layoutMirror();
+      var mirrorTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(mirrorTimer);
+        mirrorTimer = setTimeout(layoutMirror, 150);
+      });
+
+      var slides = document.querySelectorAll('[data-slides] .slide');
+      var slideCaption = document.querySelector('[data-slide-caption]');
+      var chipBar = document.querySelector('.chip-bar i');
+      var slideMs = 5200;
+      var slideIdx = 0;
+      function runChipBar() {
+        if (!chipBar) return;
+        chipBar.classList.remove('is-run');
+        void chipBar.offsetWidth;
+        chipBar.classList.add('is-run');
+      }
+      function nextSlide() {
+        var prev = slides[slideIdx];
+        slideIdx = (slideIdx + 1) % slides.length;
+        var cur = slides[slideIdx];
+        prev.classList.remove('is-on');
+        prev.classList.add('is-leaving');
+        setTimeout(function () { prev.classList.remove('is-leaving'); }, 1400);
+        cur.classList.add('is-on');
+        if (slideCaption) {
+          slideCaption.classList.add('is-swap');
+          setTimeout(function () {
+            slideCaption.textContent = cur.getAttribute('data-caption');
+            slideCaption.classList.remove('is-swap');
+          }, 350);
+        }
+        runChipBar();
+      }
+      if (slides.length > 1 && !reduceMotion) {
+        document.documentElement.style.setProperty('--slide-ms', slideMs + 'ms');
+        runChipBar();
+        setInterval(function () {
+          if (!document.hidden) nextSlide();
+        }, slideMs);
+      }
+
+      var heroStage = document.querySelector('.hero-stage');
+      var sideArch = document.querySelector('.arch-side');
+      if (heroStage && mirror && !reduceMotion) {
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            var y = Math.min(window.scrollY, 900);
+            mirror.style.setProperty('--py', (y * -0.06).toFixed(1) + 'px');
+            if (sideArch) sideArch.style.setProperty('--py2', (y * 0.1).toFixed(1) + 'px');
+            ticking = false;
+          });
+        }, { passive: true });
+      }
+
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        var revealSel = '.section-head, .intro-copy, .intro-media, .look, .menu-shell, .book-aside, .book-panel, .team-card, .gallery button, .quote, .visit-step, .hours-card, .map-frame, .contact-grid > *';
+        var revealIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            en.target.classList.add('is-in');
+            revealIO.unobserve(en.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+        document.querySelectorAll(revealSel).forEach(function (el) {
+          var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+          el.style.setProperty('--d', ((idx % 4) * 0.09).toFixed(2) + 's');
+          el.classList.add('reveal');
+          revealIO.observe(el);
+        });
+
+        var statRow = document.querySelector('.stat-row');
+        if (statRow) {
+          var statIO = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) return;
+            statIO.disconnect();
+            statRow.querySelectorAll('strong').forEach(function (el) {
+              var m = el.textContent.match(/^(\d+)(.*)$/);
+              if (!m) return;
+              var end = Number(m[1]);
+              var rest = m[2];
+              var start = performance.now();
+              (function tick(now) {
+                var t = Math.min(1, (now - start) / 1100);
+                var eased = 1 - Math.pow(1 - t, 3);
+                el.textContent = Math.round(end * eased) + rest;
+                if (t < 1) requestAnimationFrame(tick);
+              })(start);
+            });
+          }, { threshold: 0.5 });
+          statIO.observe(statRow);
+        }
+      }
+
+      var step = 1;
+      var bookPanel = document.querySelector('[data-mock-booking]');
+      var panes = document.querySelectorAll('.book-pane');
+      var labels = document.querySelectorAll('.book-step');
+      var progress = document.querySelector('.book-progress');
+      function selected(sel, attr) {
+        var el = document.querySelector(sel);
+        return el ? (attr ? el.getAttribute(attr) : el.textContent.trim()) : '';
+      }
+      function goTo(next) {
+        if (bookPanel) bookPanel.setAttribute('data-dir', next < step ? 'back' : 'forward');
+        step = next;
+        renderStep();
+      }
+      function renderStep() {
+        panes.forEach(function (p) {
+          p.classList.toggle('is-on', Number(p.getAttribute('data-pane')) === step);
+        });
+        labels.forEach(function (lab) {
+          var n = Number(lab.getAttribute('data-step-label'));
+          lab.classList.toggle('is-active', n === step);
+          lab.classList.toggle('is-done', n < step);
+          if (n === step) lab.setAttribute('aria-current', 'step');
+          else lab.removeAttribute('aria-current');
+        });
+        if (progress) progress.style.setProperty('--p', Math.min(1, step / 3).toFixed(3));
+        if (step === 3) {
+          var svc = selected('.mock-opt.is-selected', 'data-service');
+          var artist = selected('.mock-artist.is-selected', 'data-artist');
+          var day = selected('.mock-day.is-selected', 'data-day');
+          var time = selected('.mock-slot.is-selected');
+          var sEl = document.querySelector('[data-sum-service]');
+          var aEl = document.querySelector('[data-sum-artist]');
+          var wEl = document.querySelector('[data-sum-when]');
+          if (sEl) sEl.textContent = svc;
+          if (aEl) aEl.textContent = artist;
+          if (wEl) wEl.textContent = day + ' · ' + time;
+        }
+      }
+      function pick(group, btn) {
+        document.querySelectorAll(group).forEach(function (b) { b.classList.remove('is-selected'); });
+        btn.classList.add('is-selected');
+      }
+      document.querySelectorAll('.mock-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () { pick('.mock-opt', btn); });
+      });
+      document.querySelectorAll('.mock-artist').forEach(function (btn) {
+        btn.addEventListener('click', function () { pick('.mock-artist', btn); });
+      });
+      document.querySelectorAll('.mock-day').forEach(function (btn) {
+        btn.addEventListener('click', function () { pick('.mock-day', btn); });
+      });
+      document.querySelectorAll('.mock-slot').forEach(function (btn) {
+        btn.addEventListener('click', function () { pick('.mock-slot', btn); });
+      });
+      document.querySelectorAll('[data-book-next]').forEach(function (btn) {
+        btn.addEventListener('click', function () { goTo(Math.min(3, step + 1)); });
+      });
+      document.querySelectorAll('[data-book-back]').forEach(function (btn) {
+        btn.addEventListener('click', function () { goTo(Math.max(1, step - 1)); });
+      });
+
+      function confettiPalette() {
+        var t = document.documentElement.getAttribute('data-theme') || 'atelier';
+        return t === 'pearl'
+          ? ['#b56a38', '#cc7f4d', '#243041', '#e4dcd0', '#5a6f86', '#f2bf98']
+          : ['#92635a', '#a8766c', '#252220', '#e8ddd2', '#736b63', '#d4b8a8'];
+      }
+      function burstConfetti(holder) {
+        if (!holder || reduceMotion) return;
+        var html = '';
+        for (var i = 0; i < 34; i++) {
+          html += '<i style="--x:' + (Math.random() * 100).toFixed(1) + '%;' +
+            '--dx:' + Math.round(Math.random() * 160 - 80) + 'px;' +
+            '--r:' + Math.round(Math.random() * 720 - 360) + 'deg;' +
+            '--w:' + (5 + Math.random() * 5).toFixed(1) + 'px;' +
+            '--t:' + (1.4 + Math.random() * 1.1).toFixed(2) + 's;' +
+            '--d:' + (0.55 + Math.random() * 0.35).toFixed(2) + 's;' +
+            '--c:' + confettiPalette()[i % 6] + '"></i>';
+        }
+        holder.innerHTML = html;
+        setTimeout(function () { holder.innerHTML = ''; }, 3400);
+      }
+
+      var confirmBtn = document.getElementById('mock-confirm');
+      var toast = document.getElementById('mock-toast');
+      if (confirmBtn && toast) {
+        confirmBtn.addEventListener('click', function () {
+          var svc = selected('.mock-opt.is-selected', 'data-service');
+          var artist = selected('.mock-artist.is-selected', 'data-artist');
+          var day = selected('.mock-day.is-selected', 'data-day');
+          var time = selected('.mock-slot.is-selected');
+          var code = 'VC-' + (1000 + Math.floor(Math.random() * 9000));
+          var fill = function (sel, text) {
+            var el = document.querySelector(sel);
+            if (el) el.textContent = text;
+          };
+          fill('[data-ok-service]', svc);
+          fill('[data-ok-artist]', artist);
+          fill('[data-ok-when]', day + ' · ' + time);
+          fill('[data-ok-code]', code);
+          goTo(4);
+          burstConfetti(document.querySelector('.book-success .confetti'));
+          var title = document.querySelector('.success-title');
+          if (title) title.focus({ preventScroll: true });
+          toast.textContent = 'Chair held (demo): ' + svc + ' with ' + artist + ' on ' + day + ' at ' + time + '. On a live site this confirms in Square or Cal.com.';
+        });
+      }
+      document.querySelectorAll('[data-book-reset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          toast.textContent = '';
+          goTo(1);
+          var first = document.querySelector('.mock-opt.is-selected');
+          if (first) first.focus({ preventScroll: true });
+        });
+      });
+
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.querySelector('[data-lb-img]');
+      var lbCap = document.querySelector('[data-lb-cap]');
+      document.querySelectorAll('.gallery button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!lb || !lbImg) return;
+          lbImg.src = btn.getAttribute('data-full');
+          lbImg.alt = btn.querySelector('img').alt;
+          if (lbCap) lbCap.textContent = btn.getAttribute('data-caption') || '';
+          if (typeof lb.showModal === 'function') lb.showModal();
+        });
+      });
+      if (lb) {
+        lb.querySelector('[data-lb-close]').addEventListener('click', function () { lb.close(); });
+        lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+      }
+
+      var spyLinks = document.querySelectorAll('[data-spy]');
+      if (spyLinks.length && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            spyLinks.forEach(function (a) {
+              a.classList.toggle('is-on', a.getAttribute('data-spy') === en.target.id);
+            });
+          });
+        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+        ['studio', 'menu', 'book', 'artists', 'visit', 'contact'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      var hero = document.querySelector('.hero');
+      function syncSticky() {
+        if (!hero) return;
+        document.body.classList.toggle('past-hero', window.scrollY > hero.offsetHeight * 0.45);
+      }
+      window.addEventListener('scroll', syncSticky, { passive: true });
+      window.addEventListener('resize', syncSticky);
+      syncSticky();
+
+      if ('IntersectionObserver' in window) {
+        var hideSticky = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.target.id === 'book') document.body.classList.toggle('in-book', en.isIntersecting);
+            if (en.target.id === 'contact') document.body.classList.toggle('in-contact', en.isIntersecting);
+          });
+        }, { threshold: 0.18 });
+        var bookEl = document.getElementById('book');
+        var contactEl = document.getElementById('contact');
+        if (bookEl) hideSticky.observe(bookEl);
+        if (contactEl) hideSticky.observe(contactEl);
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setMenu(false);
+      });
+
+      function applyTheme(name) {
+        document.documentElement.setAttribute('data-theme', name);
+        try { localStorage.setItem('velvet-chair-theme', name); } catch (err) { /* ignore */ }
+        var meta = document.getElementById('meta-theme-color');
+        var theme = getComputedStyle(document.documentElement).getPropertyValue('--meta-theme').trim();
+        if (meta && theme) meta.setAttribute('content', theme);
+        document.querySelectorAll('[data-theme-pick]').forEach(function (btn) {
+          btn.classList.toggle('is-on', btn.getAttribute('data-theme-pick') === name);
+        });
+      }
+      document.querySelectorAll('[data-theme-pick]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyTheme(btn.getAttribute('data-theme-pick'));
+        });
+      });
+      try {
+        var saved = localStorage.getItem('velvet-chair-theme');
+        if (saved === 'atelier' || saved === 'pearl') applyTheme(saved);
+      } catch (err) { /* ignore */ }
+    })();
+  </script>
+</body>
+</html>

@@ -63,6 +63,40 @@ const hideChromeHandyman = `
   .hero-copy h1 { font-size: 2.15rem !important; }
 `
 
+/** Velvet Chair — card crop shows headline + vanity arch (first slide), no nav/rail/marquee */
+const salonStudioThumbnailFrame = `
+  .chrome, .sticky-book, .marquee, .hero > .hero-rail { display: none !important; }
+  body { padding: 0 !important; margin: 0 !important; overflow: hidden !important; }
+  main > section:not(.hero) { display: none !important; }
+  .hero {
+    padding: 0 !important;
+    min-height: 548px !important;
+    max-height: 548px !important;
+    overflow: hidden !important;
+  }
+  .hero-grid {
+    min-height: 548px !important;
+    height: 548px !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+    padding: 1.25rem var(--pad, 1.15rem) 0 !important;
+    transform: scale(0.94);
+    transform-origin: top center;
+  }
+  .hero-copy { padding: 0.25rem 0 0.5rem !important; }
+  .hero-copy h1 { font-size: clamp(2.35rem, 4.2vw, 3.15rem) !important; }
+  .hero-stage { min-height: 26rem !important; }
+  .hero-in, .ht-word, .hero-live, .hero-chip, .arch-side, .bulbs, .arch-trace, .stage-bokeh span {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .arch-main .slide { opacity: 0 !important; animation: none !important; transform: scale(1) !important; }
+  .arch-main .slide.is-on { opacity: 1 !important; }
+  .mirror, .arch-side { translate: none !important; }
+  .btn-row { display: none !important; }
+`
+
 /** Card crop (~2.2:1) — scale hero so headline is never clipped on the left */
 const backpackThumbnailFrame = `
   .wrap.hero {
@@ -228,6 +262,14 @@ const shots = [
     anchor: '#hero',
     id: 'corporate-portfolio',
     settleMs: 500,
+  },
+  {
+    name: 'salon-studio-demo.png',
+    url: `${base}/sites/salon-studio-demo/`,
+    hide: hideChrome + salonStudioThumbnailFrame,
+    anchor: '#top',
+    id: 'salon-studio-demo',
+    settleMs: 700,
   },
 ]
 
