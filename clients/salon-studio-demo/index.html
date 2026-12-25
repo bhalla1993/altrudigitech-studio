@@ -275,9 +275,22 @@
       font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
       opacity: 0; animation: rise-in 0.9s var(--ease) 1.2s forwards;
     }
+    .chip-kicker {
+      display: block;
+      text-transform: uppercase;
+    }
+    .chip-line { display: block; margin-top: 0.12rem; }
+    .chip-sep {
+      color: var(--steel);
+      font-family: Outfit, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
     .hero-chip strong {
-      display: block; font-family: "Libre Caslon Display", serif; font-size: 1.45rem; font-weight: 500;
-      letter-spacing: -0.01em; text-transform: none; color: var(--copper); margin-top: 0.15rem;
+      display: inline; font-family: "Libre Caslon Display", serif; font-size: 1.45rem; font-weight: 500;
+      letter-spacing: -0.01em; text-transform: none; color: var(--copper);
       transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
     }
     .hero-chip strong.is-swap { opacity: 0; transform: translateY(6px); }
@@ -634,7 +647,13 @@
     .hours-table td { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
     .hours-table td:last-child { text-align: right; color: var(--ink); font-weight: 600; }
     .map-frame { padding: 0; overflow: hidden; min-height: 280px; }
-    .map-frame iframe { width: 100%; height: 320px; border: 0; }
+    .map-frame iframe { width: 100%; height: 320px; border: 0; display: block; }
+    .map-directions {
+      display: inline-flex; margin-top: 1rem;
+      font-size: 0.72rem; letter-spacing: 0.1em;
+    }
+    .hours-card a:not(.btn) { color: var(--copper); text-decoration: underline; text-underline-offset: 0.15em; }
+    .hours-card a:not(.btn):hover { color: var(--ink); }
 
     .contact-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1rem; }
     form[data-altru-lead] label { display: block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 0.8rem 0 0.3rem; color: var(--copper); }
@@ -926,7 +945,11 @@
               loading="eager"
             />
           </figure>
-          <div class="hero-chip">Now at the chair<strong data-slide-caption>Cut and finish</strong><span class="chip-bar" aria-hidden="true"><i></i></span></div>
+          <div class="hero-chip">
+            <span class="chip-kicker">Now at the chair</span>
+            <span class="chip-line"><span class="chip-sep" aria-hidden="true">· </span><strong data-slide-caption>Cut and finish</strong></span>
+            <span class="chip-bar" aria-hidden="true"><i></i></span>
+          </div>
         </div>
       </div>
       <div class="hero-rail" aria-label="Studio at a glance">
@@ -1310,7 +1333,14 @@
         </div>
         <div class="visit-grid">
           <div class="hours-card">
-            <p style="margin-bottom:1rem;color:var(--ink)"><strong>Velvet Chair Studio</strong><br />214 King Street East, Toronto, ON</p>
+            <p style="margin-bottom:1rem;color:var(--ink)">
+              <strong>Velvet Chair Studio</strong><br />
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=214+King+Street+East,+Toronto,+ON"
+                target="_blank"
+                rel="noopener noreferrer"
+              >214 King Street East, Toronto, ON</a>
+            </p>
             <table class="hours-table" aria-label="Hours">
               <tr><td>Tuesday – Friday</td><td>10:00 AM – 7:00 PM</td></tr>
               <tr><td>Saturday</td><td>9:00 AM – 5:00 PM</td></tr>
@@ -1318,13 +1348,20 @@
             </table>
             <p style="margin-top:1.1rem"><a href="tel:+19055550142">(905) 555-0142</a></p>
             <p style="margin-top:0.35rem"><a href="mailto:hello@velvetchair.example">hello@velvetchair.example</a></p>
+            <a
+              class="btn btn-ghost map-directions"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=214+King+Street+East,+Toronto,+ON"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Get directions</a>
           </div>
           <div class="map-frame">
             <iframe
-              title="Map of Velvet Chair Studio in Toronto"
+              title="Map — 214 King Street East, Toronto, ON"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
-              src="https://maps.google.com/maps?q=King+Street+East,+Toronto,+Ontario&amp;hl=en&amp;z=14&amp;output=embed"
+              allowfullscreen
+              src="https://maps.google.com/maps?q=214+King+Street+East,+Toronto,+ON&amp;hl=en&amp;z=16&amp;output=embed"
             ></iframe>
           </div>
         </div>
