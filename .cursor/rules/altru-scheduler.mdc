@@ -1,0 +1,18 @@
+---
+description: Altru Scheduler booking product — read product docs before editing workers/booking
+globs: workers/booking/**,docs/products/altru-scheduler/**
+alwaysApply: false
+---
+
+# Altru Scheduler (booking pilot)
+
+Before implementing or refactoring:
+
+1. Read `docs/products/altru-scheduler/README.md` and `DECISIONS.md`.
+2. Work on branch `feature/booking-pilot` unless fixing live client sites on `main`.
+3. Do **not** edit `clients/shanaya/` or `clients/pracheenart/` for scheduler work.
+4. Avoid unrelated changes to `workers/lead-form/`.
+5. Follow next unchecked task in `docs/products/altru-scheduler/BUILD-PLAN.md`.
+6. Booking deploys separately (`deploy:booking` when added); do not couple to Pages deploy.
+
+Resume prompt: `docs/products/altru-scheduler/AGENT-CONTEXT.md`.

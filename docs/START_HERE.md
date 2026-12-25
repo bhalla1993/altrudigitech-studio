@@ -26,6 +26,7 @@ New chat or fresh machine? Point the agent at **this file** plus [STUDIO_PLAN.md
 | **[SPARKSHOTS_GITHUB_PAGES_DNS.md](./SPARKSHOTS_GITHUB_PAGES_DNS.md)** | Family site `sparkshots.ca` + GoDaddy (non-Starter stack) |
 | **[BRAND.md](./BRAND.md)** | Names, emails, repo naming |
 | **[REPOS.md](./REPOS.md)** | Canonical `origin`; retired `altruism` GitHub Pages |
+| **[products/altru-scheduler/README.md](./products/altru-scheduler/README.md)** | **Altru Scheduler** booking pilot (`feature/booking-pilot`) |
 
 ---
 
@@ -117,5 +118,7 @@ Read docs/START_HERE.md, docs/INTAKE_AND_LEADS.md, docs/NEXT_STEPS.md, and docs/
 Production: altrudigitech.com on Cloudflare Pages + altrudigitech-studio-worker.
 Intake: StudioIntakeForm on /contact. Turnstile site key: config/turnstile-site-key.mjs.
 ```
+
+**Altru Scheduler (booking pilot):** use branch `feature/booking-pilot` and read `docs/products/altru-scheduler/AGENT-CONTEXT.md` (full doc map in `docs/products/altru-scheduler/README.md`).
 
 Do not commit `.dev.vars`. Rotate `CLOUDFLARE_API_TOKEN` if it was ever exposed.
