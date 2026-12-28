@@ -59,4 +59,4 @@ Until Scheduler is launched and priced, **sales copy stays honest**: Starter inc
 ## Reference demo
 
 - Template: `clients/salon-studio-demo/`  
-- Pilot tenant slug: `velvet-chair-demo` ([DECISIONS.md](./DECISIONS.md) D10)
+- Pilot tenant slug: `altrudigitech-pilot` ([DECISIONS.md](./DECISIONS.md) D10)

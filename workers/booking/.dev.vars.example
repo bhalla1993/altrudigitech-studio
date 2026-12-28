@@ -1,0 +1,18 @@
+# Copy to workers/booking/.dev.vars (gitignored)
+
+# Booking emails only (not lead form). Modes: off | log | resend
+# off — no Resend (pilot load testing); log — print in wrangler terminal; resend — send mail
+BOOKING_NOTIFY_MODE=off
+
+# Pilot / production secrets (deploy-booking.sh syncs when set)
+TURNSTILE_SECRET_KEY=
+RESEND_API_KEY=
+# BOOKING_NOTIFY_MODE=resend
+
+# Optional if tenant.owner_email is empty in D1
+# BOOKING_OWNER_FALLBACK=hello@altrudigitech.com
+
+# Admin UI at /admin/ (Day 6)
+ADMIN_PILOT_PASSWORD=change-me-local
+
+ALLOW_BOOKING_DEV_SKIP_TURNSTILE=true

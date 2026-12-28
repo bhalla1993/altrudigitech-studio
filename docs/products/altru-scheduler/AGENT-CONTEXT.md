@@ -59,8 +59,8 @@ git checkout feature/booking-pilot && git merge main
 ## Locked decisions quick reference
 
 - Toronto timezone; UTC in DB · 30-min slots · one chair · no Stripe/SMS/GCal v0  
-- Pilot tenant: `velvet-chair-demo`  
-- Host: `book.altrudigitech.com` (see O1 in DECISIONS)
+- Pilot tenant: `altrudigitech-pilot`  
+- P0 host: workers.dev (`altrudigitech-booking-pilot.shiva-bhalla.workers.dev`, D22); target `book.altrudigitech.com` when real client (O1)
 
 ## Scope creep
 

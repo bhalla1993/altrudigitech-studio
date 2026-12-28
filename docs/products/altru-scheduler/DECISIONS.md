@@ -1,7 +1,7 @@
 # Locked decisions — Altru Scheduler
 
 **Status:** Pilot  
-**Last updated:** 2026-12-25  
+**Last updated:** 2026-12-28  
 
 Change **D1–D20** only deliberately: edit this file, bump **Last updated**, and note reason in [BUILD-PLAN.md](./BUILD-PLAN.md) progress or a git commit message.
 
@@ -18,7 +18,7 @@ Change **D1–D20** only deliberately: edit this file, bump **Last updated**, an
 | **D7** | Slot grid: **30 minutes** | Simple availability; owner may document change in BUILD-PLAN only if still 30-min aligned |
 | **D8** | **Single implicit resource** per tenant in v0 (“one chair”) | No staff calendar UI in MVP |
 | **D9** | **Multi-tenant data model:** `tenant_id` on all tenant-owned rows; public URLs use **slug** | One DB for pilot |
-| **D10** | Pilot tenant slug: **`velvet-chair-demo`** | Pairs with salon-studio-demo |
+| **D10** | Pilot tenant slug: **`altrudigitech-pilot`** (was `velvet-chair-demo`; generic for studio pilot, not salon demo CTA) |
 | **D11** | Admin auth v0: **`ADMIN_PILOT_PASSWORD`** env (HTTP basic or form gate) | Speed; magic link in ROADMAP P3 |
 | **D12** | Public book POST: **Turnstile** + light rate limit | Reuse studio patterns |
 | **D13** | Notifications v0: **Resend email** only (guest + owner); **no SMS** | Cost + scope |
@@ -29,15 +29,17 @@ Change **D1–D20** only deliberately: edit this file, bump **Last updated**, an
 | **D18** | Marketing + `/sites/*` deploy only from **`main`**; salon “Book” CTA to pilot merges when owner approves | Pages Git integration |
 | **D19** | Appointment **PII** (name, email, phone): pilot testing with fake or own inboxes; public launch needs privacy/terms update | PIPEDA awareness |
 | **D20** | BUILD-PLAN tasks may flex; changing D1–D19 requires updating **this file** | Prevent silent drift |
+| **D21** | **P0 = private pilot** (`noindex`, unlinked). **Salon-studio-demo keeps mock book UI** — no live CTA on `main`/demo until owner approves merge ([D18]) | Limit misuse; Reels use mock |
+| **D22** | **P0 live URL:** `https://altrudigitech-booking-pilot.shiva-bhalla.workers.dev` (Worker + D1 on personal CF account). **`book.altrudigitech.com` deferred** until first real client: move Worker + D1 to studio account, enable route ([BUILD-PLAN.md](./BUILD-PLAN.md) deferred section) | Zone + `*.altrudigitech.com` live on studio account; workers.dev sufficient for private pilot |
 
-## Open (not locked — resolve during build)
+## Open items — resolved (defaults kept, 2026-12-28)
 
-| ID | Question | Default if no decision |
-|----|----------|------------------------|
-| **O1** | Subdomain: `book` vs `scheduler` | `book.altrudigitech.com` |
-| **O2** | Public UI: static HTML served by Worker vs small bundled app | Static HTML + vanilla JS first |
-| **O3** | Worker service name in Wrangler | `altrudigitech-booking-pilot` |
-| **O4** | Route pattern | `book.altrudigitech.com/*` dedicated route |
+| ID | Decision |
+|----|----------|
+| **O1** | Target hostname `book.altrudigitech.com` (production branding; **not** P0 — use workers.dev per D22) |
+| **O2** | Static HTML + vanilla JS served by booking Worker |
+| **O3** | Worker `altrudigitech-booking-pilot` |
+| **O4** | Route `book.altrudigitech.com/*` |
 
 ## Resolved elsewhere
 

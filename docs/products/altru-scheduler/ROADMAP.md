@@ -14,9 +14,13 @@
 
 ## P0 exit criteria → enter P1
 
-- BUILD-PLAN north star complete ([MVP-SCOPE.md](./MVP-SCOPE.md))  
+- BUILD-PLAN north star complete ([MVP-SCOPE.md](./MVP-SCOPE.md)) — **workers.dev pilot OK**; `book.*` not required (D22)  
 - README in `workers/booking/` with deploy steps  
-- Owner recording ≤ 3 min demo for Reels/pitch  
+- Owner recording ≤ 3 min demo for Reels/pitch (mock booking on demo site; optional workers.dev clip private)  
+
+## Post-P0 — custom domain (when first real client)
+
+See [BUILD-PLAN.md](./BUILD-PLAN.md) **Deferred: `book.altrudigitech.com`**: studio-account D1, route, migrate data if needed. **No paid D1 tier** required at pilot scale ([OPS-AND-COSTS.md](./OPS-AND-COSTS.md)).
 
 ## P1 exit criteria → enter P2
 
@@ -45,4 +49,6 @@
 
 | Date | Change |
 |------|--------|
+| 2026-12-28 | P0 pilot on **workers.dev**; `book.*` deferred to first real client (D22); emails + phone smoke OK |
+| 2026-12-28 | P0 private pilot locked; no salon live CTA this sprint (D21) |
 | 2026-12-25 | Initial roadmap with P0–P6 |

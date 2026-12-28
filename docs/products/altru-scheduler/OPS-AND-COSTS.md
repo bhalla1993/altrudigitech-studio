@@ -11,7 +11,7 @@
 | D1 | **$0** typical | Free: 5M rows read/day; 100k writes/day |
 | Turnstile | **$0** | |
 | Resend | **$0** tier | Watch daily send limits during testing |
-| New domain | **$0** | Use `book.altrudigitech.com` on existing zone |
+| New domain | **$0** | P0 on workers.dev; `book.altrudigitech.com` subdomain when ready (no extra registrar) |
 | Stripe / Twilio | **$0** | Off in v0 |
 | **Workers Paid** | **$0 until you opt in** | **~$5 USD/mo** — not automatic |
 

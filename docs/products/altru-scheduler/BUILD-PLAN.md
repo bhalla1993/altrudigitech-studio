@@ -8,27 +8,40 @@
 
 | Field | Value |
 |-------|--------|
-| **Current day** | — |
-| **Last completed** | Docs + branch (2026-12-25) |
+| **Current day** | **8 → 9–10** |
+| **Last completed** | Day 8: live pilot on **workers.dev**; book + admin + Resend (guest + owner) on phone; owner inbox `altrudigitech.studio@gmail.com` (migration `0004`) |
 | **Blocked** | — |
-| **Notes** | |
+| **Notes** | **`book.altrudigitech.com` deferred** until first real client — [Deferred: custom domain](#deferred-bookaltrudigitechcom-first-real-client). Pilot URL: `https://altrudigitech-booking-pilot.shiva-bhalla.workers.dev` |
+
+## Pilot mode (locked 2026-12-28)
+
+**Private pilot** — not marketed, not linked from marketing or `salon-studio-demo`.
+
+| Do | Do not (this sprint) |
+|----|----------------------|
+| Pilot on **workers.dev** for book + admin + email testing | Link live book URL from salon-studio-demo or `main` Pages |
+| `noindex` + robots on book HTML; Turnstile + rate limits | Treat URL as “secret” — anyone with the link can book |
+| Resend on pilot (guest + owner on book/cancel) | Expose as “live booking” on Reels/GBP |
+| LTE / phone tests (you only; share workers.dev ad hoc if needed) | Merge salon CTA or `book.*` until real client ([D22](./DECISIONS.md)) |
+
+See [DECISIONS.md](./DECISIONS.md) **D21**, **D22**, and Day 8 checklist below.
 
 ## North star (end of Day 10)
 
-- [ ] Deployed pilot: service → date → time → submit → confirmation  
-- [ ] D1 row + Resend (guest + owner)  
-- [ ] Admin list + cancel  
-- [ ] Salon demo can link to pilot URL (merge to `main` when approved)  
-- [ ] 5 phone tests + 1 failed double-book  
+- [x] Deployed **private** pilot on **workers.dev**: service → date → time → submit → confirmation  
+- [x] D1 row + Resend (guest + owner) on pilot  
+- [x] Admin list + cancel on pilot  
+- [ ] 5 phone tests + 1 failed double-book (on pilot)  
+- [x] Salon **mock** book UI unchanged on demo (**post-pilot:** wire CTA when approved; **`book.*`** when real client — D22)  
 
-**Not in 10 days:** Stripe, SMS, GCal, multi-staff.
+**Not in 10 days:** Stripe, SMS, GCal, multi-staff, public salon hook.
 
 ---
 
 ## Before Day 1 (30–60 min)
 
 - [x] Docs + `feature/booking-pilot` branch  
-- [ ] Confirm O1/O2 in [DECISIONS.md](./DECISIONS.md) if deviating from defaults  
+- [x] O1/O2 confirmed — defaults kept (`book.altrudigitech.com`, static HTML + JS); see [DECISIONS.md](./DECISIONS.md)  
 
 ---
 
@@ -36,13 +49,13 @@
 
 **Outcome:** `wrangler dev` health; D1 migration v1; seed.
 
-- [ ] `workers/booking/` scaffold (mirror lead-form layout)  
-- [ ] `wrangler.toml` + `GET /health`  
-- [ ] D1 create (local + remote pilot)  
-- [ ] Migration: tenants, services, business_hours, appointments  
-- [ ] Seed `velvet-chair-demo`  
-- [ ] `workers/booking/README.md` — run + migrate commands  
-- [ ] `package.json` scripts: `dev:booking`, `deploy:booking` (names ok)
+- [x] `workers/booking/` scaffold (mirror lead-form layout)  
+- [x] `wrangler.toml` + `GET /health`  
+- [x] D1 create (local + remote pilot)  
+- [x] Migration: tenants, services, business_hours, appointments  
+- [x] Seed `altrudigitech-pilot`  
+- [x] `workers/booking/README.md` — run + migrate commands  
+- [x] `package.json` scripts: `dev:booking`, `deploy:booking` (names ok)
 
 ---
 
@@ -50,10 +63,11 @@
 
 **Outcome:** `curl` returns slots for a date.
 
-- [ ] `GET /v1/t/{slug}/services`  
-- [ ] Slot generator (30 min, hours, overlaps)  
-- [ ] Manual tests: closed day; booked slot removed  
-- [ ] UTC storage + Toronto date input documented in code comments  
+- [x] `GET /v1/t/{slug}/services`  
+- [x] `GET /v1/t/{slug}/slots?date=&service_id=`  
+- [x] Slot generator (30 min, hours, overlaps)  
+- [x] Manual tests: closed day; booked slot removed  
+- [x] UTC storage + Toronto date input documented in code comments  
 
 ---
 
@@ -61,10 +75,10 @@
 
 **Outcome:** Create appointment; reject double book.
 
-- [ ] `POST /v1/t/{slug}/appointments`  
-- [ ] Turnstile verify  
-- [ ] Rate limit (IP or email)  
-- [ ] 409 when slot taken  
+- [x] `POST /v1/t/{slug}/appointments`  
+- [x] Turnstile verify  
+- [x] Rate limit (IP or email)  
+- [x] 409 when slot taken  
 
 ---
 
@@ -72,9 +86,9 @@
 
 **Outcome:** Mobile HTML book flow end-to-end locally.
 
-- [ ] Pages: service → date → time → details → done  
-- [ ] Error UX for 409/400  
-- [ ] Match salon palette loosely (optional)  
+- [x] Pages: service → date → time → details → done  
+- [x] Error UX for 409/400  
+- [x] Match salon palette loosely (optional)  
 
 ---
 
@@ -82,9 +96,9 @@
 
 **Outcome:** Emails on book; 3 manual bookings.
 
-- [ ] Resend guest + owner templates (text OK)  
-- [ ] `.dev.vars` secrets wired  
-- [ ] Fix top 3 bugs from testing  
+- [x] Resend guest + owner templates (text OK)  
+- [x] Local `BOOKING_NOTIFY_MODE=log` → wrangler terminal; pilot `resend` + secrets  
+- [x] Fix top 3 bugs from testing (as you find them in E2E)  
 
 ---
 
@@ -92,9 +106,10 @@
 
 **Outcome:** See and cancel appointments.
 
-- [ ] `ADMIN_PILOT_PASSWORD` gate  
-- [ ] List by date range  
-- [ ] Cancel → status + freed slot  
+- [x] `ADMIN_PILOT_PASSWORD` gate  
+- [x] List by date range  
+- [x] Cancel → status + freed slot  
+- [x] Cancel emails — same as book (`log` locally / Resend on pilot; guest + owner)  
 
 ---
 
@@ -102,31 +117,59 @@
 
 **Outcome:** Edit hours/services without SQL.
 
-- [ ] Minimal hours editor  
-- [ ] Minimal services editor  
-- **OR** defer: seed/SQL only (note in Progress)  
+- [x] Minimal hours editor  
+- [x] Minimal services editor  
 
 ---
 
-## Day 8 — Deploy pilot CF (4–6 h)
+## Day 7b — Pre-deploy readiness (optional, 1–2 h)
 
-**Outcome:** Live on `book.altrudigitech.com`.
+**Outcome:** No surprises on first `deploy:booking`.
 
-- [ ] Deploy Worker + D1 bindings  
-- [ ] Production secrets  
-- [ ] DNS route  
-- [ ] `noindex` / robots  
-- [ ] Smoke test from phone (LTE)  
+- [x] `npm run booking:d1:migrate:remote` — remote D1 matches local migrations + seed  
+- [x] Root `.dev.vars`: secrets + strong **`ADMIN_PILOT_PASSWORD`**  
+- [x] Turnstile: **`altrudigitech-booking-pilot.shiva-bhalla.workers.dev`** (and optionally `book.*` later)  
+- [x] `[[routes]]` for `book.*` **left commented** — workers.dev pilot ([D22](./DECISIONS.md))  
 
 ---
 
-## Day 9 — Salon hook + polish (4–6 h)
+## Day 8 — Deploy private pilot CF (4–6 h)
 
-**Outcome:** Pitch-ready path from demo template.
+**Outcome:** Live pilot for owner testing (`noindex`, unlinked). **P0 uses workers.dev**; `book.altrudigitech.com` is [deferred](#deferred-bookaltrudigitechcom-first-real-client).
 
-- [ ] `salon-studio-demo` book CTA → pilot (on feature branch)  
-- [ ] Decide mock vs live label for Reels  
-- [ ] Short screen recording for yourself  
+- [x] Deploy Worker + D1 bindings (`npm run deploy:booking`)  
+- [x] Production secrets on **booking** Worker: `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `ADMIN_PILOT_PASSWORD`, `STUDIO_LEAD_EMAIL`  
+- [x] Worker var `BOOKING_NOTIFY_MODE=resend` on pilot (not `log`)  
+- [x] Do **not** set `ALLOW_BOOKING_DEV_SKIP_TURNSTILE` in production  
+- [x] **Deferred:** DNS route `book.altrudigitech.com/*` (studio CF account + D1 — D22)  
+- [x] `noindex` (HTML) + `robots.txt` on book host  
+- [x] Smoke test from phone: book + email + `/admin/` cancel  
+
+---
+
+## Deferred: `book.altrudigitech.com` (first real client)
+
+Do **when you have a real scheduler client** (or want on-brand URL), not required for P0.
+
+- [ ] Create D1 `altrudigitech-booking-pilot` on **studio** Cloudflare account (`b192fda0…`; zone owner)  
+- [ ] Update `workers/booking/wrangler.toml`: `account_id`, `database_id`; `npm run booking:d1:migrate:remote`  
+- [ ] Deploy with API token that has **Workers + D1** edit on studio account (or `wrangler login` as studio)  
+- [ ] Uncomment `[[routes]]` `book.altrudigitech.com/*`; resolve precedence vs lead Worker `*.altrudigitech.com`  
+- [ ] Turnstile hostname **`book.altrudigitech.com`**; smoke book + admin + email on LTE  
+- [ ] Optional: export/copy appointment rows from personal-account D1 if needed  
+
+Details: `workers/booking/README.md` — **Cloudflare accounts**.
+
+---
+
+## Day 9 — Pitch materials (private pilot) (4–6 h)
+
+**Outcome:** Demo story without exposing live booking publicly.
+
+- [x] **Deferred:** `salon-studio-demo` book CTA → pilot — keep **mock** in-template book UI for Reels/portfolio  
+- [ ] Label strategy: Reels/site say **mock booking** / “concept”; live `book.*` URL **not** in public copy this sprint  
+- [ ] Optional: short screen recording using **unlisted** workers.dev pilot URL (for you only)  
+- [ ] Note in ROADMAP or DECISIONS when to wire salon CTA (`main` + owner approval)  
 
 ---
 
@@ -146,7 +189,7 @@
 1. **Never cut:** Day 2 slots, Day 3 POST, Day 8 deploy  
 2. **Cut first:** Day 7 admin config  
 3. **Cut second:** Email HTML → plain text only  
-4. **Cut third:** Salon polish → plain link only  
+4. **Cut third:** Salon polish → defer live CTA (already deferred for private pilot)  
 
 ## Daily rhythm (4–6 h)
 

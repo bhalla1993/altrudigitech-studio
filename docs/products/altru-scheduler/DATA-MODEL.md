@@ -9,7 +9,7 @@
 | Column | Type | Notes |
 |--------|------|--------|
 | `id` | TEXT PK | UUID |
-| `slug` | TEXT UNIQUE | e.g. `velvet-chair-demo` |
+| `slug` | TEXT UNIQUE | e.g. `altrudigitech-pilot` |
 | `display_name` | TEXT | Velvet Chair Studio |
 | `owner_email` | TEXT | Resend “owner notification” |
 | `timezone` | TEXT | Default `America/Toronto` |
@@ -72,7 +72,7 @@ For `date` (local) + `service.duration_minutes`:
 
 ## Seed data (pilot)
 
-Tenant `velvet-chair-demo` — align services with salon-studio-demo menu subset:
+Tenant `altrudigitech-pilot` — pilot seed services (salon-style menu for demos):
 
 - Gel manicure — 50 min  
 - Cut and finish — 75 min  

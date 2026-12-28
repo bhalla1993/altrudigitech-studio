@@ -25,7 +25,7 @@ Config: `config/hosts.json` — FQDN → `slug`, `client_id`, `lead_email`.
 ```text
 ┌────────────────────────────────────────┐
 │  Worker: altrudigitech-booking-pilot    │  ← workers/booking/
-│  Route: book.altrudigitech.com/*        │     (O1/O4 in DECISIONS)
+│  Route: workers.dev (P0); book.* later    │     (D22 / O1–O4)
 │  Static public + admin HTML (v0)        │
 │  REST JSON /v1/...                      │
 └───────────────┬────────────────────────┘
@@ -54,7 +54,7 @@ Pilot booking can deploy from **`feature/booking-pilot`** without merging salon 
 
 ## Request flow (public book)
 
-1. Browser loads `https://book.altrudigitech.com/t/{slug}/` (exact path TBD in [API.md](./API.md)).  
+1. Browser loads `/t/{slug}/` on pilot host (workers.dev P0; `book.*` later — [API.md](./API.md)).  
 2. JS loads services → user picks date → `GET` slots.  
 3. User submits → Turnstile token → `POST` appointment.  
 4. Worker validates slot, inserts row, sends 2 emails, returns confirmation JSON/HTML.

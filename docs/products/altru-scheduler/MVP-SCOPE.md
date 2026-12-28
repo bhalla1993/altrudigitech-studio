@@ -6,7 +6,7 @@
 
 | Area | Deliverable |
 |------|-------------|
-| **Tenancy** | Tenants by slug; seed `velvet-chair-demo` |
+| **Tenancy** | Tenants by slug; seed `altrudigitech-pilot` |
 | **Services** | Name, duration (minutes), optional price label |
 | **Hours** | Weekly open hours per tenant; closed days = no slots |
 | **Blackouts** | Optional: manual blocked dates (minimal v0: weekly hours only OK for Day 1–7) |
@@ -17,8 +17,8 @@
 | **Admin config (minimal)** | Edit weekly hours + services OR seed-only if behind schedule ([BUILD-PLAN.md](./BUILD-PLAN.md) Day 7) |
 | **Email** | Resend: guest confirmation + owner notification (plain text OK) |
 | **Abuse** | Turnstile on book POST; basic rate limit |
-| **Deploy** | D1 + Worker on Cloudflare pilot host; `noindex` |
-| **Demo hook** | `salon-studio-demo` primary book CTA → pilot URL (when owner approves merge to `main`) |
+| **Deploy** | D1 + Worker on **workers.dev** (P0); `noindex`; **private pilot** (unlinked). `book.altrudigitech.com` when real client — [D22](./DECISIONS.md) · [BUILD-PLAN.md](./BUILD-PLAN.md) |
+| **Demo hook** | **Deferred (D21):** salon-studio-demo stays **mock** book UI; live CTA → pilot only after owner approves merge to `main` |
 
 ## Out of scope (v0 — do not build without DECISIONS update)
 

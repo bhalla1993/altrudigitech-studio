@@ -1,6 +1,6 @@
 # HTTP API — v0 sketch
 
-**Base (pilot):** `https://book.altrudigitech.com` (O1)  
+**Base (P0 pilot):** `https://altrudigitech-booking-pilot.shiva-bhalla.workers.dev` (D22). **Production target:** `https://book.altrudigitech.com` (O1, deferred).  
 **Prefix:** `/v1`
 
 All public routes resolve tenant by **`slug`** in path. Admin routes under `/admin` with auth.
@@ -13,7 +13,7 @@ All public routes resolve tenant by **`slug`** in path. Admin routes under `/adm
 
 ### `GET /v1/t/{slug}/services`
 
-- **200** `{ "services": [ { "id", "name", "duration_minutes", "price_label" } ] }`
+- **200** `{ "services": [...], "timezone", "closed_weekdays", "display_name", "contact_email" }` — active services only; empty `services` when none are bookable (public UI shows contact message using `display_name` / `contact_email`)
 - **404** unknown slug
 
 ### `GET /v1/t/{slug}/slots?date=YYYY-MM-DD&service_id=...`
