@@ -63,6 +63,7 @@ function bookPageHtml({ slug, displayName, turnstileSiteKey }) {
         <h2>Pick a date</h2>
         <p class="hint">Step 2 of 4 · Times are in Toronto</p>
         <p id="date-closed-hint" class="hint hidden"></p>
+        <p id="date-horizon-hint" class="hint">You can book up to 90 days ahead.</p>
         <label for="date-input">Date</label>
         <div class="date-field">
           <input id="date-input" type="date" required />

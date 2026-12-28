@@ -78,7 +78,7 @@ Book: `/t/altrudigitech-pilot` · Admin: `/admin/`. Turnstile must allow the wor
 **Cloudflare accounts:** Zone on studio (`b192fda0…`); P0 D1 + Worker on personal (`e27f072…`) via `account_id`. `deploy:booking` unsets `CLOUDFLARE_API_TOKEN` so OAuth matches personal account.
 
 ```bash
-npm run booking:d1:migrate   # includes 0003 rate_limits + unique slot index
+npm run booking:d1:migrate   # through 0006 booking_horizon_days (D23, default 90)
 ```
 
 Remote D1 (once per account):

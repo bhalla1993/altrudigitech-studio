@@ -63,13 +63,19 @@ function adminPageHtml({ defaultTenant }) {
       <div id="tab-appointments" class="card tab-panel">
         <h2>Appointments</h2>
         <form id="filter-form" class="filters">
-          <label>From
-            <input id="filter-from" name="from" type="date" required />
-          </label>
-          <label>To
-            <input id="filter-to" name="to" type="date" required />
-          </label>
-          <label>Status
+          <div class="filter-field">
+            <label for="filter-from">From</label>
+            <div class="date-field">
+              <input id="filter-from" name="from" type="date" required />
+            </div>
+          </div>
+          <div class="filter-field">
+            <label for="filter-to">To</label>
+            <div class="date-field">
+              <input id="filter-to" name="to" type="date" required />
+            </div>
+          </div>
+          <label class="filter-field filter-field--select">Status
             <select id="filter-status" name="status">
               <option value="all">All</option>
               <option value="confirmed" selected>Confirmed only</option>

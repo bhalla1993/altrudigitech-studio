@@ -1,6 +1,9 @@
 export async function getTenantBySlug(db, slug) {
   return db
-    .prepare('SELECT id, slug, display_name, owner_email, timezone FROM tenants WHERE slug = ?')
+    .prepare(
+      `SELECT id, slug, display_name, owner_email, timezone, booking_horizon_days
+       FROM tenants WHERE slug = ?`,
+    )
     .bind(slug)
     .first()
 }
@@ -195,6 +198,27 @@ export async function listConfirmedAppointmentsOverlapping(db, tenantId, dayStar
          AND end_at > ?`,
     )
     .bind(tenantId, dayEndUtc, dayStartUtc)
+    .all()
+  return results ?? []
+}
+
+/** Confirmed appointments whose start falls on the local calendar day (UTC bounds). */
+export async function listConfirmedAppointmentsStartingOnLocalDay(
+  db,
+  tenantId,
+  dayStartUtc,
+  dayEndUtc,
+) {
+  const { results } = await db
+    .prepare(
+      `SELECT guest_email, guest_phone
+       FROM appointments
+       WHERE tenant_id = ?
+         AND status = 'confirmed'
+         AND start_at >= ?
+         AND start_at < ?`,
+    )
+    .bind(tenantId, dayStartUtc, dayEndUtc)
     .all()
   return results ?? []
 }

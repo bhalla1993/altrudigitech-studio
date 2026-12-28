@@ -49,6 +49,7 @@ See [BUILD-PLAN.md](./BUILD-PLAN.md) **Deferred: `book.altrudigitech.com`**: stu
 
 | Date | Change |
 |------|--------|
+| 2026-12-28 | **D23** book-ahead 90d; **D24** one guest booking per local day (email/phone) |
 | 2026-12-28 | P0 pilot on **workers.dev**; `book.*` deferred to first real client (D22); emails + phone smoke OK |
 | 2026-12-28 | P0 private pilot locked; no salon live CTA this sprint (D21) |
 | 2026-12-25 | Initial roadmap with P0–P6 |

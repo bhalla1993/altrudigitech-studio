@@ -7,6 +7,11 @@ import {
   listClosedWeekdays,
   listConfirmedAppointmentsOverlapping,
 } from './db.js'
+import {
+  bookingHorizonForTenant,
+  isDateWithinBookingHorizon,
+  resolveBookingHorizonDays,
+} from './booking-horizon.js'
 import { buildSlotsForDate, dayBoundsUtcIso } from './slots.js'
 import { isValidDateString, weekdayForLocalDate } from './timezone.js'
 import { json } from './http.js'
@@ -36,13 +41,15 @@ export async function handleTenantApi(request, env, path) {
       listActiveServices(env.DB, tenant.id),
       listClosedWeekdays(env.DB, tenant.id),
     ])
-    const timeZone = tenant.timezone || env.DEFAULT_TIMEZONE || 'America/Toronto'
+    const horizon = bookingHorizonForTenant(tenant)
     return json({
       services,
-      timezone: timeZone,
+      timezone: horizon.timeZone,
       closed_weekdays: closedWeekdays,
       display_name: tenant.display_name,
       contact_email: tenant.owner_email || null,
+      booking_horizon_days: horizon.booking_horizon_days,
+      max_booking_date: horizon.max_booking_date,
     })
   }
 
@@ -71,6 +78,18 @@ async function handleSlots(request, env, tenant) {
   }
 
   const timeZone = tenant.timezone || env.DEFAULT_TIMEZONE || 'America/Toronto'
+  const horizonDays = resolveBookingHorizonDays(tenant)
+  if (!isDateWithinBookingHorizon(dateStr, timeZone, horizonDays)) {
+    return json(
+      {
+        error: 'date_beyond_horizon',
+        message: `Choose a date within the next ${horizonDays} days`,
+        max_booking_date: bookingHorizonForTenant(tenant).max_booking_date,
+      },
+      400,
+    )
+  }
+
   const weekday = weekdayForLocalDate(dateStr, timeZone)
   if (weekday == null) {
     return json({ error: 'invalid_date' }, 400)

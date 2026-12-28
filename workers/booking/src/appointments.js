@@ -6,6 +6,8 @@ import {
   listConfirmedAppointmentsOverlapping,
 } from './db.js'
 import { checkBookingRateLimits } from './rate-limit.js'
+import { isDateWithinBookingHorizon, resolveBookingHorizonDays } from './booking-horizon.js'
+import { findSameDayGuestBookingConflict } from './guest-booking-rules.js'
 import { buildSlotsForDate, dayBoundsUtcIso } from './slots.js'
 import { shouldVerifyTurnstile, verifyTurnstile } from './turnstile.js'
 import { formatLocalDate, isValidDateString, weekdayForLocalDate } from './timezone.js'
@@ -71,6 +73,11 @@ export async function validateSlotBookable(db, tenant, service, startAtIso, nowM
   const dateStr = formatLocalDate(timeZone, startMs)
   if (!isValidDateString(dateStr)) {
     return { ok: false, error: 'invalid_slot', status: 400 }
+  }
+
+  const horizonDays = resolveBookingHorizonDays(tenant)
+  if (!isDateWithinBookingHorizon(dateStr, timeZone, horizonDays, nowMs)) {
+    return { ok: false, error: 'date_beyond_horizon', status: 400 }
   }
 
   const weekday = weekdayForLocalDate(dateStr, timeZone)
@@ -149,6 +156,23 @@ export async function handleCreateAppointment(request, env, tenant) {
   }
 
   const { endAtIso, timeZone } = slotCheck
+
+  const sameDay = await findSameDayGuestBookingConflict(env.DB, tenant, startAt, {
+    guestEmail,
+    guestPhone,
+  })
+  if (sameDay) {
+    return json(
+      {
+        error: 'guest_already_booked_today',
+        message:
+          'You already have an appointment that day. Contact the studio if you need to change it.',
+        local_date: sameDay.local_date,
+      },
+      409,
+    )
+  }
+
   const overlap = await hasConfirmedOverlap(env.DB, tenant.id, startAt, endAtIso)
   if (overlap) {
     return json({ error: 'slot_taken' }, 409)

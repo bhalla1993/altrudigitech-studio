@@ -1,5 +1,5 @@
 /* Text-like fields across login, filters, hours, services (password has no match in styles.css) */
-.admin-shell input:not([type='checkbox']):not([type='hidden']):not([type='radio']),
+.admin-shell input:not([type='checkbox']):not([type='hidden']):not([type='radio']):not([type='date']),
 .admin-shell select {
   width: 100%;
   max-width: 100%;
@@ -15,7 +15,7 @@
   color: var(--ink);
 }
 
-.admin-shell input:not([type='checkbox']):not([type='hidden']):not([type='radio']):focus,
+.admin-shell input:not([type='checkbox']):not([type='hidden']):not([type='radio']):not([type='date']):focus,
 .admin-shell select:focus {
   outline: none;
   border-color: var(--copper);
@@ -69,6 +69,11 @@
   max-width: 40rem;
   margin: 0 auto;
   padding: 1.25rem 1.1rem calc(2rem + env(safe-area-inset-bottom));
+  overflow-x: clip;
+}
+
+.admin-shell .card {
+  overflow-x: clip;
 }
 
 .admin-brand {
@@ -423,18 +428,34 @@ button.sm {
   display: grid;
   gap: 0.65rem;
   margin-bottom: 1rem;
+  min-width: 0;
 }
 
-.filters label {
-  display: grid;
-  gap: 0.3rem;
+.filter-field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.filter-field > label {
+  display: block;
+  margin-bottom: 0.3rem;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-soft);
 }
 
-.filters input[type='date'] {
-  margin-top: 0.1rem;
+.filter-field--select {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.filters .date-field {
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .filters button.primary {

@@ -3,7 +3,7 @@
 **Status:** Pilot  
 **Last updated:** 2026-12-28  
 
-Change **D1–D20** only deliberately: edit this file, bump **Last updated**, and note reason in [BUILD-PLAN.md](./BUILD-PLAN.md) progress or a git commit message.
+Change **D1–D24** only deliberately: edit this file, bump **Last updated**, and note reason in [BUILD-PLAN.md](./BUILD-PLAN.md) progress or a git commit message.
 
 ## Locked (D1–D20)
 
@@ -28,9 +28,25 @@ Change **D1–D20** only deliberately: edit this file, bump **Last updated**, an
 | **D17** | **Do not touch** `clients/shanaya/`, `clients/pracheenart/` for scheduler work; avoid unrelated edits to `workers/lead-form/` | Live / active client paths |
 | **D18** | Marketing + `/sites/*` deploy only from **`main`**; salon “Book” CTA to pilot merges when owner approves | Pages Git integration |
 | **D19** | Appointment **PII** (name, email, phone): pilot testing with fake or own inboxes; public launch needs privacy/terms update | PIPEDA awareness |
-| **D20** | BUILD-PLAN tasks may flex; changing D1–D19 requires updating **this file** | Prevent silent drift |
+| **D20** | BUILD-PLAN tasks may flex; changing D1–D24 requires updating **this file** | Prevent silent drift |
 | **D21** | **P0 = private pilot** (`noindex`, unlinked). **Salon-studio-demo keeps mock book UI** — no live CTA on `main`/demo until owner approves merge ([D18]) | Limit misuse; Reels use mock |
 | **D22** | **P0 live URL:** `https://altrudigitech-booking-pilot.shiva-bhalla.workers.dev` (Worker + D1 on personal CF account). **`book.altrudigitech.com` deferred** until first real client: move Worker + D1 to studio account, enable route ([BUILD-PLAN.md](./BUILD-PLAN.md) deferred section) | Zone + `*.altrudigitech.com` live on studio account; workers.dev sufficient for private pilot |
+| **D23** | **Guest book-ahead:** per-tenant `booking_horizon_days` in D1 (default **90**); enforce on book UI `max`, `GET /slots`, and `POST /appointments`. Admin edit of horizon deferred until first paying client | Salons need a finite window; pilot uses 90 for `altrudigitech-pilot` |
+| **D24** | **One chair / one guest per local day:** at most one `confirmed` appointment per tenant per **local calendar day** (tenant TZ) per normalized **email**; if the new booking includes **phone**, also block when another confirmed that day shares the same normalized phone. **409** `guest_already_booked_today` | Reduces double-book abuse; cancel frees the day |
+
+## Guest rules backlog (order — do not skip multi-login)
+
+Single-chair v0; **no** staff logins or employer accounts in Scheduler ([ROADMAP.md](./ROADMAP.md) P3+).
+
+| Step | Item | Status |
+|------|------|--------|
+| 1 | **D23** — `booking_horizon_days` (default 90) + server + UI | Done |
+| 2 | **D24** — one **confirmed** per local day per email (phone when provided) → **409** | Done |
+| 3 | BUILD-PLAN: 5 phone tests + double-book **409** | Open |
+| 4 | Guest **cancel** via signed link in email (no account) | P1 / first beta |
+| 5 | Guest **reschedule** (cancel + rebook or slot picker) | After cancel link |
+| 6 | Admin UI for horizon + rules | When client needs ≠ 90 |
+| 7 | Plan-tier feature flags | **After** priced Scheduler / P2 |
 
 ## Open items — resolved (defaults kept, 2026-12-28)
 

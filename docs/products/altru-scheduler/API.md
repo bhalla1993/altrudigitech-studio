@@ -13,13 +13,13 @@ All public routes resolve tenant by **`slug`** in path. Admin routes under `/adm
 
 ### `GET /v1/t/{slug}/services`
 
-- **200** `{ "services": [...], "timezone", "closed_weekdays", "display_name", "contact_email" }` — active services only; empty `services` when none are bookable (public UI shows contact message using `display_name` / `contact_email`)
+- **200** `{ "services": [...], "timezone", "closed_weekdays", "display_name", "contact_email", "booking_horizon_days", "max_booking_date" }` — active services only; empty `services` when none are bookable (public UI shows contact message using `display_name` / `contact_email`). Horizon per **D23** (default 90 days).
 - **404** unknown slug
 
 ### `GET /v1/t/{slug}/slots?date=YYYY-MM-DD&service_id=...`
 
 - **200** `{ "date", "timezone": "America/Toronto", "slots": [ { "start_at", "end_at" } ] }` (UTC ISO or local+offset — pick one and keep consistent)
-- **400** invalid date or service
+- **400** invalid date, service, or `date_beyond_horizon` (date after tenant `max_booking_date`)
 
 ### `POST /v1/t/{slug}/appointments`
 
@@ -37,7 +37,7 @@ All public routes resolve tenant by **`slug`** in path. Admin routes under `/adm
 ```
 
 - **201** `{ "id", "confirmation": { ... } }`
-- **409** slot no longer available
+- **409** `slot_taken` / `slot_unavailable` — time no longer available; `guest_already_booked_today` — same email (or same phone when provided) already has a **confirmed** booking that local day (**D24**)
 - **400** validation / Turnstile fail
 - **429** rate limited
 

@@ -14,6 +14,8 @@
     displayName: '',
     contactEmail: '',
     servicesAvailable: true,
+    maxBookingDate: '',
+    bookingHorizonDays: 90,
   }
 
   const el = {
@@ -27,6 +29,7 @@
     serviceList: document.getElementById('service-list'),
     dateInput: document.getElementById('date-input'),
     dateClosedHint: document.getElementById('date-closed-hint'),
+    dateHorizonHint: document.getElementById('date-horizon-hint'),
     slotGrid: document.getElementById('slot-grid'),
     slotHint: document.getElementById('slot-hint'),
     form: document.getElementById('details-form'),
@@ -61,6 +64,8 @@
     const map = {
       slot_unavailable: 'That time is no longer available. Pick another slot.',
       slot_taken: 'Someone just booked that time. Please choose another.',
+      guest_already_booked_today:
+        'You already have an appointment that day. Contact the studio if you need to change it.',
       rate_limited: 'Too many attempts. Wait a bit and try again.',
       invalid_email: 'Enter a valid email address.',
       invalid_service: 'That service is not available.',
@@ -138,14 +143,30 @@
     return dt.toISOString().slice(0, 10)
   }
 
+  function applyDateInputBounds() {
+    const today = torontoToday()
+    el.dateInput.min = today
+    if (state.maxBookingDate) {
+      el.dateInput.max = state.maxBookingDate
+    }
+  }
+
+  function updateDateHorizonHint() {
+    if (!el.dateHorizonHint) return
+    const days = state.bookingHorizonDays || 90
+    el.dateHorizonHint.textContent = `You can book up to ${days} days ahead.`
+  }
+
   function nextOpenDate(fromDateStr) {
     const closed = state.closedWeekdays || []
+    const max = state.maxBookingDate || addDays(fromDateStr, 90)
     let d = fromDateStr
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 120; i++) {
+      if (d > max) return fromDateStr <= max ? fromDateStr : max
       if (!closed.includes(torontoWeekday(d))) return d
       d = addDays(d, 1)
     }
-    return fromDateStr
+    return fromDateStr <= max ? fromDateStr : max
   }
 
   function updateDateClosedHint() {
@@ -262,10 +283,13 @@
     state.displayName = data.display_name || ''
     state.contactEmail = data.contact_email || ''
     renderServices(data.services)
+    state.bookingHorizonDays = data.booking_horizon_days ?? 90
+    state.maxBookingDate = data.max_booking_date || ''
     updateDateClosedHint()
+    updateDateHorizonHint()
     const today = torontoToday()
     const openDefault = nextOpenDate(today)
-    el.dateInput.min = today
+    applyDateInputBounds()
     el.dateInput.value = openDefault
   }
 
@@ -388,7 +412,9 @@
         </dl>`
       showStep(5)
     } catch (err) {
-      if (err.status === 409) {
+      if (err.status === 409 && err.code === 'guest_already_booked_today') {
+        showAlert(err.message, 'error')
+      } else if (err.status === 409) {
         showAlert(err.message, 'error')
         state.slot = null
         state.slotsCacheKey = ''
@@ -440,7 +466,7 @@
     state.slotsCache = null
     el.form.reset()
     const today = torontoToday()
-    el.dateInput.min = today
+    applyDateInputBounds()
     el.dateInput.value = nextOpenDate(today)
     loadServices().catch((err) => showAlert(err.message, 'error'))
     showStep(1)

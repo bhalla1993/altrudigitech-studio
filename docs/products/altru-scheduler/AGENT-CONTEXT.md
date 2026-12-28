@@ -60,7 +60,8 @@ git checkout feature/booking-pilot && git merge main
 
 - Toronto timezone; UTC in DB · 30-min slots · one chair · no Stripe/SMS/GCal v0  
 - Pilot tenant: `altrudigitech-pilot`  
-- P0 host: workers.dev (`altrudigitech-booking-pilot.shiva-bhalla.workers.dev`, D22); target `book.altrudigitech.com` when real client (O1)
+- P0 host: workers.dev (`altrudigitech-booking-pilot.shiva-bhalla.workers.dev`, D22); target `book.altrudigitech.com` when real client (O1)  
+- Guest rules: **D23** 90-day horizon; **D24** one confirmed booking per local day per email (phone when provided) — see DECISIONS backlog for cancel link next
 
 ## Scope creep
 

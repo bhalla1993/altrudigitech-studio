@@ -176,14 +176,17 @@ input[type='tel'] {
 
 /* Border on wrapper so iOS date control cannot paint past the card edge */
 .date-field {
+  display: flex;
+  align-items: stretch;
   width: 100%;
   max-width: 100%;
+  min-width: 0;
   margin-bottom: 0.75rem;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #fff;
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .date-field:focus-within {
@@ -193,11 +196,12 @@ input[type='tel'] {
 
 .date-field input[type='date'] {
   display: block;
+  flex: 1 1 auto;
   width: 100%;
   max-width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 0.75rem 0.85rem;
+  padding: 0.75rem 0.65rem 0.75rem 0.85rem;
   border: none;
   border-radius: 0;
   font: inherit;
@@ -211,7 +215,16 @@ input[type='tel'] {
 }
 
 .date-field input[type='date']::-webkit-date-and-time-value {
+  display: block;
+  min-width: 0;
   text-align: left;
+}
+
+.date-field input[type='date']::-webkit-calendar-picker-indicator {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  opacity: 0.9;
 }
 
 .date-field input[type='date']:focus {

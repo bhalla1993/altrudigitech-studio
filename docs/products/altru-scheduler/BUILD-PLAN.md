@@ -11,7 +11,7 @@
 | **Current day** | **8 → 9–10** |
 | **Last completed** | Day 8: live pilot on **workers.dev**; book + admin + Resend (guest + owner) on phone; owner inbox `altrudigitech.studio@gmail.com` (migration `0004`) |
 | **Blocked** | — |
-| **Notes** | **`book.altrudigitech.com` deferred** until first real client — [Deferred: custom domain](#deferred-bookaltrudigitechcom-first-real-client). Pilot URL: `https://altrudigitech-booking-pilot.shiva-bhalla.workers.dev` |
+| **Notes** | **`book.altrudigitech.com` deferred** until first real client — [Deferred: custom domain](#deferred-bookaltrudigitechcom-first-real-client). Pilot URL: `https://altrudigitech-booking-pilot.shiva-bhalla.workers.dev`. **D23** horizon (90d, `0006`) + **D24** one confirmed booking per local day per email/phone — [DECISIONS.md](./DECISIONS.md) backlog step 3 = phone tests. |
 
 ## Pilot mode (locked 2026-12-28)
 

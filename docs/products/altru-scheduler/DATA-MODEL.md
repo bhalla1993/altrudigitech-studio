@@ -13,6 +13,7 @@
 | `display_name` | TEXT | Velvet Chair Studio |
 | `owner_email` | TEXT | Resend “owner notification” |
 | `timezone` | TEXT | Default `America/Toronto` |
+| `booking_horizon_days` | INTEGER | Guest may book local dates from today through today+N inclusive (**D23**; default **90**) |
 | `created_at` | TEXT | ISO UTC |
 
 ### `services`
@@ -68,7 +69,9 @@ For `date` (local) + `service.duration_minutes`:
 1. Load `business_hours` for weekday; if closed → `[]`.  
 2. Generate 30-min slot **starts** from open→close such that `start + duration ≤ close`.  
 3. Remove slots overlapping any `confirmed` appointment (`start < appt.end && end > appt.start`).  
-4. Optionally exclude past times on “today” in Toronto.
+4. Exclude past times on “today” in tenant TZ.  
+5. Reject dates after `max_booking_date` derived from `booking_horizon_days` (**D23**).  
+6. On **POST** appointment: reject if guest already has `confirmed` row with `start_at` on that local day (email; phone if provided) — **D24**.
 
 ## Seed data (pilot)
 
